@@ -1,6 +1,6 @@
 package com.blackgear.vanillabackport.data.server.loot;
 
-import com.blackgear.vanillabackport.common.level.loot.NestedLootTable;
+import com.blackgear.vanillabackport.common.level.loot.entries.NestedLootTable;
 import com.blackgear.vanillabackport.common.registries.loot.ModLootContextParamSets;
 import com.blackgear.vanillabackport.core.data.ModBuiltInLootTables;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;

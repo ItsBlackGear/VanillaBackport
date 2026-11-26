@@ -52,6 +52,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
+import static com.blackgear.vanillabackport.core.util.WorldUtilities.*;
+
 public class CopperGolem extends AbstractGolem implements ContainerUser, Shearable {
     private static final EntityDataAccessor<WeatheredState> DATA_WEATHER_STATE = SynchedEntityData.defineId(CopperGolem.class, ModEntityDataSerializers.WEATHERING_COPPER_STATE.get());
     private static final EntityDataAccessor<CopperGolemState> COPPER_GOLEM_STATE = SynchedEntityData.defineId(CopperGolem.class, ModEntityDataSerializers.COPPER_GOLEM_STATE.get());
@@ -233,8 +235,7 @@ public class CopperGolem extends AbstractGolem implements ContainerUser, Shearab
             level.levelEvent(null, 3003, pos, 0);
             level.playSound(null, pos, SoundEvents.HONEYCOMB_WAX_ON, SoundSource.BLOCKS, 1.0F, 1.0F);
             this.nextWeatheringTick = -2L;
-            if (!player.getAbilities().instabuild) stack.shrink(1);
-            
+            ItemHelper.consume(stack, 1, player);
             return InteractionResult.SUCCESS;
         } else if (stack.is(ItemTags.AXES) && this.nextWeatheringTick == -2L) {
             level.playSound(null, this, SoundEvents.AXE_SCRAPE, this.getSoundSource(), 1.0F, 1.0F);

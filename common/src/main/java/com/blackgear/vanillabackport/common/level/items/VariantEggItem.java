@@ -5,6 +5,7 @@ import com.blackgear.vanillabackport.common.api.modules.mob_variant.VariantDataH
 import com.blackgear.vanillabackport.common.api.modules.mob_variant.VariantUtils;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.chicken.ChickenVariant;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.chicken.ChickenVariants;
+import com.blackgear.vanillabackport.core.util.WorldUtilities.ItemHelper;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -39,8 +40,7 @@ public class VariantEggItem extends EggItem {
         }
 
         player.awardStat(Stats.ITEM_USED.get(this));
-        if (!player.getAbilities().instabuild) stack.shrink(1);
-
+        ItemHelper.consume(stack, 1, player);
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 }

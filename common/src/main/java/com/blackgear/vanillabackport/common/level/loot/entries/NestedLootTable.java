@@ -1,4 +1,4 @@
-package com.blackgear.vanillabackport.common.level.loot;
+package com.blackgear.vanillabackport.common.level.loot.entries;
 
 import com.blackgear.vanillabackport.common.registries.loot.ModLootPoolEntries;
 import com.google.gson.JsonDeserializationContext;

@@ -25,7 +25,7 @@ public class VanillaTabIntegrations {
         registerMountsOfMayhem(event);
         registerChaosCubed(event);
         registerWildernessBound(event);
-        registerMiscellaneous(event);
+        registerDeepFreeze(event);
     }
     
     private static void registerBatsAndPots(Event event) {
@@ -634,7 +634,7 @@ public class VanillaTabIntegrations {
         });
     }
     
-    private static void registerMiscellaneous(Event event) {
+    private static void registerDeepFreeze(Event event) {
         event.register(VanillaTabs.BUILDING_BLOCKS, (flags, output, operator) -> {
             output.after(ModBlocks.SULFUR_BRICK_WALL.get()).add(
                 Blocks.PACKED_ICE,

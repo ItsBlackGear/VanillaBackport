@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft:trial_spawner"
+    "minecraft:trial_spawner",
+    "minecraft:vault"
   ]
 }

@@ -26,6 +26,7 @@ import com.blackgear.vanillabackport.common.registries.items.ModEnchantments;
 import com.blackgear.vanillabackport.common.registries.items.ModItems;
 import com.blackgear.vanillabackport.common.registries.items.ModPaintingVariants;
 import com.blackgear.vanillabackport.common.registries.items.ModPotions;
+import com.blackgear.vanillabackport.common.registries.loot.ModLootItemFunctions;
 import com.blackgear.vanillabackport.common.registries.loot.ModLootPoolEntries;
 import com.blackgear.vanillabackport.common.registries.worldgen.*;
 import com.blackgear.vanillabackport.core.data.tags.*;
@@ -107,6 +108,7 @@ public final class VanillaBackport {
         ModBoatTypes.bootstrap();
         
         ModLootPoolEntries.REGISTRIES.register();
+        ModLootItemFunctions.REGISTRIES.register();
         
         ModEntityDataSerializers.SERIALIZERS.register();
         ModSyncedEntityData.init();

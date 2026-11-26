@@ -1,6 +1,8 @@
 package com.blackgear.vanillabackport.common.integrations;
 
 import com.blackgear.platform.common.data.LootModifier;
+import com.blackgear.vanillabackport.common.level.loot.entity_predicate.RaiderPredicate;
+import com.blackgear.vanillabackport.common.level.loot.functions.SetOminousBottleAmplifierFunction;
 import com.blackgear.vanillabackport.common.registries.worldgen.ModBiomes;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.blackgear.vanillabackport.common.registries.items.ModItems;
@@ -51,6 +53,25 @@ public class LootIntegrations implements LootModifier.LootTableModifier {
 
     @Override
     public void modify(ResourceLocation path, LootModifier.LootTableContext context, boolean builtin) {
+        // Tricky Trials
+        
+        if (path.equals(EntityType.PILLAGER.getDefaultLootTable())) {
+            context.addPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(ModItems.OMINOUS_BOTTLE.get())
+                    .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1.0F)))
+                    .apply(SetOminousBottleAmplifierFunction.setAmplifier(UniformGenerator.between(0.0F, 4.0F)))
+                )
+                .when(
+                    LootItemEntityPropertyCondition.hasProperties(
+                        LootContext.EntityTarget.THIS,
+                        EntityPredicate.Builder.entity().subPredicate(RaiderPredicate.CAPTAIN_WITHOUT_RAID)
+                    )
+                )
+            );
+        }
+        
+        // Chase the Skies
         if (path.equals(EntityType.GHAST.getDefaultLootTable()) && VanillaBackport.COMMON_CONFIG.hasTearsMusicDisc.get()) {
             context.addPool(LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1.0F))
@@ -228,7 +249,7 @@ public class LootIntegrations implements LootModifier.LootTableModifier {
             }
         }
         
-        // Miscellaneous
+        // Deep Freeze
         if (path.equals(BuiltInLootTables.IGLOO_CHEST)) {
             context.addPool(
                 LootPool.lootPool()

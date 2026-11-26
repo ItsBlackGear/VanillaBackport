@@ -149,33 +149,32 @@ public final class TrialSpawner {
 		return level.getDifficulty() != Difficulty.PEACEFUL && level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING);
 	}
 
-	public Optional<UUID> spawnMob(ServerLevel level, BlockPos pos) {
+	public Optional<UUID> spawnMob(ServerLevel level, BlockPos spawnerPos) {
 		RandomSource random = level.getRandom();
 		SpawnData nextSpawnData = this.data.getOrCreateNextSpawnData(this, level.getRandom());
 		
-		CompoundTag tag = nextSpawnData.entityToSpawn();
-		ListTag position = tag.getList("Pos", 6);
-		Optional<EntityType<?>> entityType = EntityType.by(tag);
+		CompoundTag entityTag = nextSpawnData.getEntityToSpawn();
+		Optional<EntityType<?>> entityType = EntityType.by(entityTag);
 		
 		if (entityType.isEmpty()) {
 			return Optional.empty();
 		} else {
-			int input = position.size();
-			double x = input >= 1
-				? position.getDouble(0)
-				: pos.getX() + (random.nextDouble() - random.nextDouble()) * this.activeConfig().spawnRange() + 0.5;
-			double y = input >= 2
-				? position.getDouble(1)
-				: pos.getY() + random.nextInt(3) - 1;
-			double z = input >= 3
-				? position.getDouble(2)
-				: pos.getZ() + (random.nextDouble() - random.nextDouble()) * this.activeConfig().spawnRange() + 0.5;
+			ListTag posList = entityTag.getList("Pos", Tag.TAG_DOUBLE);
+			Vec3 spawnPos;
+			if (posList.size() >= 3) {
+				spawnPos = new Vec3(posList.getDouble(0), posList.getDouble(1), posList.getDouble(2));
+			} else {
+				TrialSpawnerConfig activeConfig = this.activeConfig();
+				double x = spawnerPos.getX() + (random.nextDouble() - random.nextDouble()) * activeConfig.spawnRange() + 0.5;
+				double y = spawnerPos.getY() + random.nextInt(3) - 1;
+				double z = spawnerPos.getZ() + (random.nextDouble() - random.nextDouble()) * activeConfig.spawnRange() + 0.5;
+				spawnPos = new Vec3(x, y, z);
+			}
 			
-			if (!level.noCollision(entityType.get().getAABB(x, y, z))) {
+			if (!level.noCollision(entityType.get().getAABB(spawnPos.x, spawnPos.y, spawnPos.z))) {
 				return Optional.empty();
 			} else {
-				Vec3 spawnPos = new Vec3(x, y, z);
-				if (!inLineOfSight(level, pos.getCenter(), spawnPos)) {
+				if (!inLineOfSight(level, spawnerPos.getCenter(), spawnPos)) {
 					return Optional.empty();
 				} else {
 					BlockPos spawnBlockPos = BlockPos.containing(spawnPos);
@@ -183,14 +182,16 @@ public final class TrialSpawner {
 						return Optional.empty();
 					} else {
 						if (nextSpawnData.getCustomSpawnRules().isPresent()) {
-							SpawnData.CustomSpawnRules rules = nextSpawnData.getCustomSpawnRules().get();
-                            if (!rules.blockLightLimit().isValueInRange(level.getBrightness(LightLayer.BLOCK, spawnBlockPos)) || !rules.skyLightLimit().isValueInRange(level.getBrightness(LightLayer.SKY, spawnBlockPos))) {
-                                return Optional.empty();
-                            }
+							SpawnData.CustomSpawnRules customSpawnRules = nextSpawnData.getCustomSpawnRules().get();
+							int blockLight = level.getBrightness(LightLayer.BLOCK, spawnBlockPos);
+							int skyLight = level.getBrightness(LightLayer.SKY, spawnBlockPos);
+							if (!customSpawnRules.blockLightLimit().isValueInRange(blockLight) || !customSpawnRules.skyLightLimit().isValueInRange(skyLight)) {
+								return Optional.empty();
+							}
                         }
 
-						Entity entity = EntityType.loadEntityRecursive(tag, level, mob -> {
-							mob.moveTo(x, y, z, random.nextFloat() * 360.0F, 0.0F);
+						Entity entity = EntityType.loadEntityRecursive(entityTag, level, mob -> {
+							mob.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, random.nextFloat() * 360.0F, 0.0F);
 							return mob;
 						});
 						
@@ -202,7 +203,7 @@ public final class TrialSpawner {
 									return Optional.empty();
 								}
 
-								boolean hasNoConfiguration = nextSpawnData.getEntityToSpawn().size() == 1 && nextSpawnData.getEntityToSpawn().contains("id", Tag.TAG_STRING);
+								boolean hasNoConfiguration = entityTag.size() == 1 && entityTag.contains("id", Tag.TAG_STRING);
 								if (hasNoConfiguration) {
 									mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()), ModSpawnType.TRIAL_SPAWNER.get(), null, null);
 								}
@@ -215,7 +216,7 @@ public final class TrialSpawner {
 								return Optional.empty();
 							} else {
 								FlameParticle flameParticle = this.isOminous ? FlameParticle.OMINOUS : FlameParticle.NORMAL;
-								LevelEvents.TRIAL_SPAWNER_SPAWN.trigger(level, pos, flameParticle.encode());
+								LevelEvents.TRIAL_SPAWNER_SPAWN.trigger(level, spawnerPos, flameParticle.encode());
 								LevelEvents.TRIAL_SPAWNER_SPAWN_MOB_AT.trigger(level, spawnBlockPos, flameParticle.encode());
 								level.gameEvent(entity, GameEvent.ENTITY_PLACE, spawnBlockPos);
 								return Optional.of(entity.getUUID());
@@ -261,7 +262,7 @@ public final class TrialSpawner {
 	public void tickServer(ServerLevel level, BlockPos pos, boolean isOminous) {
 		this.isOminous = isOminous;
 		TrialSpawnerState currentState = this.getState();
-		if (this.data.currentMobs.removeIf(uUID -> shouldMobBeUntracked(level, pos, uUID))) {
+		if (this.data.currentMobs.removeIf(id -> shouldMobBeUntracked(level, pos, id))) {
 			this.data.nextMobSpawnsAt = level.getGameTime() + this.activeConfig().ticksBetweenSpawn();
 		}
 

@@ -1,7 +1,7 @@
 package com.blackgear.vanillabackport.common.registries.loot;
 
 import com.blackgear.platform.core.CoreRegistry;
-import com.blackgear.vanillabackport.common.level.loot.NestedLootTable;
+import com.blackgear.vanillabackport.common.level.loot.entries.NestedLootTable;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryType;

@@ -2,7 +2,7 @@ package com.blackgear.vanillabackport.common.worldgen.biomes;
 
 import com.blackgear.vanillabackport.client.registries.ModSoundEvents;
 import com.blackgear.vanillabackport.common.registries.entities.ModEntityTypes;
-import com.blackgear.vanillabackport.common.worldgen.placements.MiscellaneousPlacements;
+import com.blackgear.vanillabackport.common.worldgen.placements.DeepFreezePlacements;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.placement.OrePlacements;
@@ -18,7 +18,7 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
-public class MiscellaneousBiomes {
+public class DeepFreezeBiomes {
     public static int calculateSkyColor(float temperature) {
         float temp = temperature / 3.0F;
         temp = Mth.clamp(temp, -1.0F, 1.0F);
@@ -71,37 +71,37 @@ public class MiscellaneousBiomes {
     }
     
     private static void addIceCaveOres(BiomeGenerationSettings.Builder builder) {
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_COAL_UPPER);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_COAL_LOWER);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_IRON_UPPER);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_IRON_MIDDLE);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_IRON_SMALL);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_GOLD);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_GOLD_LOWER);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_REDSTONE);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_REDSTONE_LOWER);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_DIAMOND);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_DIAMOND_MEDIUM);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_DIAMOND_LARGE);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_DIAMOND_BURIED);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_LAPIS);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_LAPIS_BURIED);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_COPPER);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_COAL_UPPER);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_COAL_LOWER);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_IRON_UPPER);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_IRON_MIDDLE);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_IRON_SMALL);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_GOLD);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_GOLD_LOWER);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_REDSTONE);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_REDSTONE_LOWER);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_DIAMOND);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_DIAMOND_MEDIUM);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_DIAMOND_LARGE);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_DIAMOND_BURIED);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_LAPIS);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_LAPIS_BURIED);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_COPPER);
     }
     
     public static void addIceCaveUndergroundVariety(BiomeGenerationSettings.Builder builder) {
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_GRAVEL);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_DIORITE_UPPER);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_DIORITE_LOWER);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_ANDESITE_UPPER);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscellaneousPlacements.ICE_CAVE_ORE_ANDESITE_LOWER);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_GRAVEL);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_DIORITE_UPPER);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_DIORITE_LOWER);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_ANDESITE_UPPER);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, DeepFreezePlacements.ICE_CAVE_ORE_ANDESITE_LOWER);
     }
     
     public static void addIceCavesFeatures(BiomeGenerationSettings.Builder builder) {
-        builder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, MiscellaneousPlacements.LARGE_ICICLE);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, MiscellaneousPlacements.SNOW_LAYERS);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, MiscellaneousPlacements.ICE_CRYSTALS);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, MiscellaneousPlacements.ICICLE_CLUSTER);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, MiscellaneousPlacements.ICE_CREVASSE);
+        builder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, DeepFreezePlacements.LARGE_ICICLE);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, DeepFreezePlacements.SNOW_LAYERS);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, DeepFreezePlacements.ICE_CRYSTALS);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, DeepFreezePlacements.ICICLE_CLUSTER);
+        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, DeepFreezePlacements.ICE_CREVASSE);
     }
 }

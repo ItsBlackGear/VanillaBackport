@@ -207,6 +207,8 @@ public class ModelGenerator extends VanillaModelGenerator {
         gen.createFlatItem(ModItems.OMINOUS_TRIAL_KEY.get());
         gen.createFlatItem(ModItems.WIND_CHARGE.get());
         gen.generateFlatItem(ModItems.MACE.get(), ModModelTemplates.FLAT_HANDHELD_MACE_ITEM);
+        gen.createFlatItem(ModItems.OMINOUS_BOTTLE.get());
+        gen.createFlatItem(ModItems.BREEZE_ROD.get());
 
         // The Garden Awakens
         gen.createFlatItem(ModItems.RESIN_BRICK.get());

@@ -3,7 +3,7 @@ package com.blackgear.vanillabackport.client.events;
 import com.blackgear.vanillabackport.client.registries.ModParticles;
 import com.blackgear.vanillabackport.client.registries.ModSoundEvents;
 import com.blackgear.vanillabackport.common.level.block_entities.trial_spawner.TrialSpawner;
-import com.blackgear.vanillabackport.common.level.block_entities.vault.VaultBlockEntity;
+import com.blackgear.vanillabackport.common.level.block_entities.VaultBlockEntity;
 import com.blackgear.vanillabackport.core.network.handlers.LevelEvents;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

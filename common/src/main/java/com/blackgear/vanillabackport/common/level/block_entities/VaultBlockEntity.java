@@ -1,7 +1,8 @@
-package com.blackgear.vanillabackport.common.level.block_entities.vault;
+package com.blackgear.vanillabackport.common.level.block_entities;
 
 import com.blackgear.vanillabackport.client.registries.ModParticles;
 import com.blackgear.vanillabackport.client.registries.ModSoundEvents;
+import com.blackgear.vanillabackport.common.level.block_entities.vault.*;
 import com.blackgear.vanillabackport.common.level.blocks.VaultBlock;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlockEntities;
 import com.blackgear.vanillabackport.common.registries.loot.ModLootContextParamSets;
@@ -262,7 +263,7 @@ public class VaultBlockEntity extends BlockEntity {
 			currentVaultState.onTransition(level, pos, newVaultState, config, sharedData, newState.getValue(VaultBlock.OMINOUS));
 		}
 
-		static void cycleDisplayItemFromLootTable(ServerLevel serverLevel, VaultState vaultState, VaultConfig config, VaultSharedData sharedData, BlockPos pos) {
+		public static void cycleDisplayItemFromLootTable(ServerLevel serverLevel, VaultState vaultState, VaultConfig config, VaultSharedData sharedData, BlockPos pos) {
 			if (!canEjectReward(config, vaultState)) {
 				sharedData.setDisplayItem(ItemStack.EMPTY);
 			} else {

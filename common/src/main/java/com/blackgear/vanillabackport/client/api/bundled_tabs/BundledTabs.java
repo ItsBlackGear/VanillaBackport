@@ -32,13 +32,17 @@ public class BundledTabs {
         this.displayItems = staticItems;
         this.populationLogic = populationLogic;
     }
-
+    
     public static Builder builder() {
         return new Builder();
     }
-
+    
     public Component getTooltip() {
         return this.tooltip;
+    }
+    
+    public String title() {
+        return this.tooltip.getString();
     }
 
     public ItemStack getIcon() {

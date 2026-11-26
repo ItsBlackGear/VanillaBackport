@@ -11,6 +11,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gameevent.GameEvent;
 
+import static com.blackgear.vanillabackport.core.util.WorldUtilities.*;
+
 public class GhastHarnessInteraction implements MobInteraction {
     @Override
     public InteractionResult onInteract(Player player, Entity target, InteractionHand hand) {
@@ -23,7 +25,7 @@ public class GhastHarnessInteraction implements MobInteraction {
                     ghast.equipHarness();
                     ghast.setItemSlot(EquipmentSlot.CHEST, new ItemStack(stack.getItem()));
                     target.level().gameEvent(target, GameEvent.EQUIP, target.position());
-                    if (!player.getAbilities().instabuild) stack.shrink(1);
+                    ItemHelper.consume(stack, 1, player);
                 }
 
                 return InteractionResult.sidedSuccess(player.level().isClientSide);

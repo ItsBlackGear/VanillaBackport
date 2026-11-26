@@ -17,6 +17,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static com.blackgear.vanillabackport.core.util.WorldUtilities.*;
+
 public class LeashIntegration implements MobInteraction {
     @Override
     public InteractionResult onInteract(Player player, Entity entity, InteractionHand hand) {
@@ -76,7 +78,7 @@ public class LeashIntegration implements MobInteraction {
                     if (leashable.vb$isLeashed()) leashable.vb$dropLeash();
                     leashable.vb$setLeashedTo(player, true);
                     entity.playSound(SoundEvents.LEASH_KNOT_PLACE);
-                    if (!player.isCreative()) heldItem.shrink(1);
+                    ItemHelper.consume(heldItem, 1, player);
                     return InteractionResult.SUCCESS;
                 }
             }

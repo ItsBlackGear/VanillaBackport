@@ -19,10 +19,10 @@ public class VaultSharedData {
 		AdditionalCodecs.UUID_CODEC_LINKED_SET.optionalFieldOf("connected_players", Set.of()).forGetter(vault -> vault.connectedPlayers),
 		Codec.DOUBLE.optionalFieldOf("connected_particles_range", VaultConfig.DEFAULT.deactivationRange()).forGetter(vault -> vault.connectedParticlesRange)
 	).apply(instance, VaultSharedData::new));
-	private ItemStack displayItem = ItemStack.EMPTY;
-	private Set<UUID> connectedPlayers = new ObjectLinkedOpenHashSet<>();
-	private double connectedParticlesRange = VaultConfig.DEFAULT.deactivationRange();
-	boolean isDirty;
+	public ItemStack displayItem = ItemStack.EMPTY;
+	public Set<UUID> connectedPlayers = new ObjectLinkedOpenHashSet<>();
+	public double connectedParticlesRange = VaultConfig.DEFAULT.deactivationRange();
+	public boolean isDirty;
 
 	public VaultSharedData(ItemStack displayItem, Set<UUID> connectedPlayers, double connectedParticlesRange) {
 		this.displayItem = displayItem;
@@ -47,19 +47,19 @@ public class VaultSharedData {
 		}
 	}
 
-	boolean hasConnectedPlayers() {
+	public boolean hasConnectedPlayers() {
 		return !this.connectedPlayers.isEmpty();
 	}
-
-	Set<UUID> getConnectedPlayers() {
+	
+	public Set<UUID> getConnectedPlayers() {
 		return this.connectedPlayers;
 	}
-
-	double connectedParticlesRange() {
+	
+	public double connectedParticlesRange() {
 		return this.connectedParticlesRange;
 	}
-
-	void updateConnectedPlayersWithinRange(ServerLevel level, BlockPos pos, VaultServerData data, VaultConfig config, double limit) {
+	
+	public void updateConnectedPlayersWithinRange(ServerLevel level, BlockPos pos, VaultServerData data, VaultConfig config, double limit) {
 		Set<UUID> currentConnectedPlayers = config.playerDetector()
 			.detect(level, config.entitySelector(), pos, limit, false)
 			.stream()
@@ -75,8 +75,8 @@ public class VaultSharedData {
 	private void markDirty() {
 		this.isDirty = true;
 	}
-
-	void set(VaultSharedData from) {
+	
+	public void set(VaultSharedData from) {
 		this.displayItem = from.displayItem;
 		this.connectedPlayers = from.connectedPlayers;
 		this.connectedParticlesRange = from.connectedParticlesRange;

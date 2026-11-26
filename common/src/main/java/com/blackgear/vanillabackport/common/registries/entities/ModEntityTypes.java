@@ -1,6 +1,7 @@
 package com.blackgear.vanillabackport.common.registries.entities;
 
 import com.blackgear.platform.core.helper.EntityRegistry;
+import com.blackgear.vanillabackport.common.level.entities.OminousItemSpawner;
 import com.blackgear.vanillabackport.common.level.entities.boat.CustomBoat;
 import com.blackgear.vanillabackport.common.level.entities.boat.CustomChestBoat;
 import com.blackgear.vanillabackport.common.level.entities.decoration.Cushion;
@@ -39,6 +40,11 @@ public class ModEntityTypes {
             .sized(0.3125F, 0.3125F)
             .clientTrackingRange(4)
             .updateInterval(10));
+    
+    public static final Supplier<EntityType<OminousItemSpawner>> OMINOUS_ITEM_SPAWNER = REGISTRIES.entity("ominous_item_spawner",
+        EntityType.Builder.of(OminousItemSpawner::new, MobCategory.MISC)
+            .sized(0.25F, 0.25f)
+            .clientTrackingRange(8));
     
     // The Garden Awakens
     

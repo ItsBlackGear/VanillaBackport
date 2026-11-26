@@ -23,6 +23,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.function.Predicate;
 
+import static com.blackgear.vanillabackport.core.util.WorldUtilities.*;
+
 public class CustomBoatItem extends Item {
     private static final Predicate<Entity> ENTITY_PREDICATE = EntitySelector.NO_SPECTATORS.and(Entity::isPickable);
     private final boolean hasChest;
@@ -61,9 +63,7 @@ public class CustomBoatItem extends Item {
                     if (!level.isClientSide()) {
                         level.addFreshEntity(boat);
                         level.gameEvent(player, GameEvent.ENTITY_PLACE, BlockPos.containing(hitResult.getLocation()));
-                        if (!player.getAbilities().instabuild) {
-                            heldStack.shrink(1);
-                        }
+                        ItemHelper.consume(heldStack, 1, player);
                     }
                     player.awardStat(Stats.ITEM_USED.get(this));
                     return InteractionResultHolder.sidedSuccess(heldStack, level.isClientSide());

@@ -1,6 +1,7 @@
 package com.blackgear.vanillabackport.common.level.block_entities.vault;
 
 import com.blackgear.vanillabackport.client.registries.ModSoundEvents;
+import com.blackgear.vanillabackport.common.level.block_entities.VaultBlockEntity;
 import com.blackgear.vanillabackport.core.network.handlers.LevelEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

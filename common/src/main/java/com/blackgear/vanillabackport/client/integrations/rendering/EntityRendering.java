@@ -25,6 +25,7 @@ import com.blackgear.vanillabackport.client.level.model.entity.wolf.WolfArmorMod
 import com.blackgear.vanillabackport.client.level.model.object.CushionModel;
 import com.blackgear.vanillabackport.client.level.model.object.WindChargeModel;
 import com.blackgear.vanillabackport.client.level.renderer.entity.CustomBoatRenderer;
+import com.blackgear.vanillabackport.client.level.renderer.entity.OminousItemSpawnerRenderer;
 import com.blackgear.vanillabackport.client.level.renderer.entity.WindChargeRenderer;
 import com.blackgear.vanillabackport.client.level.renderer.entity.mob.*;
 import com.blackgear.vanillabackport.client.level.renderer.object.CushionRenderer;
@@ -101,6 +102,7 @@ public class EntityRendering {
         event.register(ModEntityTypes.ARMADILLO.get(), ArmadilloRenderer::new);
         
         event.register(ModEntityTypes.WIND_CHARGE.get(), WindChargeRenderer::new);
+        event.register(ModEntityTypes.OMINOUS_ITEM_SPAWNER.get(), OminousItemSpawnerRenderer::new);
         
         event.register(ModEntityTypes.CREAKING.get(), CreakingRenderer::new);
         event.register(ModEntityTypes.CUSTOM_BOAT.get(), context -> new CustomBoatRenderer(context, false));

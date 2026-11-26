@@ -1,6 +1,6 @@
 package com.blackgear.vanillabackport.common.level.blocks;
 
-import com.blackgear.vanillabackport.common.level.block_entities.vault.VaultBlockEntity;
+import com.blackgear.vanillabackport.common.level.block_entities.VaultBlockEntity;
 import com.blackgear.vanillabackport.common.level.block_entities.vault.VaultState;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlockEntities;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlockStateProperties;

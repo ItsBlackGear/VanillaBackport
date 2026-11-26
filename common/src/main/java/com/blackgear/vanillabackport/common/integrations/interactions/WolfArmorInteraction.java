@@ -11,6 +11,8 @@ import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
+import static com.blackgear.vanillabackport.core.util.WorldUtilities.*;
+
 public class WolfArmorInteraction implements MobInteraction {
     @Override
     public InteractionResult onInteract(Player player, Entity entity, InteractionHand hand) {
@@ -26,7 +28,7 @@ public class WolfArmorInteraction implements MobInteraction {
                     ) {
                         wolf.setItemSlot(EquipmentSlot.CHEST, stack.copyWithCount(1));
                         wolf.playSound(ModSoundEvents.ARMOR_EQUIP_WOLF.get());
-                        if (!player.getAbilities().instabuild) stack.shrink(1);
+                        ItemHelper.consume(stack, 1, player);
                         player.swing(hand);
                         return InteractionResult.SUCCESS;
                     }
@@ -36,7 +38,7 @@ public class WolfArmorInteraction implements MobInteraction {
                         && armor.isDamaged()
                         && stack.is(ModItems.ARMADILLO_SCUTE.get())
                     ) {
-                        if (!player.getAbilities().instabuild) stack.shrink(1);
+                        ItemHelper.consume(stack, 1, player);
                         wolf.playSound(ModSoundEvents.WOLF_ARMOR_REPAIR.get());
                         int repairUnit = (int) (armor.getMaxDamage() * 0.125F);
                         armor.setDamageValue(Math.max(0, armor.getDamageValue() - repairUnit));

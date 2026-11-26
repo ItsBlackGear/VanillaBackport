@@ -1,5 +1,6 @@
 package com.blackgear.vanillabackport.data.server.loot;
 
+import com.blackgear.vanillabackport.common.level.loot.functions.SetOminousBottleAmplifierFunction;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.blackgear.vanillabackport.common.registries.items.ModEnchantments;
 import com.blackgear.vanillabackport.common.registries.items.ModItems;
@@ -572,7 +573,11 @@ public class ChestLootGenerator extends SimpleFabricLootTableProvider {
                 .add(LootItem.lootTableItem(ModItems.WIND_CHARGE.get()).setWeight(3).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F))))
                 .add(LootItem.lootTableItem(Items.IRON_INGOT).setWeight(3).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 4.0F))))
                 .add(LootItem.lootTableItem(Items.HONEY_BOTTLE).setWeight(3).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))
-                //TODO: Ominous Bottle
+                .add(LootItem.lootTableItem(ModItems.OMINOUS_BOTTLE.get())
+                    .setWeight(2)
+                    .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1.0F)))
+                    .apply(SetOminousBottleAmplifierFunction.setAmplifier(UniformGenerator.between(0.0F, 1.0F)))
+                )
                 .add(LootItem.lootTableItem(ModItems.WIND_CHARGE.get()).setWeight(1).apply(SetItemCountFunction.setCount(UniformGenerator.between(4.0F, 12.0F))))
                 .add(LootItem.lootTableItem(Items.DIAMOND).setWeight(1).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))
             )
@@ -647,7 +652,11 @@ public class ChestLootGenerator extends SimpleFabricLootTableProvider {
                 .add(LootItem.lootTableItem(ModItems.WIND_CHARGE.get()).setWeight(4).apply(SetItemCountFunction.setCount(UniformGenerator.between(8.0F, 12.0F))))
                 .add(LootItem.lootTableItem(Items.TIPPED_ARROW).setWeight(3).apply(SetItemCountFunction.setCount(UniformGenerator.between(4.0F, 12.0F))).apply(SetPotionFunction.setPotion(Potions.STRONG_SLOWNESS)))
                 .add(LootItem.lootTableItem(Items.DIAMOND).setWeight(2).apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F))))
-                //TODO: Ominous Bottle
+                .add(LootItem.lootTableItem(ModItems.OMINOUS_BOTTLE.get())
+                    .setWeight(1)
+                    .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1.0F)))
+                    .apply(SetOminousBottleAmplifierFunction.setAmplifier(UniformGenerator.between(2.0F, 4.0F)))
+                )
             )
         );
         output.accept(ModBuiltInLootTables.TRIAL_CHAMBERS_REWARD_OMINOUS_UNIQUE, LootTable.lootTable()

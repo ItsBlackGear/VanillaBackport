@@ -8,19 +8,13 @@ import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.SpawnUtil;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
@@ -31,6 +25,7 @@ import net.minecraft.world.entity.ai.util.GoalUtils;
 import net.minecraft.world.entity.ai.util.RandomPos;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -60,6 +55,15 @@ import java.util.function.Predicate;
 import static net.minecraft.world.entity.ai.util.LandRandomPos.movePosUpOutOfSolid;
 
 public class WorldUtilities {
+    public static class ItemHelper {
+        public static void consume(ItemStack stack, int amount, @Nullable LivingEntity entity) {
+            boolean hasInfiniteMaterials = entity instanceof Player player && !player.isCreative();
+            if (entity == null || !hasInfiniteMaterials) {
+                stack.shrink(amount);
+            }
+        }
+    }
+    
     public static class BlockUtils {
         public static int getBestOwnOrNeighbourSignal(SignalGetter level, BlockPos pos) {
             BlockState state = level.getBlockState(pos);

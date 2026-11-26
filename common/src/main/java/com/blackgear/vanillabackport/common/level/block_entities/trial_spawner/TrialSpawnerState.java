@@ -1,6 +1,7 @@
 package com.blackgear.vanillabackport.common.level.block_entities.trial_spawner;
 
 import com.blackgear.vanillabackport.client.registries.ModSoundEvents;
+import com.blackgear.vanillabackport.common.level.entities.OminousItemSpawner;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -160,12 +161,12 @@ public enum TrialSpawnerState implements StringRepresentable {
         if (!itemToDispense.isEmpty()) {
             if (this.timeToSpawnItemSpawner(level, data)) {
                 calculatePositionToSpawnSpawner(level, origin, spawner, data).ifPresent(pos -> {
-//                    OminousItemSpawner itemSpawner = OminousItemSpawner.create(level, itemToDispense);
-//                    itemSpawner.moveTo(pos);
-//                    level.addFreshEntity(itemSpawner);
-//                    float PITCH = (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F;
-//                    level.playSound(null, BlockPos.containing(pos), ModSoundEvents.TRIAL_SPAWNER_SPAWN_ITEM_BEGIN.get(), SoundSource.BLOCKS, 1.0F, PITCH);
-//                    data.cooldownEndsAt = level.getGameTime() + spawner.ominousConfig().ticksBetweenItemSpawners();
+                    OminousItemSpawner itemSpawner = OminousItemSpawner.create(level, itemToDispense);
+                    itemSpawner.moveTo(pos);
+                    level.addFreshEntity(itemSpawner);
+                    float pitch = (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F;
+                    level.playSound(null, BlockPos.containing(pos), ModSoundEvents.TRIAL_SPAWNER_SPAWN_ITEM_BEGIN.get(), SoundSource.BLOCKS, 1.0F, pitch);
+                    data.cooldownEndsAt = level.getGameTime() + spawner.ominousConfig().ticksBetweenItemSpawners();
                 });
             }
         }

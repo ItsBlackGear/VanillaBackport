@@ -35,12 +35,14 @@ public class ModItems {
     public static final Supplier<Item> TRIAL_KEY = REGISTRIES.register("trial_key");
     public static final Supplier<Item> OMINOUS_TRIAL_KEY = REGISTRIES.register("ominous_trial_key");
     public static final Supplier<Item> WIND_CHARGE = REGISTRIES.register("wind_charge", WindChargeItem::new);
-    public static final Supplier<Item> MACE = REGISTRIES.register("mace",
-        MaceItem::new,
+    public static final Supplier<Item> MACE = REGISTRIES.register("mace", MaceItem::new,
         new Properties()
             .rarity(Rarity.EPIC)
-            .durability(500)
-    );
+            .durability(500));
+    public static final Supplier<Item> OMINOUS_BOTTLE = REGISTRIES.register("ominous_bottle", OminousBottleItem::new,
+        new Properties()
+            .food(ModFoods.OMINOUS_BOTTLE));
+    public static final Supplier<Item> BREEZE_ROD = REGISTRIES.register("breeze_rod");
     
     // Bundles of Bravery
     

@@ -26,6 +26,8 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Consumer;
 
+import static com.blackgear.vanillabackport.core.util.WorldUtilities.*;
+
 public class CushionItem extends Item {
     private final DyeColor color;
     
@@ -62,9 +64,7 @@ public class CushionItem extends Item {
             cushion.destroyIfInFire(server);
             level.playSound(null, cushion.getX(), cushion.getY(), cushion.getZ(), ModSoundEvents.CUSHION_PLACE.get(), SoundSource.BLOCKS, 0.75F, 0.8F);
             cushion.gameEvent(GameEvent.ENTITY_PLACE, context.getPlayer());
-            if (!placeContext.getPlayer().getAbilities().instabuild) {
-                stack.shrink(1);
-            }
+            ItemHelper.consume(stack, 1, placeContext.getPlayer());
         }
         
         return InteractionResult.SUCCESS;

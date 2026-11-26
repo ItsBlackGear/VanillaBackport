@@ -29,7 +29,7 @@ public class VaultServerData {
 	private final List<ItemStack> itemsToEject = new ObjectArrayList<>();
 	private long lastInsertFailTimestamp;
 	private int totalEjectionsNeeded;
-	boolean isDirty;
+	public boolean isDirty;
 
 	public VaultServerData(Set<UUID> rewardedPlayers, long stateUpdatingResumesAt, List<ItemStack> itemsToEject, int totalEjectionsNeeded) {
 		this.rewardedPlayers.addAll(rewardedPlayers);
@@ -39,20 +39,20 @@ public class VaultServerData {
 	}
 
 	public VaultServerData() {}
-
-	void setLastInsertFailTimestamp(long lastInsertFailTimestamp) {
+	
+	public void setLastInsertFailTimestamp(long lastInsertFailTimestamp) {
 		this.lastInsertFailTimestamp = lastInsertFailTimestamp;
 	}
-
-	long getLastInsertFailTimestamp() {
+	
+	public long getLastInsertFailTimestamp() {
 		return this.lastInsertFailTimestamp;
 	}
-
-	Set<UUID> getRewardedPlayers() {
+	
+	public Set<UUID> getRewardedPlayers() {
 		return this.rewardedPlayers;
 	}
-
-	boolean hasRewardedPlayer(Player player) {
+	
+	public boolean hasRewardedPlayer(Player player) {
 		return this.rewardedPlayers.contains(player.getUUID());
 	}
 
@@ -70,39 +70,39 @@ public class VaultServerData {
 
 		this.markChanged();
 	}
-
-	long stateUpdatingResumesAt() {
+	
+	public long stateUpdatingResumesAt() {
 		return this.stateUpdatingResumesAt;
 	}
-
-	void pauseStateUpdatingUntil(long stateUpdatingResumesAt) {
+	
+	public void pauseStateUpdatingUntil(long stateUpdatingResumesAt) {
 		this.stateUpdatingResumesAt = stateUpdatingResumesAt;
 		this.markChanged();
 	}
-
-	List<ItemStack> getItemsToEject() {
+	
+	public List<ItemStack> getItemsToEject() {
 		return this.itemsToEject;
 	}
-
-	void markEjectionFinished() {
+	
+	public void markEjectionFinished() {
 		this.totalEjectionsNeeded = 0;
 		this.markChanged();
 	}
-
-	void setItemsToEject(List<ItemStack> newItemsToEject) {
+	
+	public void setItemsToEject(List<ItemStack> newItemsToEject) {
 		this.itemsToEject.clear();
 		this.itemsToEject.addAll(newItemsToEject);
 		this.totalEjectionsNeeded = this.itemsToEject.size();
 		this.markChanged();
 	}
-
-	ItemStack getNextItemToEject() {
+	
+	public ItemStack getNextItemToEject() {
 		return this.itemsToEject.isEmpty()
 			? ItemStack.EMPTY
 			: Objects.requireNonNullElse(this.itemsToEject.get(this.itemsToEject.size() - 1), ItemStack.EMPTY);
 	}
-
-	ItemStack popNextItemToEject() {
+	
+	public ItemStack popNextItemToEject() {
 		if (this.itemsToEject.isEmpty()) {
 			return ItemStack.EMPTY;
 		} else {
@@ -110,8 +110,8 @@ public class VaultServerData {
 			return Objects.requireNonNullElse(this.itemsToEject.remove(this.itemsToEject.size() - 1), ItemStack.EMPTY);
 		}
 	}
-
-	void set(VaultServerData from) {
+	
+	public void set(VaultServerData from) {
 		this.stateUpdatingResumesAt = from.stateUpdatingResumesAt();
 		this.itemsToEject.clear();
 		this.itemsToEject.addAll(from.itemsToEject);

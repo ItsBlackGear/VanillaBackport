@@ -121,11 +121,11 @@
           "functions": [
             {
               "enchantments": [
-                "minecraft:impaling",
-                "minecraft:channeling",
+                "minecraft:riptide",
                 "minecraft:loyalty",
                 "minecraft:mending",
-                "minecraft:riptide"
+                "minecraft:channeling",
+                "minecraft:impaling"
               ],
               "function": "minecraft:enchant_randomly"
             }

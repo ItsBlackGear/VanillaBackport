@@ -58,6 +58,8 @@ import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import static com.blackgear.vanillabackport.core.util.WorldUtilities.*;
+
 public abstract class AbstractNautilus extends TamableAnimal implements ContainerListener, HasCustomInventoryScreen, OwnableEntity, PlayerRideableJumping, Saddleable, ControllableMob {
     private static final UUID ARMOR_MODIFIER_UUID = UUID.fromString("556E1665-8B10-40C8-8F9D-CF9B1667F295");
     private static final EntityDataAccessor<Boolean> SADDLED = SynchedEntityData.defineId(AbstractNautilus.class, EntityDataSerializers.BOOLEAN);
@@ -584,9 +586,7 @@ public abstract class AbstractNautilus extends TamableAnimal implements Containe
     public void equipArmor(Player player, ItemStack armor) {
         if (this.isArmor(armor)) {
             this.inventory.setItem(1, armor.copyWithCount(1));
-            if (!player.getAbilities().instabuild) {
-                armor.shrink(1);
-            }
+            ItemHelper.consume(armor, 1, player);
         }
     }
     

@@ -3,23 +3,19 @@ package com.blackgear.vanillabackport.client.registries;
 import com.blackgear.vanillabackport.client.api.bundled_tabs.BundledTabs;
 import com.blackgear.vanillabackport.common.level.blocks.CopperGolemStatueBlock;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
-import com.blackgear.vanillabackport.common.registries.items.ModEnchantments;
 import com.blackgear.vanillabackport.common.registries.items.ModItems;
 import com.blackgear.vanillabackport.common.registries.items.ModPaintingVariants;
 import com.blackgear.vanillabackport.core.ModChecker;
 import com.blackgear.vanillabackport.core.VanillaBackport;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.decoration.Painting;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.IntStream;
 
 public class ModBundledTabs {
     private static final List<BundledTabs> FILTERS = new ArrayList<>();
@@ -107,7 +103,15 @@ public class ModBundledTabs {
                 output.accept(ModItems.TRIAL_KEY.get());
                 output.accept(ModItems.OMINOUS_TRIAL_KEY.get());
                 output.accept(ModItems.WIND_CHARGE.get());
+                output.accept(ModItems.BREEZE_ROD.get());
                 output.accept(ModItems.MACE.get());
+                
+                for (int amplifier = 0; amplifier <= 4; amplifier++) {
+                    ItemStack stack = new ItemStack(ModItems.OMINOUS_BOTTLE.get());
+                    CompoundTag tag = stack.getOrCreateTag();
+                    tag.putInt("ominous_bottle_amplifier", amplifier);
+                    output.accept(stack);
+                }
             })
             .build()
     );
@@ -520,9 +524,9 @@ public class ModBundledTabs {
             .build()
     );
     
-    public static final BundledTabs MISCELLANEOUS = register(
+    public static final BundledTabs DEEP_FREEZE = register(
         BundledTabs.builder()
-            .title(Component.translatable("bundled_tab.miscellaneous.title"))
+            .title(Component.translatable("bundled_tab.deep_freeze.title"))
             .icon(new ItemStack(ModItems.ICE_BALL.get()))
             .displayItems((provider, output) -> {
                 output.accept(ModBlocks.BRITTLE_ICE.get());
@@ -554,6 +558,13 @@ public class ModBundledTabs {
                 output.accept(ModItems.FROSTBITE_SPAWN_EGG.get());
                 output.accept(ModItems.MUSIC_DISC_FLURRY.get());
             })
+            .build()
+    );
+    
+    public static final BundledTabs MISCELLANEOUS = register(
+        BundledTabs.builder()
+            .title(Component.translatable("bundled_tab.miscellaneous.title"))
+            .icon(new ItemStack(Items.BARRIER))
             .build()
     );
     
