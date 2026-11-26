@@ -102,6 +102,10 @@ public class ModBundledTabs {
                     output.accept(ModBlocks.CHISELED_TUFF_BRICKS.get());
                 }
                 
+                output.accept(ModBlocks.TRIAL_SPAWNER.get());
+                output.accept(ModBlocks.VAULT.get());
+                output.accept(ModItems.TRIAL_KEY.get());
+                output.accept(ModItems.OMINOUS_TRIAL_KEY.get());
                 output.accept(ModItems.WIND_CHARGE.get());
                 output.accept(ModItems.MACE.get());
             })

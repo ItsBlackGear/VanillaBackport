@@ -1,4 +1,276 @@
 {
+  "block.trial_spawner.about_to_spawn_item": {
+    "sounds": [
+      "block/trial_spawner/about_to_spawn_item"
+    ],
+    "subtitle": "subtitles.block.trial_spawner.about_to_spawn_item"
+  },
+  "block.trial_spawner.ambient": {
+    "sounds": [
+      "block/trial_spawner/ambient1",
+      "block/trial_spawner/ambient2",
+      "block/trial_spawner/ambient3",
+      "block/trial_spawner/ambient4",
+      "block/trial_spawner/ambient5"
+    ],
+    "subtitle": "subtitles.block.trial_spawner.ambient"
+  },
+  "block.trial_spawner.ambient_ominous": {
+    "sounds": [
+      "block/trial_spawner/ambient_ominous1",
+      "block/trial_spawner/ambient_ominous2",
+      "block/trial_spawner/ambient_ominous3",
+      "block/trial_spawner/ambient_ominous4",
+      "block/trial_spawner/ambient_ominous5"
+    ],
+    "subtitle": "subtitles.block.trial_spawner.ambient_ominous"
+  },
+  "block.trial_spawner.break": {
+    "sounds": [
+      {
+        "name": "block/trial_spawner/break1",
+        "volume": 0.9
+      },
+      {
+        "name": "block/trial_spawner/break2",
+        "volume": 0.9
+      },
+      {
+        "name": "block/trial_spawner/break3",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.trial_spawner.close_shutter": {
+    "sounds": [
+      "block/trial_spawner/close_shutter"
+    ],
+    "subtitle": "subtitles.block.trial_spawner.close_shutter"
+  },
+  "block.trial_spawner.detect_player": {
+    "sounds": [
+      "block/trial_spawner/detect_player1",
+      {
+        "name": "block/trial_spawner/detect_player1",
+        "pitch": 0.95
+      },
+      "block/trial_spawner/detect_player2",
+      {
+        "name": "block/trial_spawner/detect_player2",
+        "pitch": 0.95
+      },
+      "block/trial_spawner/detect_player3",
+      {
+        "name": "block/trial_spawner/detect_player3",
+        "pitch": 0.95
+      }
+    ],
+    "subtitle": "subtitles.block.trial_spawner.detect_player"
+  },
+  "block.trial_spawner.eject_item": {
+    "sounds": [
+      "block/trial_spawner/eject_item1"
+    ],
+    "subtitle": "subtitles.block.trial_spawner.eject_item"
+  },
+  "block.trial_spawner.fall": {
+    "sounds": [
+      "block/trial_spawner/step1",
+      "block/trial_spawner/step2",
+      "block/trial_spawner/step3",
+      "block/trial_spawner/step4",
+      "block/trial_spawner/step5"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.trial_spawner.hit": {
+    "sounds": [
+      "block/trial_spawner/step1",
+      "block/trial_spawner/step2",
+      "block/trial_spawner/step3",
+      "block/trial_spawner/step4",
+      "block/trial_spawner/step5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.trial_spawner.ominous_activate": {
+    "sounds": [
+      "block/trial_spawner/ominous_activate"
+    ],
+    "subtitle": "subtitles.block.trial_spawner.ominous_activate"
+  },
+  "block.trial_spawner.open_shutter": {
+    "sounds": [
+      "block/trial_spawner/open_shutter"
+    ],
+    "subtitle": "subtitles.block.trial_spawner.open_shutter"
+  },
+  "block.trial_spawner.place": {
+    "sounds": [
+      "block/trial_spawner/place1",
+      "block/trial_spawner/place2",
+      "block/trial_spawner/place3"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.trial_spawner.spawn_item": {
+    "sounds": [
+      "block/trial_spawner/spawn_item1",
+      "block/trial_spawner/spawn_item2",
+      "block/trial_spawner/spawn_item3"
+    ],
+    "subtitle": "subtitles.block.trial_spawner.spawn_item"
+  },
+  "block.trial_spawner.spawn_item_begin": {
+    "sounds": [
+      "block/trial_spawner/spawn_item_begin1",
+      "block/trial_spawner/spawn_item_begin2",
+      "block/trial_spawner/spawn_item_begin3"
+    ],
+    "subtitle": "subtitles.block.trial_spawner.spawn_item_begin"
+  },
+  "block.trial_spawner.spawn_mob": {
+    "sounds": [
+      "block/trial_spawner/spawn1",
+      "block/trial_spawner/spawn2",
+      "block/trial_spawner/spawn3",
+      "block/trial_spawner/spawn4"
+    ],
+    "subtitle": "subtitles.block.trial_spawner.spawn_mob"
+  },
+  "block.trial_spawner.step": {
+    "sounds": [
+      "block/trial_spawner/step1",
+      "block/trial_spawner/step2",
+      "block/trial_spawner/step3",
+      "block/trial_spawner/step4",
+      "block/trial_spawner/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+
+  "block.vault.activate": {
+    "sounds": [
+      "block/vault/activate"
+    ],
+    "subtitle": "subtitles.block.vault.activate"
+  },
+  "block.vault.ambient": {
+    "sounds": [
+      "block/vault/ambient1",
+      "block/vault/ambient2",
+      "block/vault/ambient3"
+    ],
+    "subtitle": "subtitles.block.vault.ambient"
+  },
+  "block.vault.break": {
+    "sounds": [
+      "block/vault/break1",
+      "block/vault/break2",
+      "block/vault/break3",
+      "block/vault/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.vault.close_shutter": {
+    "sounds": [
+      "block/trial_spawner/close_shutter"
+    ],
+    "subtitle": "subtitles.block.vault.close_shutter"
+  },
+  "block.vault.deactivate": {
+    "sounds": [
+      "block/vault/deactivate"
+    ],
+    "subtitle": "subtitles.block.vault.deactivate"
+  },
+  "block.vault.eject_item": {
+    "sounds": [
+      "block/vault/eject1",
+      "block/vault/eject2",
+      "block/vault/eject3"
+    ],
+    "subtitle": "subtitles.block.vault.eject_item"
+  },
+  "block.vault.fall": {
+    "sounds": [
+      "block/vault/step1",
+      "block/vault/step2",
+      "block/vault/step3",
+      "block/vault/step4",
+      "block/vault/step5",
+      "block/vault/step6",
+      "block/vault/step7",
+      "block/vault/step8"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.vault.hit": {
+    "sounds": [
+      "block/vault/step1",
+      "block/vault/step2",
+      "block/vault/step3",
+      "block/vault/step4",
+      "block/vault/step5",
+      "block/vault/step6",
+      "block/vault/step7",
+      "block/vault/step8"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.vault.insert_item": {
+    "sounds": [
+      "block/vault/insert"
+    ],
+    "subtitle": "subtitles.block.vault.insert_item"
+  },
+  "block.vault.insert_item_fail": {
+    "sounds": [
+      "block/vault/insert_fail"
+    ],
+    "subtitle": "subtitles.block.vault.insert_item_fail"
+  },
+  "block.vault.open_shutter": {
+    "sounds": [
+      "block/vault/open_shutter"
+    ],
+    "subtitle": "subtitles.block.vault.open_shutter"
+  },
+  "block.vault.place": {
+    "sounds": [
+      "block/vault/place1",
+      "block/vault/place2",
+      "block/vault/place3",
+      "block/vault/place4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.vault.reject_rewarded_player": {
+    "sounds": [
+      "block/vault/reject_rewarded_player"
+    ],
+    "subtitle": "subtitles.block.vault.reject_rewarded_player"
+  },
+  "block.vault.step": {
+    "sounds": [
+      "block/vault/step1",
+      "block/vault/step2",
+      "block/vault/step3",
+      "block/vault/step4",
+      "block/vault/step5",
+      "block/vault/step6",
+      "block/vault/step7",
+      "block/vault/step8"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "event.mob_effect.trial_omen": {
+    "sounds": [
+      "event/mob_effects/trial_omen"
+    ],
+    "subtitle": "subtitles.event.mob_effect.trial_omen"
+  },
   "block.crafter.craft": {
     "sounds": [
       {

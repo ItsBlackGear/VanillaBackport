@@ -201,6 +201,28 @@ public class ModBlocks {
     
     public static final Supplier<Block> CHISELED_TUFF_BRICKS = REGISTRIES.register("chiseled_tuff_bricks", Properties.copy(Blocks.TUFF).sound(ModSoundTypes.TUFF_BRICKS));
     
+    public static final Supplier<Block> TRIAL_SPAWNER = REGISTRIES.register("trial_spawner",
+        TrialSpawnerBlock::new,
+        Properties.of()
+            .mapColor(MapColor.STONE)
+            .instrument(NoteBlockInstrument.BASEDRUM)
+            .lightLevel(state -> state.getValue(TrialSpawnerBlock.STATE).lightLevel())
+            .strength(50.0F)
+            .sound(ModSoundTypes.TRIAL_SPAWNER)
+            .isViewBlocking(REGISTRIES::never)
+            .noOcclusion());
+    
+    public static final Supplier<Block> VAULT = REGISTRIES.register("vault",
+        VaultBlock::new,
+        BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE)
+            .instrument(NoteBlockInstrument.BASEDRUM)
+            .noOcclusion()
+            .sound(ModSoundTypes.VAULT)
+            .lightLevel(state -> state.getValue(VaultBlock.STATE).lightLevel())
+            .strength(50.0F)
+    );
+    
     // The Garden Awakens
     
     public static final Supplier<Block> CREAKING_HEART = REGISTRIES.register("creaking_heart",

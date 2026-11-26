@@ -513,23 +513,83 @@ public class VanillaBlockModels extends BlockModelGenerators {
             );
     }
     
+    public void createVault() {
+        Block block = ModBlocks.VAULT.get();
+        TextureMapping inactiveTextures = ModTextureMappings.vault(block, "_front_off", "_side_off", "_top", "_bottom");
+        TextureMapping activeTextures = ModTextureMappings.vault(block, "_front_on", "_side_on", "_top", "_bottom");
+        TextureMapping unlockingTextures = ModTextureMappings.vault(block, "_front_ejecting", "_side_on", "_top", "_bottom");
+        TextureMapping ejectingRewardTextures = ModTextureMappings.vault(block, "_front_ejecting", "_side_on", "_top_ejecting", "_bottom");
+        ResourceLocation inactive = ModModelTemplates.VAULT.create(block, inactiveTextures, this.modelOutput);
+        ResourceLocation active = ModModelTemplates.VAULT.createWithSuffix(block, "_active", activeTextures, this.modelOutput);
+        ResourceLocation unlocking = ModModelTemplates.VAULT.createWithSuffix(block, "_unlocking", unlockingTextures, this.modelOutput);
+        ResourceLocation ejectingReward = ModModelTemplates.VAULT.createWithSuffix(block, "_ejecting_reward", ejectingRewardTextures, this.modelOutput);
+        TextureMapping inactiveTexturesOminous = ModTextureMappings.vault(block, "_front_off_ominous", "_side_off_ominous", "_top_ominous", "_bottom_ominous");
+        TextureMapping activeTextureOminous = ModTextureMappings.vault(block, "_front_on_ominous", "_side_on_ominous", "_top_ominous", "_bottom_ominous");
+        TextureMapping unlockingTexturesOminous = ModTextureMappings.vault(block, "_front_ejecting_ominous", "_side_on_ominous", "_top_ominous", "_bottom_ominous");
+        TextureMapping ejectingRewardTexturesOminous = ModTextureMappings.vault(block, "_front_ejecting_ominous", "_side_on_ominous", "_top_ejecting_ominous", "_bottom_ominous");
+        ResourceLocation inactiveOminous = ModModelTemplates.VAULT.createWithSuffix(block, "_ominous", inactiveTexturesOminous, this.modelOutput);
+        ResourceLocation activeOminous = ModModelTemplates.VAULT.createWithSuffix(block, "_active_ominous", activeTextureOminous, this.modelOutput);
+        ResourceLocation unlockingOminous = ModModelTemplates.VAULT.createWithSuffix(block, "_unlocking_ominous", unlockingTexturesOminous, this.modelOutput);
+        ResourceLocation ejectingRewardOminous = ModModelTemplates.VAULT.createWithSuffix(block, "_ejecting_reward_ominous", ejectingRewardTexturesOminous, this.modelOutput);
+        this.delegateItemModel(block, inactive);
+        this.blockStateOutput.accept(
+            MultiVariantGenerator.multiVariant(block)
+                .with(createHorizontalFacingDispatch())
+                .with(PropertyDispatch.properties(VaultBlock.STATE, VaultBlock.OMINOUS).generate((state, ominous) -> switch (state) {
+                    case INACTIVE -> Variant.variant().with(VariantProperties.MODEL, ominous ? inactiveOminous : inactive);
+                    case ACTIVE -> Variant.variant().with(VariantProperties.MODEL, ominous ? activeOminous : active);
+                    case UNLOCKING -> Variant.variant().with(VariantProperties.MODEL, ominous ? unlockingOminous : unlocking);
+                    case EJECTING -> Variant.variant().with(VariantProperties.MODEL, ominous ? ejectingRewardOminous : ejectingReward);
+                }))
+        );
+    }
+    
     public void createCrafterBlock() {
-        ResourceLocation resourceLocation = ModelLocationUtils.getModelLocation(ModBlocks.CRAFTER.get());
-        ResourceLocation resourceLocation2 = ModelLocationUtils.getModelLocation(ModBlocks.CRAFTER.get(), "_triggered");
-        ResourceLocation resourceLocation3 = ModelLocationUtils.getModelLocation(ModBlocks.CRAFTER.get(), "_crafting");
-        ResourceLocation resourceLocation4 = ModelLocationUtils.getModelLocation(ModBlocks.CRAFTER.get(), "_crafting_triggered");
-        this.blockStateOutput
-            .accept(
-                MultiVariantGenerator.multiVariant(ModBlocks.CRAFTER.get())
-                    .with(PropertyDispatch.property(BlockStateProperties.ORIENTATION).generate(frontAndTop -> this.applyRotation(frontAndTop, Variant.variant())))
-                    .with(
-                        PropertyDispatch.properties(BlockStateProperties.TRIGGERED, CrafterBlock.CRAFTING)
-                            .select(false, false, Variant.variant().with(VariantProperties.MODEL, resourceLocation))
-                            .select(true, true, Variant.variant().with(VariantProperties.MODEL, resourceLocation4))
-                            .select(true, false, Variant.variant().with(VariantProperties.MODEL, resourceLocation2))
-                            .select(false, true, Variant.variant().with(VariantProperties.MODEL, resourceLocation3))
-                    )
-            );
+        ResourceLocation off = ModelLocationUtils.getModelLocation(ModBlocks.CRAFTER.get());
+        ResourceLocation triggered = ModelLocationUtils.getModelLocation(ModBlocks.CRAFTER.get(), "_triggered");
+        ResourceLocation crafting = ModelLocationUtils.getModelLocation(ModBlocks.CRAFTER.get(), "_crafting");
+        ResourceLocation craftingTriggered = ModelLocationUtils.getModelLocation(ModBlocks.CRAFTER.get(), "_crafting_triggered");
+        this.blockStateOutput.accept(
+            MultiVariantGenerator.multiVariant(ModBlocks.CRAFTER.get())
+                .with(PropertyDispatch.property(BlockStateProperties.ORIENTATION).generate(frontAndTop -> this.applyRotation(frontAndTop, Variant.variant())))
+                .with(
+                    PropertyDispatch.properties(BlockStateProperties.TRIGGERED, CrafterBlock.CRAFTING)
+                        .select(false, false, Variant.variant().with(VariantProperties.MODEL, off))
+                        .select(true, true, Variant.variant().with(VariantProperties.MODEL, craftingTriggered))
+                        .select(true, false, Variant.variant().with(VariantProperties.MODEL, triggered))
+                        .select(false, true, Variant.variant().with(VariantProperties.MODEL, crafting))
+                )
+        );
+    }
+    
+    public void createTrialSpawner() {
+        Block block = ModBlocks.TRIAL_SPAWNER.get();
+        TextureMapping inactiveTextures = ModTextureMappings.trialSpawner(block, "_side_inactive", "_top_inactive");
+        TextureMapping activeTextures = ModTextureMappings.trialSpawner(block, "_side_active", "_top_active");
+        TextureMapping ejectingRewardTextures = ModTextureMappings.trialSpawner(block, "_side_active", "_top_ejecting_reward");
+        TextureMapping ominousInactiveTextures = ModTextureMappings.trialSpawner(block, "_side_inactive_ominous", "_top_inactive_ominous");
+        TextureMapping ominousActiveTextures = ModTextureMappings.trialSpawner(block, "_side_active_ominous", "_top_active_ominous");
+        TextureMapping ominousEjectingRewardTextures = ModTextureMappings.trialSpawner(block, "_side_active_ominous", "_top_ejecting_reward_ominous");
+        ResourceLocation inactive = ModModelTemplates.CUBE_BOTTOM_TOP_INNER_FACES.create(block, inactiveTextures, this.modelOutput);
+        ResourceLocation active = ModModelTemplates.CUBE_BOTTOM_TOP_INNER_FACES.createWithSuffix(block, "_active", activeTextures, this.modelOutput);
+        ResourceLocation ejectingReward = ModModelTemplates.CUBE_BOTTOM_TOP_INNER_FACES.createWithSuffix(block, "_ejecting_reward", ejectingRewardTextures, this.modelOutput);
+        ResourceLocation ominousInactive = ModModelTemplates.CUBE_BOTTOM_TOP_INNER_FACES.createWithSuffix(block, "_inactive_ominous", ominousInactiveTextures, this.modelOutput);
+        ResourceLocation ominousActive = ModModelTemplates.CUBE_BOTTOM_TOP_INNER_FACES.createWithSuffix(block, "_active_ominous", ominousActiveTextures, this.modelOutput);
+        ResourceLocation ominousEjectingReward = ModModelTemplates.CUBE_BOTTOM_TOP_INNER_FACES.createWithSuffix(block, "_ejecting_reward_ominous", ominousEjectingRewardTextures, this.modelOutput);
+        this.delegateItemModel(block, inactive);
+        this.blockStateOutput.accept(
+            MultiVariantGenerator.multiVariant(block)
+                .with(
+                    PropertyDispatch.properties(ModBlockStateProperties.TRIAL_SPAWNER_STATE, ModBlockStateProperties.OMINOUS)
+                        .generate(
+                            (state, ominous) -> switch (state) {
+                                case INACTIVE, COOLDOWN -> Variant.variant().with(VariantProperties.MODEL, ominous ? ominousInactive : inactive);
+                                case WAITING_FOR_PLAYERS, ACTIVE, WAITING_FOR_REWARD_EJECTION -> Variant.variant().with(VariantProperties.MODEL, ominous ? ominousActive : active);
+                                case EJECTING_REWARD -> Variant.variant().with(VariantProperties.MODEL, ominous ? ominousEjectingReward : ejectingReward);
+                            }
+                        )
+                )
+        );
     }
     
     public void createCopperBulb(Block bulbBlock) {

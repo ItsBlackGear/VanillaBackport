@@ -32,6 +32,8 @@ public class ModItems {
     
     // Tricky Trials
     
+    public static final Supplier<Item> TRIAL_KEY = REGISTRIES.register("trial_key");
+    public static final Supplier<Item> OMINOUS_TRIAL_KEY = REGISTRIES.register("ominous_trial_key");
     public static final Supplier<Item> WIND_CHARGE = REGISTRIES.register("wind_charge", WindChargeItem::new);
     public static final Supplier<Item> MACE = REGISTRIES.register("mace",
         MaceItem::new,

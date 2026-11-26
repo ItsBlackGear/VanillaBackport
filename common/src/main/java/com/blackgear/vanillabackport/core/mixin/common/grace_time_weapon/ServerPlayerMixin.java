@@ -1,14 +1,11 @@
 package com.blackgear.vanillabackport.core.mixin.common.grace_time_weapon;
 
-import com.blackgear.vanillabackport.common.api.extensions.entity.GraceTimeWeaponHolder;
 import com.blackgear.vanillabackport.common.level.entities.projectile.wind_charge.AffectedByExplosion;
-import com.blackgear.vanillabackport.common.level.entities.projectile.wind_charge.IUpdateEntity;
-import com.blackgear.vanillabackport.common.registries.entities.ModEntityTypes;
+import com.blackgear.vanillabackport.common.registries.ModCriteriaTriggers;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
-import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -25,9 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ServerPlayerMixin extends Player implements AffectedByExplosion {
     @Shadow @Final private static Logger LOGGER;
     
-    @Shadow
-    @Nullable
-    private Vec3 startingToFallPosition;
+    @Shadow @Nullable private Vec3 startingToFallPosition;
     @Unique @Nullable private Vec3 currentExplosionImpactPos;
     @Unique @Nullable private Entity currentExplosionCause;
     
@@ -52,17 +47,16 @@ public abstract class ServerPlayerMixin extends Player implements AffectedByExpl
         }
     }
     
-    @Inject(
-        method = "trackStartFallingPosition",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;position()Lnet/minecraft/world/phys/Vec3;", shift = At.Shift.AFTER)
-    )
+    @Inject(method = "trackStartFallingPosition", at = @At("TAIL"))
     private void vb$onTrackStartFallingPosition(CallbackInfo ci) {
-//        if (this.currentExplosionImpactPos != null && this.currentExplosionImpactPos.y <= this.startingToFallPosition.y) {
-//            //TODO:
-//        }
-        
-        this.currentExplosionImpactPos = null;
-        this.currentExplosionCause = null;
+        if (this.fallDistance > 0.0F && this.startingToFallPosition != null) {
+            if (this.currentExplosionImpactPos != null && this.currentExplosionImpactPos.y <= this.startingToFallPosition.y) {
+                ModCriteriaTriggers.FALL_AFTER_EXPLOSION.trigger((ServerPlayer) (Object) this, this.currentExplosionImpactPos, this.currentExplosionCause);
+            }
+            
+            this.currentExplosionImpactPos = null;
+            this.currentExplosionCause = null;
+        }
     }
     
     @Override

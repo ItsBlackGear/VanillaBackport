@@ -1,10 +1,6 @@
 package com.blackgear.vanillabackport.client.integrations.rendering;
 
-import com.blackgear.vanillabackport.client.api.modules.block_rendering.DynamicBlockRenderingHandler;
-import com.blackgear.vanillabackport.client.level.renderer.block.BackportedBlockRenderer;
-import com.blackgear.vanillabackport.client.level.renderer.block_entity.CopperChestRenderer;
-import com.blackgear.vanillabackport.client.level.renderer.block_entity.CopperGolemStatueRenderer;
-import com.blackgear.vanillabackport.client.level.renderer.block_entity.ShelfRenderer;
+import com.blackgear.vanillabackport.client.level.renderer.block_entity.*;
 import com.blackgear.vanillabackport.client.level.renderer.item.*;
 import com.blackgear.vanillabackport.common.level.blocks.CopperChestBlock;
 import com.blackgear.vanillabackport.common.level.blocks.CopperGolemStatueBlock;
@@ -19,8 +15,6 @@ import net.minecraft.world.item.BannerPatternItem;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 
 import java.util.Set;
 
@@ -63,6 +57,8 @@ public class ItemLikeRendering {
     }
     
     public static void blockEntityRendering(BlockEntityRendererEvent event) {
+        event.register(ModBlockEntities.TRIAL_SPAWNER.get(), TrialSpawnerRenderer::new);
+        event.register(ModBlockEntities.VAULT.get(), VaultRenderer::new);
         event.register(ModBlockEntities.COPPER_CHEST.get(), CopperChestRenderer::new);
         event.register(ModBlockEntities.COPPER_GOLEM_STATUE.get(), CopperGolemStatueRenderer::new);
         event.register(ModBlockEntities.SHELF.get(), ShelfRenderer::new);
@@ -124,6 +120,8 @@ public class ItemLikeRendering {
             ModBlocks.WAXED_EXPOSED_COPPER_TRAPDOOR.get(),
             ModBlocks.WAXED_WEATHERED_COPPER_TRAPDOOR.get(),
             ModBlocks.WAXED_OXIDIZED_COPPER_TRAPDOOR.get(),
+            ModBlocks.TRIAL_SPAWNER.get(),
+            ModBlocks.VAULT.get(),
             ModBlocks.PALE_MOSS_CARPET.get(),
             ModBlocks.PALE_HANGING_MOSS.get(),
             ModBlocks.OPEN_EYEBLOSSOM.get(),

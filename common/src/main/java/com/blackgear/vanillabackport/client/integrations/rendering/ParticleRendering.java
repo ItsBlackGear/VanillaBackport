@@ -5,6 +5,7 @@ import com.blackgear.vanillabackport.client.registries.ModParticles;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.particle.FlameParticle;
+import net.minecraft.client.particle.SpellParticle;
 
 import static com.blackgear.platform.client.GameRendering.*;
 
@@ -19,6 +20,12 @@ public class ParticleRendering {
         event.register(ModParticles.GUST_EMITTER_LARGE, new GustSeedParticle.Provider(3.0, 7, 0));
         event.register(ModParticles.GUST_EMITTER_SMALL, new GustSeedParticle.Provider(1.0, 3, 2));
         event.register(ModParticles.DUST_PILLAR, new DustPillarProvider());
+        event.register(ModParticles.TRIAL_SPAWNER_DETECTED_PLAYER, TrialSpawnerDetectionParticle.Provider::new);
+        event.register(ModParticles.TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS, TrialSpawnerDetectionParticle.Provider::new);
+        event.register(ModParticles.VAULT_CONNECTION, FlyTowardsPositionParticle.VaultConnectionProvider::new);
+        event.register(ModParticles.RAID_OMEN, SpellParticle.Provider::new);
+        event.register(ModParticles.TRIAL_OMEN, SpellParticle.Provider::new);
+        event.register(ModParticles.OMINOUS_SPAWNING, FlyStraightTowardsParticle.OminousSpawnProvider::new);
         
         event.register(ModParticles.PALE_OAK_LEAVES, FallingLeavesParticle.PaleOakProvider::new);
         event.register(ModParticles.TRAIL, TrailParticle.Provider::new);

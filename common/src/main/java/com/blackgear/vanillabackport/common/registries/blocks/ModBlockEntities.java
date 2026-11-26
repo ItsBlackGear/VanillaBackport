@@ -3,6 +3,7 @@ package com.blackgear.vanillabackport.common.registries.blocks;
 import com.blackgear.platform.core.helper.BlockEntityRegistry;
 import com.blackgear.platform.core.helper.BlockEntityTypeBuilder;
 import com.blackgear.vanillabackport.common.level.block_entities.*;
+import com.blackgear.vanillabackport.common.level.block_entities.vault.VaultBlockEntity;
 import com.blackgear.vanillabackport.core.VanillaBackport;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -17,6 +18,16 @@ public class ModBlockEntities {
         BlockEntityTypeBuilder.create(
             CrafterBlockEntity::new,
             ModBlocks.CRAFTER));
+    
+    public static final Supplier<BlockEntityType<TrialSpawnerBlockEntity>> TRIAL_SPAWNER = REGISTRIES.register("trial_spawner",
+        BlockEntityTypeBuilder.create(
+            TrialSpawnerBlockEntity::new,
+            ModBlocks.TRIAL_SPAWNER));
+    
+    public static final Supplier<BlockEntityType<VaultBlockEntity>> VAULT = REGISTRIES.register("vault",
+        BlockEntityTypeBuilder.create(
+            VaultBlockEntity::new,
+            ModBlocks.VAULT));
     
     // The Garden Awakens
     

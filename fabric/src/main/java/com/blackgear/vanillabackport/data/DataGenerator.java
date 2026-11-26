@@ -14,10 +14,7 @@ import com.blackgear.vanillabackport.data.client.ModelGenerator;
 import com.blackgear.vanillabackport.data.client.WaypointStyleProvider;
 import com.blackgear.vanillabackport.data.server.advancement.AdvancementGenerator;
 import com.blackgear.vanillabackport.data.server.builder.*;
-import com.blackgear.vanillabackport.data.server.loot.BlockLootGenerator;
-import com.blackgear.vanillabackport.data.server.loot.ChestLootGenerator;
-import com.blackgear.vanillabackport.data.server.loot.EntityLootGenerator;
-import com.blackgear.vanillabackport.data.server.loot.GiftLootGenerator;
+import com.blackgear.vanillabackport.data.server.loot.*;
 import com.blackgear.vanillabackport.data.server.recipe.RecipeGenerator;
 import com.blackgear.vanillabackport.data.server.tags.*;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
@@ -42,6 +39,7 @@ public class DataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(BlockLootGenerator::new);
         pack.addProvider(EntityLootGenerator::new);
         pack.addProvider(ChestLootGenerator::new);
+        pack.addProvider(EquipmentLootGenerator::new);
 
         pack.addProvider(RecipeGenerator::new);
 

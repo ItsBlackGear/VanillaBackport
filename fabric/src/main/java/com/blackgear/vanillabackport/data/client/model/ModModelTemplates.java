@@ -7,6 +7,9 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.Optional;
 
 public class ModModelTemplates {
+    public static final ModelTemplate CUBE_BOTTOM_TOP_INNER_FACES = block("cube_bottom_top_inner_faces", TextureSlot.TOP, TextureSlot.BOTTOM, TextureSlot.SIDE);
+    public static final ModelTemplate VAULT = block("template_vault", TextureSlot.TOP, TextureSlot.BOTTOM, TextureSlot.SIDE, TextureSlot.FRONT);
+    
     public static final ModelTemplate MOSSY_CARPET_SIDE = block("mossy_carpet_side", TextureSlot.SIDE);
     public static final ModelTemplate DRIED_GHAST = block(
         "dried_ghast",
@@ -23,6 +26,8 @@ public class ModModelTemplates {
     public static final ModelTemplate LEAF_LITTER_2 = block("template_leaf_litter_2", "_2", TextureSlot.TEXTURE);
     public static final ModelTemplate LEAF_LITTER_3 = block("template_leaf_litter_3", "_3", TextureSlot.TEXTURE);
     public static final ModelTemplate LEAF_LITTER_4 = block("template_leaf_litter_4", "_4", TextureSlot.TEXTURE);
+    
+    public static final ModelTemplate FLAT_HANDHELD_MACE_ITEM = item("handheld_mace", TextureSlot.LAYER0);
     
     public static final ModelTemplate CHEST = item("chest", TextureSlot.PARTICLE);
     public static final ModelTemplate COPPER_GOLEM_STATUE = item("template_copper_golem_statue", TextureSlot.PARTICLE);

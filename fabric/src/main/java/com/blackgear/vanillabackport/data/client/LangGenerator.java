@@ -46,6 +46,18 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add("subtitles.item.wolf_armor.damage", "Wolf Armor takes damage");
         builder.add("subtitles.item.wolf_armor.repair", "Wolf Armor is repaired");
         
+        builder.add("advancements.adventure.brush_armadillo.title", "Isn't It Scute");
+        builder.add("advancements.adventure.brush_armadillo.description", "Get Armadillo Scutes from an Armadillo using a Brush");
+        
+        builder.add("advancements.husbandry.whole_pack.title", "The Whole Pack");
+        builder.add("advancements.husbandry.whole_pack.description", "Tame one of each Wolf variant");
+        
+        builder.add("advancements.husbandry.remove_wolf_armor.title", "Shear Brilliance");
+        builder.add("advancements.husbandry.remove_wolf_armor.description", "Remove Wolf Armor from a Wolf using Shears");
+        
+        builder.add("advancements.husbandry.repair_wolf_armor.title", "Good as New");
+        builder.add("advancements.husbandry.repair_wolf_armor.description", "Fully repair damaged Wolf Armor using Armadillo Scutes");
+        
         // Tricky Trials
         
         builder.add(ModBlocks.CRAFTER.get(), "Crafter");
@@ -108,10 +120,18 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add(ModBlocks.TUFF_BRICK_WALL.get(), "Tuff Brick Wall");
         builder.add(ModBlocks.CHISELED_TUFF_BRICKS.get(), "Chiseled Tuff Bricks");
         
+        builder.add(ModBlocks.TRIAL_SPAWNER.get(), "Trial Spawner");
+        builder.add(ModBlocks.VAULT.get(), "Vault");
+        builder.add(ModItems.OMINOUS_TRIAL_KEY.get(), "Ominous Trial Key");
+        builder.add(ModItems.TRIAL_KEY.get(), "Trial Key");
+        
         builder.add(ModItems.WIND_CHARGE.get(), "Wind Charge");
         builder.add(ModItems.MACE.get(), "Mace");
         
         builder.add(ModEntityTypes.WIND_CHARGE.get(), "Wind Charge");
+        
+        builder.add(ModMobEffects.TRIAL_OMEN, "Trial Omen");
+        builder.add(ModMobEffects.RAID_OMEN, "Raid Omen");
         
         builder.add("container.crafter", "Crafter");
         builder.add("gui.togglable_slot", "Click to disable slot");
@@ -123,6 +143,23 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add("subtitles.block.copper_bulb.turn_on", "Copper Bulb turns on");
         builder.add("subtitles.block.copper_trapdoor.close", "Trapdoor closes");
         builder.add("subtitles.block.copper_trapdoor.open", "Trapdoor opens");
+        
+        builder.add("subtitles.block.trial_spawner.about_to_spawn_item", "Ominous item prepares");
+        builder.add("subtitles.block.trial_spawner.ambient", "Trial Spawner crackles");
+        builder.add("subtitles.block.trial_spawner.ambient_charged", "Ominous crackling");
+        builder.add("subtitles.block.trial_spawner.ambient_ominous", "Ominous crackling");
+        builder.add("subtitles.block.trial_spawner.charge_activate", "Omen engulfs Trial Spawner");
+        builder.add("subtitles.block.trial_spawner.close_shutter", "Trial Spawner closes");
+        builder.add("subtitles.block.trial_spawner.detect_player", "Trial Spawner charges up");
+        builder.add("subtitles.block.trial_spawner.eject_item", "Trial Spawner ejects items");
+        builder.add("subtitles.block.trial_spawner.ominous_activate", "Omen engulfs Trial Spawner");
+        builder.add("subtitles.block.trial_spawner.open_shutter", "Trial Spawner opens");
+        builder.add("subtitles.block.trial_spawner.spawn_item", "Ominous item drops");
+        builder.add("subtitles.block.trial_spawner.spawn_item_begin", "Ominous item appears");
+        builder.add("subtitles.block.trial_spawner.spawn_mob", "Trial Spawner spawns a mob");
+        
+        builder.add("subtitles.event.mob_effect.raid_omen", "Raid looms nearby");
+        builder.add("subtitles.event.mob_effect.trial_omen", "Ominous trial looms nearby");
         
         builder.add("subtitles.item.mace.smash_air", "Mace smashes");
         builder.add("subtitles.item.mace.smash_ground", "Mace smashes");
@@ -150,12 +187,33 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add("advancements.adventure.crafters_crafting_crafters.title", "Crafters Crafting Crafters");
         builder.add("advancements.adventure.crafters_crafting_crafters.description", "Be near a Crafter when it crafts a Crafter");
         
+        builder.add("advancements.adventure.minecraft_trials_edition.title", "Minecraft: Trial(s) Edition");
+        builder.add("advancements.adventure.minecraft_trials_edition.description", "Step foot in a Trial Chamber");
+        
+        builder.add("advancements.adventure.revaulting.title", "Revaulting");
+        builder.add("advancements.adventure.revaulting.description", "Unlock an Ominous Vault with an Ominous Trial Key");
+        
+        builder.add("advancements.adventure.under_lock_and_key.title", "Under Lock and Key");
+        builder.add("advancements.adventure.under_lock_and_key.description", "Unlock a Vault with a Trial Key");
+        
+        builder.add("advancements.adventure.who_needs_rockets.title", "Who Needs Rockets?");
+        builder.add("advancements.adventure.who_needs_rockets.description", "Use a Wind Charge to launch yourself upward 8 blocks");
+        
+        builder.add("subtitles.block.vault.activate", "Vault ignites");
+        builder.add("subtitles.block.vault.ambient", "Vault crackles");
+        builder.add("subtitles.block.vault.close_shutter", "Vault closes");
+        builder.add("subtitles.block.vault.deactivate", "Vault extinguishes");
+        builder.add("subtitles.block.vault.eject_item", "Vault ejects item");
+        builder.add("subtitles.block.vault.insert_item", "Vault unlocks");
+        builder.add("subtitles.block.vault.insert_item_fail", "Vault rejects item");
+        builder.add("subtitles.block.vault.open_shutter", "Vault opens");
+        builder.add("subtitles.block.vault.reject_rewarded_player", "Vault rejects player");
+        
+        
         // THE GARDEN AWAKENS
 
-        // Biomes
         builder.add("biome.minecraft.pale_garden", "Pale Garden");
 
-        // Blocks
         builder.add(ModBlocks.PALE_HANGING_MOSS.get(), "Pale Hanging Moss");
         builder.add(ModBlocks.PALE_MOSS_BLOCK.get(), "Pale Moss Block");
         builder.add(ModBlocks.PALE_MOSS_CARPET.get(), "Pale Moss Carpet");
@@ -196,21 +254,17 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add(ModBlocks.RESIN_BRICK_WALL.get(), "Resin Brick Wall");
         builder.add(ModBlocks.CHISELED_RESIN_BRICKS.get(), "Chiseled Resin Bricks");
 
-        // Items
         builder.add(ModItems.PALE_OAK_BOAT.get(), "Pale Oak Boat");
         builder.add(ModItems.PALE_OAK_CHEST_BOAT.get(), "Pale Oak Boat with Chest");
         builder.add(ModItems.RESIN_BRICK.get(), "Resin Brick");
         builder.add(ModItems.CREAKING_SPAWN_EGG.get(), "Creaking Spawn Egg");
 
-        // Entities
         builder.add(ModEntityTypes.CREAKING.get(), "Creaking");
         builder.add(ModEntityTypes.CUSTOM_BOAT.get(), "Boat");
         builder.add(ModEntityTypes.CUSTOM_CHEST_BOAT.get(), "Boat with Chest");
 
-        // Trims
         builder.add("trim_material.minecraft.resin", "Resin Material");
 
-        // Block Subtitles
         builder.add("subtitles.block.creaking_heart.hurt", "Creaking Heart grumbles");
         builder.add("subtitles.block.creaking_heart.idle", "Eerie noise");
         builder.add("subtitles.block.creaking_heart.spawn", "Creaking Heart awakens");
@@ -221,7 +275,6 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add("subtitles.block.eyeblossom.idle", "Eyeblossom whispers");
         builder.add("subtitles.block.eyeblossom.open", "Eyeblossom opens");
 
-        // Entity Subtitles
         builder.add("subtitles.entity.creaking.activate", "Creaking watches");
         builder.add("subtitles.entity.creaking.ambient", "Creaking creaks");
         builder.add("subtitles.entity.creaking.deactivate", "Creaking calms");
@@ -237,7 +290,10 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add("subtitles.entity.parrot.imitate.camel_husk", "Parrot grumphs");
         builder.add("subtitles.entity.parrot.imitate.parched", "Parrot crackles");
         builder.add("subtitles.entity.parrot.imitate.zombie_nautilus", "Parrot gargles");
-
+        
+        builder.add("advancements.adventure.heart_transplanter.title", "Heart Transplanter");
+        builder.add("advancements.adventure.heart_transplanter.description", "Place a Creaking Heart with the correct alignment between two Pale Oak Log blocks");
+        
         // Chase the Skies
         builder.add(ModBlocks.DRIED_GHAST.get(), "Dried Ghast");
 
@@ -305,7 +361,10 @@ public class LangGenerator extends FabricLanguageProvider {
         
         builder.add("gamerule.locatorBar", "Enable player Locator Bar");
         builder.add("gamerule.locatorBar.description", "When enabled, a bar is shown on the screen to indicate the direction of players.");
-
+        
+        builder.add("advancements.husbandry.place_dried_ghast_in_water.title", "Stay Hydrated!");
+        builder.add("advancements.husbandry.place_dried_ghast_in_water.description", "Place a Dried Ghast block into water");
+        
         // Spring to Life
         builder.add(ModBlocks.BUSH.get(), "Bush");
         builder.add(ModBlocks.FIREFLY_BUSH.get(), "Firefly Bush");
@@ -649,22 +708,6 @@ public class LangGenerator extends FabricLanguageProvider {
 
         builder.add("death.attack.sulfurCubeHot", "%1$s died because not just the floor is lava");
         builder.add("death.attack.sulfurCubeHot.player", "%2$s showed %1$s that not just the floor is lava");
-
-        // Advancements
-        builder.add("advancements.adventure.heart_transplanter.title", "Heart Transplanter");
-        builder.add("advancements.adventure.heart_transplanter.description", "Place a Creaking Heart with the correct alignment between two Pale Oak Log blocks");
-
-        builder.add("advancements.husbandry.whole_pack.title", "The Whole Pack");
-        builder.add("advancements.husbandry.whole_pack.description", "Tame one of each Wolf variant");
-
-        builder.add("advancements.husbandry.remove_wolf_armor.title", "Shear Brilliance");
-        builder.add("advancements.husbandry.remove_wolf_armor.description", "Remove Wolf Armor from a Wolf using Shears");
-
-        builder.add("advancements.husbandry.repair_wolf_armor.title", "Good as New");
-        builder.add("advancements.husbandry.repair_wolf_armor.description", "Fully repair damaged Wolf Armor using Armadillo Scutes");
-
-        builder.add("advancements.husbandry.place_dried_ghast_in_water.title", "Stay Hydrated!");
-        builder.add("advancements.husbandry.place_dried_ghast_in_water.description", "Place a Dried Ghast block into water");
 
         builder.add("advancements.husbandry.uh_oh.title", "Uh Oh");
         builder.add("advancements.husbandry.uh_oh.description", "Have a Sulfur Cube absorb a TNT block");

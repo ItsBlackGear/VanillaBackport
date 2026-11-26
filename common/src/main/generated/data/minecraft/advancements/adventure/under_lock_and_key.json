@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "under_lock_and_key": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "minecraft:vault"
+                ],
+                "state": {
+                  "ominous": "false"
+                }
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "minecraft:trial_key"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.adventure.under_lock_and_key.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "minecraft:trial_key"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.adventure.under_lock_and_key.title"
+    }
+  },
+  "requirements": [
+    [
+      "under_lock_and_key"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

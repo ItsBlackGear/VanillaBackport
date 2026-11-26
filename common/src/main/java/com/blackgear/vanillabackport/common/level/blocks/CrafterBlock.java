@@ -2,6 +2,7 @@ package com.blackgear.vanillabackport.common.level.blocks;
 
 import com.blackgear.vanillabackport.common.level.block_entities.CrafterBlockEntity;
 import com.blackgear.vanillabackport.common.level.recipes.RecipeCache;
+import com.blackgear.vanillabackport.common.registries.ModCriteriaTriggers;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlockEntities;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlockStateProperties;
 import com.blackgear.vanillabackport.core.network.handlers.LevelEvents;
@@ -206,11 +207,11 @@ public class CrafterBlock extends BaseEntityBlock {
             DefaultDispenseItemBehavior.spawnItem(level, remaining, 6, direction, itemSpawnOffset);
             
             for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, AABB.ofSize(centerPos, 17.0, 17.0, 17.0))) {
-//                CriteriaTriggers.CRAFTER_RECIPE_CRAFTED.trigger(player, recipe, crafter.getItems());
+                ModCriteriaTriggers.CRAFTER_RECIPE_CRAFTED.trigger(player, recipe.getId(), crafter.getItems());
             }
             
             LevelEvents.CRAFTER_CRAFT.trigger(level, pos, 0);
-            LevelEvents.PARTICLES_SHOOT_WHITE_SMOKE.trigger(level, pos, direction.get3DDataValue());
+            LevelEvents.SHOOT_WHITE_SMOKE.trigger(level, pos, direction.get3DDataValue());
         }
     }
     

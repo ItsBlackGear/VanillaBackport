@@ -29,7 +29,10 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 return new TagHolder(null, BlockTagGenerator.this.getOrCreateTagBuilder(block));
             }
         }.addTags();
-
+        
+        this.getOrCreateTagBuilder(BlockTags.FEATURES_CANNOT_REPLACE)
+            .add(ModBlocks.TRIAL_SPAWNER.get(), ModBlocks.VAULT.get());
+        
         this.getOrCreateTagBuilder(ModBlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS)
             .add(Blocks.BARRIER, Blocks.BEDROCK);
         

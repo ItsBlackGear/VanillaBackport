@@ -6,6 +6,7 @@ import com.blackgear.vanillabackport.common.integrations.dispenser.ArmadilloBrus
 import com.blackgear.vanillabackport.common.integrations.dispenser.BoatDispenseBehavior;
 import com.blackgear.vanillabackport.common.integrations.dispenser.EggVariantProjectileDispenseBehavior;
 import com.blackgear.vanillabackport.common.integrations.dispenser.SulfurCubeBucketDispenseBehavior;
+import com.blackgear.vanillabackport.common.level.block_entities.TrialSpawnerBlockEntity;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.chicken.ChickenVariants;
 import com.blackgear.vanillabackport.common.level.entities.projectile.IceBall;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
@@ -14,13 +15,20 @@ import com.blackgear.vanillabackport.common.registries.items.ModItems;
 import com.blackgear.vanillabackport.common.registries.items.ModPotions;
 import com.blackgear.vanillabackport.core.VanillaBackport;
 import com.blackgear.vanillabackport.core.data.tags.ModItemTags;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 public class BlockIntegrations {
     private static void registerFuel(Event event) {
@@ -287,5 +295,23 @@ public class BlockIntegrations {
         registerOxidables(event);
         registerDispensables(event);
         event.registerPotionBrewing(BlockIntegrations::registerPotionBrewing);
+        event.registerBlockInteraction(context -> {
+            Level level = context.getLevel();
+            ItemStack stack = context.getItemInHand();
+            BlockPos pos = context.getClickedPos();
+            BlockState state = level.getBlockState(pos);
+            if (level instanceof ServerLevel) {
+                if (stack.getItem() instanceof SpawnEggItem egg && level.getBlockEntity(pos) instanceof TrialSpawnerBlockEntity spawner) {
+                    EntityType<?> type = egg.getType(stack.getTag());
+                    spawner.setEntityId(type, level.getRandom());
+                    level.sendBlockUpdated(pos, state, state, 3);
+                    level.gameEvent(context.getPlayer(), GameEvent.BLOCK_CHANGE, pos);
+                    stack.shrink(1);
+                    return InteractionResult.CONSUME;
+                }
+            }
+            
+            return InteractionResult.PASS;
+        });
     }
 }

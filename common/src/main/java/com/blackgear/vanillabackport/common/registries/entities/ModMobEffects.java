@@ -11,6 +11,12 @@ import net.minecraft.world.effect.MobEffectCategory;
 public class ModMobEffects {
     public static final Registrar<MobEffect> REGISTRIES = Registrar.create(Registries.MOB_EFFECT, VanillaBackport.NAMESPACE);
     
+    public static final MobEffect RAID_OMEN = REGISTRIES.register("raid_omen",
+        MobEffectAccessor.createMobEffect(MobEffectCategory.NEUTRAL, 14565464));
+    
+    public static final MobEffect TRIAL_OMEN = REGISTRIES.register("trial_omen",
+        MobEffectAccessor.createMobEffect(MobEffectCategory.NEUTRAL, 1484454));
+    
     public static final MobEffect BREATH_OF_THE_NAUTILUS = REGISTRIES.register("breath_of_the_nautilus",
         MobEffectAccessor.createMobEffect(MobEffectCategory.BENEFICIAL, 65518));
     

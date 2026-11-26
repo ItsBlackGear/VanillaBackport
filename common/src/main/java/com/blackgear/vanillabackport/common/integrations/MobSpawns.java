@@ -1,10 +1,10 @@
 package com.blackgear.vanillabackport.common.integrations;
 
+import com.blackgear.vanillabackport.common.api.extensions.entity.spawn.ModSpawnType;
 import com.blackgear.vanillabackport.core.data.tags.ModBiomeTags;
 import com.blackgear.vanillabackport.core.data.tags.ModBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
@@ -19,11 +19,11 @@ public class MobSpawns {
     }
     
     static boolean checkMonsterSpawnRules(EntityType<? extends Mob> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        return level.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(level, pos, random) && Mob.checkMobSpawnRules(type, level, spawnType, pos, random);
+        return (ModSpawnType.ignoresLightRequirements(spawnType) || Monster.isDarkEnoughToSpawn(level, pos, random)) && Mob.checkMobSpawnRules(type, level, spawnType, pos, random);
     }
     
     static boolean checkSurfaceMonstersSpawnRules(EntityType<? extends Mob> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        return checkMonsterSpawnRules(type, level, spawnType, pos, random) && (spawnType == MobSpawnType.SPAWNER || level.canSeeSky(pos));
+        return checkMonsterSpawnRules(type, level, spawnType, pos, random) && (ModSpawnType.isSpawner(spawnType) || level.canSeeSky(pos));
     }
     
     public static boolean checkColdVariantSpawnRules(EntityType<? extends Monster> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
@@ -37,7 +37,7 @@ public class MobSpawns {
                 checkSkyPos = checkSkyPos.above();
             } while (level.getBlockState(checkSkyPos).is(Blocks.POWDER_SNOW));
             
-            return canSpawn && (spawnType == MobSpawnType.SPAWNER || level.canSeeSky(checkSkyPos.below()));
+            return canSpawn && (ModSpawnType.isSpawner(spawnType) || level.canSeeSky(checkSkyPos.below()));
         }
     }
 }

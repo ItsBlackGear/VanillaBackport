@@ -45,7 +45,7 @@ public class SimpleExplosionDamageCalculator extends ExplosionDamageCalculator {
    }
 
    public float getKnockbackMultiplier(Entity entity) {
-      boolean bl = entity instanceof Player player && player.getAbilities().flying;
-      return bl ? 0.0F : this.knockbackMultiplier.orElse(1.0F);
+      boolean creativeFlying = entity instanceof Player player && player.getAbilities().flying;
+      return creativeFlying ? 0.0F : this.knockbackMultiplier.orElse(1.0F);
    }
 }

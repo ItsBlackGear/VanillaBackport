@@ -96,6 +96,9 @@ public class BlockLootGenerator extends FabricBlockLootTableProvider {
         this.dropSelf(ModBlocks.TUFF_BRICK_WALL.get());
         this.dropSelf(ModBlocks.CHISELED_TUFF_BRICKS.get());
         
+        this.add(ModBlocks.TRIAL_SPAWNER.get(), noDrop());
+        this.add(ModBlocks.VAULT.get(), noDrop());
+        
         // The Garden Awakens
         this.dropSelf(ModBlocks.PALE_OAK_PLANKS.get());
         this.dropSelf(ModBlocks.PALE_OAK_SAPLING.get());

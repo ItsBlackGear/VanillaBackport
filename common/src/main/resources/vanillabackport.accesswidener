@@ -1,5 +1,7 @@
 accessWidener   v2  named
 
+accessible class net/minecraft/world/level/storage/loot/entries/LootPoolSingletonContainer$EntryConstructor
+
 accessible class net/minecraft/world/inventory/MenuType$MenuSupplier
 accessible method net/minecraft/world/inventory/MenuType <init> (Lnet/minecraft/world/inventory/MenuType$MenuSupplier;Lnet/minecraft/world/flag/FeatureFlagSet;)V
 

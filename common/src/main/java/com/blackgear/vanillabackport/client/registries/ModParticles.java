@@ -23,6 +23,12 @@ public class ModParticles {
     public static final ParticleRegistry REGISTRIES = ParticleRegistry.create(VanillaBackport.NAMESPACE);
     
     public static final Supplier<SimpleParticleType> WHITE_SMOKE = REGISTRIES.register("white_smoke", true);
+    public static final Supplier<SimpleParticleType> TRIAL_SPAWNER_DETECTED_PLAYER = REGISTRIES.register("trial_spawner_detection", true);
+    public static final Supplier<SimpleParticleType> TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS = REGISTRIES.register("trial_spawner_detection_ominous", true);
+    public static final Supplier<SimpleParticleType> VAULT_CONNECTION = REGISTRIES.register("vault_connection", true);
+    public static final Supplier<SimpleParticleType> OMINOUS_SPAWNING = REGISTRIES.register("ominous_spawning", true);
+    public static final Supplier<SimpleParticleType> RAID_OMEN = REGISTRIES.register("raid_omen", false);
+    public static final Supplier<SimpleParticleType> TRIAL_OMEN = REGISTRIES.register("trial_omen", false);
     public static final Supplier<SimpleParticleType> GUST = REGISTRIES.register("gust", true);
     public static final Supplier<SimpleParticleType> SMALL_GUST = REGISTRIES.register("small_gust", false);
     public static final Supplier<SimpleParticleType> GUST_EMITTER_LARGE = REGISTRIES.register("gust_emitter_large", true);

@@ -154,12 +154,6 @@
   },
   "requirements": [
     [
-      "minecraft:spotted"
-    ],
-    [
-      "minecraft:pale"
-    ],
-    [
       "minecraft:striped"
     ],
     [
@@ -179,6 +173,12 @@
     ],
     [
       "minecraft:woods"
+    ],
+    [
+      "minecraft:spotted"
+    ],
+    [
+      "minecraft:pale"
     ]
   ],
   "rewards": {

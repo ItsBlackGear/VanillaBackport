@@ -2,6 +2,8 @@ package com.blackgear.vanillabackport.core.util.codec;
 
 import com.blackgear.vanillabackport.core.mixin.common.access.ExtraCodecsAccessor;
 import com.blackgear.vanillabackport.core.util.Utilities.*;
+import com.google.common.collect.Lists;
+import com.google.common.collect.Sets;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -10,6 +12,7 @@ import net.minecraft.Util;
 import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceKey;
@@ -17,8 +20,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.valueproviders.FloatProvider;
 import org.joml.Vector4f;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.Function;
 
 public class AdditionalCodecs {
@@ -42,6 +44,9 @@ public class AdditionalCodecs {
         VECTOR4F,
         vector -> ColorUtils.colorFromFloat(vector.w(), vector.x(), vector.y(), vector.z())
     );
+    
+    public static final Codec<Set<UUID>> UUID_CODEC_SET = Codec.list(UUIDUtil.CODEC).xmap(Sets::newHashSet, Lists::newArrayList);
+    public static final Codec<Set<UUID>> UUID_CODEC_LINKED_SET = Codec.list(UUIDUtil.CODEC).xmap(Sets::newLinkedHashSet, Lists::newArrayList);
 
     private static <T, U> Codec<T> withAlternative(Codec<T> primary, Codec<U> alternative, Function<U, T> converter) {
         return Codec.either(primary, alternative).xmap(either -> either.map(t -> t, converter), Either::left);

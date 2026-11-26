@@ -1,5 +1,7 @@
 package com.blackgear.vanillabackport.common.registries.blocks;
 
+import com.blackgear.vanillabackport.common.level.block_entities.trial_spawner.TrialSpawnerState;
+import com.blackgear.vanillabackport.common.level.block_entities.vault.VaultState;
 import com.blackgear.vanillabackport.common.level.blocks.CopperGolemStatueBlock;
 import com.blackgear.vanillabackport.common.level.blocks.CreakingHeartState;
 import com.blackgear.vanillabackport.common.level.blocks.PotentSulfurState;
@@ -9,6 +11,9 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 public class ModBlockStateProperties {
+    public static final EnumProperty<TrialSpawnerState> TRIAL_SPAWNER_STATE = EnumProperty.create("trial_spawner_state", TrialSpawnerState.class);
+    public static final EnumProperty<VaultState> VAULT_STATE = EnumProperty.create("vault_state", VaultState.class);
+    public static final BooleanProperty OMINOUS = BooleanProperty.create("ominous");
     public static final BooleanProperty CRAFTING = BooleanProperty.create("crafting");
     public static final BooleanProperty TIP = BooleanProperty.create("tip");
     public static final BooleanProperty NATURAL = BooleanProperty.create("natural");

@@ -1,5 +1,8 @@
 package com.blackgear.vanillabackport.data.server.advancement;
 
+import com.blackgear.vanillabackport.common.level.blocks.VaultBlock;
+import com.blackgear.vanillabackport.common.triggers.CrafterRecipeCraftedTrigger;
+import com.blackgear.vanillabackport.common.triggers.FallAfterExplosionTrigger;
 import com.blackgear.vanillabackport.common.triggers.PlayerShearedEquipmentTrigger;
 import com.blackgear.vanillabackport.common.level.blocks.CreakingHeartBlock;
 import com.blackgear.vanillabackport.common.level.blocks.CreakingHeartState;
@@ -40,10 +43,115 @@ public class AdvancementGenerator extends FabricAdvancementProvider {
     }
 
     @Override
-    public void generateAdvancement(Consumer<Advancement> consumer) {
+    public void generateAdvancement(Consumer<Advancement> writer) {
         // Adventure advancements
         Advancement adventure = Advancement.Builder.advancement().build(new ResourceLocation("adventure/root"));
 
+        Advancement.Builder.advancement()
+            .parent(adventure)
+            .display(
+                ModItems.ARMADILLO_SCUTE.get(),
+                Component.translatable("advancements.adventure.brush_armadillo.title"),
+                Component.translatable("advancements.adventure.brush_armadillo.description"),
+                null,
+                FrameType.TASK,
+                true,
+                true,
+                false
+            )
+            .addCriterion(
+                "brush_armadillo",
+                PlayerInteractTrigger.TriggerInstance.itemUsedOnEntity(
+                    ItemPredicate.Builder.item().of(Items.BRUSH),
+                    EntityPredicate.wrap(EntityPredicate.Builder.entity().of(ModEntityTypes.ARMADILLO.get()).build())
+                )
+            )
+            .save(writer, "adventure/brush_armadillo");
+        
+        Advancement underLockAndKey = Advancement.Builder.advancement()
+            .parent(adventure)
+            .display(
+                ModItems.TRIAL_KEY.get(),
+                Component.translatable("advancements.adventure.under_lock_and_key.title"),
+                Component.translatable("advancements.adventure.under_lock_and_key.description"),
+                null,
+                FrameType.TASK,
+                true,
+                true,
+                false
+            )
+            .addCriterion(
+                "under_lock_and_key",
+                ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(
+                    LocationPredicate.Builder.location().setBlock(
+                        BlockPredicate.Builder.block().of(ModBlocks.VAULT.get())
+                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(VaultBlock.OMINOUS, false).build()).build()
+                    ),
+                    ItemPredicate.Builder.item().of(ModItems.TRIAL_KEY.get())
+                )
+            )
+            .save(writer, "adventure/under_lock_and_key");
+        
+        Advancement.Builder.advancement()
+            .parent(underLockAndKey)
+            .display(
+                ModItems.OMINOUS_TRIAL_KEY.get(),
+                Component.translatable("advancements.adventure.revaulting.title"),
+                Component.translatable("advancements.adventure.revaulting.description"),
+                null,
+                FrameType.GOAL,
+                true,
+                true,
+                false
+            )
+            .addCriterion(
+                "revaulting",
+                ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(
+                    LocationPredicate.Builder.location().setBlock(
+                        BlockPredicate.Builder.block().of(ModBlocks.VAULT.get())
+                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(VaultBlock.OMINOUS, true).build()).build()
+                    ),
+                    ItemPredicate.Builder.item().of(ModItems.OMINOUS_TRIAL_KEY.get())
+                )
+            )
+            .save(writer, "adventure/revaulting");
+        
+        Advancement.Builder.advancement()
+            .parent(adventure)
+            .display(
+                ModBlocks.CRAFTER.get(),
+                Component.translatable("advancements.adventure.crafters_crafting_crafters.title"),
+                Component.translatable("advancements.adventure.crafters_crafting_crafters.description"),
+                null,
+                FrameType.TASK,
+                true,
+                true,
+                false
+            )
+            .addCriterion("crafter_crafted_crafter", CrafterRecipeCraftedTrigger.TriggerInstance.craftedItem(new ResourceLocation("crafter")))
+            .save(writer, "adventure/crafters_crafting_crafters");
+        
+        Advancement.Builder.advancement()
+            .parent(adventure)
+            .display(
+                ModItems.WIND_CHARGE.get(),
+                Component.translatable("advancements.adventure.who_needs_rockets.title"),
+                Component.translatable("advancements.adventure.who_needs_rockets.description"),
+                null,
+                FrameType.TASK,
+                true,
+                true,
+                false
+            )
+            .addCriterion(
+                "who_needs_rockets",
+                FallAfterExplosionTrigger.TriggerInstance.fallAfterExplosion(
+                    DistancePredicate.vertical(MinMaxBounds.Doubles.atLeast(7.0)),
+                    EntityPredicate.Builder.entity().of(ModEntityTypes.WIND_CHARGE.get())
+                )
+            )
+            .save(writer, "adventure/who_needs_rockets");
+        
         Advancement.Builder.advancement()
             .parent(adventure)
             .display(
@@ -68,7 +176,7 @@ public class AdvancementGenerator extends FabricAdvancementProvider {
             .addCriterion(
                 "place_pale_oak_log", placedBlockActivatesCreakingHeart(ModBlockTags.PALE_OAK_LOGS)
             )
-            .save(consumer, "adventure/heart_transplanter");
+            .save(writer, "adventure/heart_transplanter");
         
         Advancement killAMob = Advancement.Builder.advancement().build(new ResourceLocation("adventure/kill_a_mob"));
         Advancement.Builder.advancement()
@@ -84,7 +192,7 @@ public class AdvancementGenerator extends FabricAdvancementProvider {
                 false
             )
             .addCriterion("spear_many_mobs", SpearMobsTrigger.TriggerInstance.spearMobs(5))
-            .save(consumer, "adventure/spear_many_mobs");
+            .save(writer, "adventure/spear_many_mobs");
         
         Advancement.Builder.advancement()
             .parent(killAMob)
@@ -105,7 +213,7 @@ public class AdvancementGenerator extends FabricAdvancementProvider {
                     .tag(TagPredicate.is(DamageTypeTags.IS_PROJECTILE))
                     .direct(EntityPredicate.Builder.entity().of(ModEntityTypes.ICE_BALL.get()))
             ))
-            .save(consumer, "adventure/what_goes_around_comes_around");
+            .save(writer, "adventure/what_goes_around_comes_around");
 
         // Husbandry advancements
         Advancement husbandry = Advancement.Builder.advancement().build(new ResourceLocation("husbandry/root"));
@@ -125,7 +233,7 @@ public class AdvancementGenerator extends FabricAdvancementProvider {
                 false
             )
             .rewards(AdvancementRewards.Builder.experience(50))
-            .save(consumer, "husbandry/whole_pack");
+            .save(writer, "husbandry/whole_pack");
 
         Advancement.Builder.advancement()
             .parent(tameAnAnimal)
@@ -146,7 +254,7 @@ public class AdvancementGenerator extends FabricAdvancementProvider {
                     EntityPredicate.wrap(EntityPredicate.Builder.entity().of(EntityType.WOLF).build())
                 )
             )
-            .save(consumer, "husbandry/remove_wolf_armor");
+            .save(writer, "husbandry/remove_wolf_armor");
 
         Advancement.Builder.advancement()
             .parent(tameAnAnimal)
@@ -181,7 +289,7 @@ public class AdvancementGenerator extends FabricAdvancementProvider {
                     )
                 )
             )
-            .save(consumer, "husbandry/repair_wolf_armor");
+            .save(writer, "husbandry/repair_wolf_armor");
 
         Advancement.Builder.advancement()
             .parent(husbandry)
@@ -199,7 +307,7 @@ public class AdvancementGenerator extends FabricAdvancementProvider {
                 "place_dried_ghast_on_water",
                 placedBlockWithProperties(ModBlocks.DRIED_GHAST.get(), BlockStateProperties.WATERLOGGED, String.valueOf(true))
             )
-            .save(consumer, "husbandry/place_dried_ghast_in_water");
+            .save(writer, "husbandry/place_dried_ghast_in_water");
 
         Advancement.Builder.advancement()
             .parent(husbandry)
@@ -239,7 +347,7 @@ public class AdvancementGenerator extends FabricAdvancementProvider {
                             .build()
                     )
                 )
-            ).save(consumer, "husbandry/uh_oh");
+            ).save(writer, "husbandry/uh_oh");
     }
 
     private static CompoundTag getNbt(Consumer<CompoundTag> consumer) {

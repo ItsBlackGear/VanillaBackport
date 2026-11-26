@@ -40,6 +40,38 @@ public class ModSoundEvents {
     public static final Supplier<SoundEvent> POLISHED_TUFF_PLACE = REGISTRIES.register("block.polished_tuff.place");
     public static final Supplier<SoundEvent> POLISHED_TUFF_STEP = REGISTRIES.register("block.polished_tuff.step");
     
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_BREAK = REGISTRIES.register("block.trial_spawner.break");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_STEP = REGISTRIES.register("block.trial_spawner.step");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_PLACE = REGISTRIES.register("block.trial_spawner.place");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_HIT = REGISTRIES.register("block.trial_spawner.hit");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_FALL = REGISTRIES.register("block.trial_spawner.fall");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_SPAWN_MOB = REGISTRIES.register("block.trial_spawner.spawn_mob");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_ABOUT_TO_SPAWN_ITEM = REGISTRIES.register("block.trial_spawner.about_to_spawn_item");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_SPAWN_ITEM = REGISTRIES.register("block.trial_spawner.spawn_item");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_SPAWN_ITEM_BEGIN = REGISTRIES.register("block.trial_spawner.spawn_item_begin");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_DETECT_PLAYER = REGISTRIES.register("block.trial_spawner.detect_player");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_OMINOUS_ACTIVATE = REGISTRIES.register("block.trial_spawner.ominous_activate");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_AMBIENT = REGISTRIES.register("block.trial_spawner.ambient");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_AMBIENT_OMINOUS = REGISTRIES.register("block.trial_spawner.ambient_ominous");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_OPEN_SHUTTER = REGISTRIES.register("block.trial_spawner.open_shutter");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_CLOSE_SHUTTER = REGISTRIES.register("block.trial_spawner.close_shutter");
+    public static final Supplier<SoundEvent> TRIAL_SPAWNER_EJECT_ITEM = REGISTRIES.register("block.trial_spawner.eject_item");
+    
+    public static final Supplier<SoundEvent> VAULT_ACTIVATE = REGISTRIES.register("block.vault.activate");
+    public static final Supplier<SoundEvent> VAULT_AMBIENT = REGISTRIES.register("block.vault.ambient");
+    public static final Supplier<SoundEvent> VAULT_BREAK = REGISTRIES.register("block.vault.break");
+    public static final Supplier<SoundEvent> VAULT_CLOSE_SHUTTER = REGISTRIES.register("block.vault.close_shutter");
+    public static final Supplier<SoundEvent> VAULT_DEACTIVATE = REGISTRIES.register("block.vault.deactivate");
+    public static final Supplier<SoundEvent> VAULT_EJECT_ITEM = REGISTRIES.register("block.vault.eject_item");
+    public static final Supplier<SoundEvent> VAULT_REJECT_REWARDED_PLAYER = REGISTRIES.register("block.vault.reject_rewarded_player");
+    public static final Supplier<SoundEvent> VAULT_FALL = REGISTRIES.register("block.vault.fall");
+    public static final Supplier<SoundEvent> VAULT_HIT = REGISTRIES.register("block.vault.hit");
+    public static final Supplier<SoundEvent> VAULT_INSERT_ITEM = REGISTRIES.register("block.vault.insert_item");
+    public static final Supplier<SoundEvent> VAULT_INSERT_ITEM_FAIL = REGISTRIES.register("block.vault.insert_item_fail");
+    public static final Supplier<SoundEvent> VAULT_OPEN_SHUTTER = REGISTRIES.register("block.vault.open_shutter");
+    public static final Supplier<SoundEvent> VAULT_PLACE = REGISTRIES.register("block.vault.place");
+    public static final Supplier<SoundEvent> VAULT_STEP = REGISTRIES.register("block.vault.step");
+    
     public static final Supplier<SoundEvent> BREEZE_CHARGE = REGISTRIES.register("entity.breeze.charge");
     public static final Supplier<SoundEvent> BREEZE_DEFLECT = REGISTRIES.register("entity.breeze.deflect");
     public static final Supplier<SoundEvent> BREEZE_INHALE = REGISTRIES.register("entity.breeze.inhale");
@@ -62,6 +94,8 @@ public class ModSoundEvents {
     public static final Supplier<SoundEvent> MACE_SMASH_AIR = REGISTRIES.register("item.mace.smash_air");
     public static final Supplier<SoundEvent> MACE_SMASH_GROUND = REGISTRIES.register("item.mace.smash_ground");
     public static final Supplier<SoundEvent> MACE_SMASH_GROUND_HEAVY = REGISTRIES.register("item.mace.smash_ground_heavy");
+    
+    public static final Supplier<SoundEvent> APPLY_EFFECT_TRIAL_OMEN = REGISTRIES.register("event.mob_effect.trial_omen");
     
     // BLOCKS
     public static final Supplier<SoundEvent> EYEBLOSSOM_OPEN_LONG = REGISTRIES.soundEvent("block.eyeblossom.open_long");

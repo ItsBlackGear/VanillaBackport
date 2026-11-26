@@ -2,6 +2,8 @@ package com.blackgear.vanillabackport.client.events;
 
 import com.blackgear.vanillabackport.client.registries.ModParticles;
 import com.blackgear.vanillabackport.client.registries.ModSoundEvents;
+import com.blackgear.vanillabackport.common.level.block_entities.trial_spawner.TrialSpawner;
+import com.blackgear.vanillabackport.common.level.block_entities.vault.VaultBlockEntity;
 import com.blackgear.vanillabackport.core.network.handlers.LevelEvents;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -9,6 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -26,15 +29,70 @@ public class LevelEventHandler {
             RandomSource random = level.getRandom();
             
             switch (event) {
+                // CRAFTER
                 case CRAFTER_CRAFT -> level.playLocalSound(pos, ModSoundEvents.CRAFTER_CRAFT.get(), SoundSource.BLOCKS, 1.0F, 1.0F, false);
                 case CRAFTER_FAIL -> level.playLocalSound(pos, ModSoundEvents.CRAFTER_FAIL.get(), SoundSource.BLOCKS, 1.0F, 1.0F, false);
-                case PARTICLES_SHOOT_WHITE_SMOKE -> this.shootParticles(level, data, pos, random, ModParticles.WHITE_SMOKE.get());
+                case SHOOT_WHITE_SMOKE -> this.shootParticles(level, data, pos, random, ModParticles.WHITE_SMOKE.get());
+                
+                // TRIAL SPAWNER
+                case TRIAL_SPAWNER_SPAWN -> TrialSpawner.addSpawnParticles(level, pos, random, TrialSpawner.FlameParticle.decode(data).particleType);
+                case TRIAL_SPAWNER_SPAWN_MOB_AT -> {
+                    level.playLocalSound(pos, ModSoundEvents.TRIAL_SPAWNER_SPAWN_MOB.get(), SoundSource.BLOCKS, 1.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F, true);
+                    TrialSpawner.addSpawnParticles(level, pos, random, TrialSpawner.FlameParticle.decode(data).particleType);
+                }
+                case TRIAL_SPAWNER_DETECT_PLAYER -> {
+                    level.playLocalSound(pos, ModSoundEvents.TRIAL_SPAWNER_DETECT_PLAYER.get(), SoundSource.BLOCKS, 1.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F, true);
+                    TrialSpawner.addDetectPlayerParticles(level, pos, random, data, ModParticles.TRIAL_SPAWNER_DETECTED_PLAYER.get());
+                }
+                case TRIAL_SPAWNER_EJECT_ITEM -> {
+                    level.playLocalSound(pos, ModSoundEvents.TRIAL_SPAWNER_EJECT_ITEM.get(), SoundSource.BLOCKS, 1.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F, true);
+                    TrialSpawner.addEjectItemParticles(level, pos, random);
+                }
+                case TRIAL_SPAWNER_DETECT_PLAYER_OMINOUS -> {
+                    level.playLocalSound(pos, ModSoundEvents.TRIAL_SPAWNER_DETECT_PLAYER.get(), SoundSource.BLOCKS, 1.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F, true);
+                    TrialSpawner.addDetectPlayerParticles(level, pos, random, data, ModParticles.TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS.get());
+                }
+                case TRIAL_SPAWNER_BECOME_OMINOUS -> {
+                    level.playLocalSound(pos, ModSoundEvents.TRIAL_SPAWNER_OMINOUS_ACTIVATE.get(), SoundSource.BLOCKS, data == 0 ? 0.3F : 1.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F, true);
+                    TrialSpawner.addDetectPlayerParticles(level, pos, random, 0, ModParticles.TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS.get());
+                    TrialSpawner.addBecomeOminousParticles(level, pos, random);
+                }
+                case TRIAL_SPAWNER_SPAWN_ITEM -> {
+                    level.playLocalSound(pos, ModSoundEvents.TRIAL_SPAWNER_SPAWN_ITEM.get(), SoundSource.BLOCKS, 1.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F, true);
+                    TrialSpawner.addSpawnParticles(level, pos, random, TrialSpawner.FlameParticle.decode(data).particleType);
+                }
+                
+                // VAULT
+                case VAULT_ACTIVATE -> {
+                    if (level.getBlockEntity(pos) instanceof VaultBlockEntity vault) {
+                        VaultBlockEntity.Client.emitActivationParticles(
+                            level,
+                            vault.getBlockPos(),
+                            vault.getBlockState(),
+                            vault.getSharedData(),
+                            data == 0 ? ParticleTypes.SMALL_FLAME : ParticleTypes.SOUL_FIRE_FLAME
+                        );
+                        level.playLocalSound(pos, ModSoundEvents.VAULT_ACTIVATE.get(), SoundSource.BLOCKS, 1.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F, true);
+                    }
+                }
+                case VAULT_DEACTIVATE -> {
+                    VaultBlockEntity.Client.emitDeactivationParticles(level, pos, data == 0 ? ParticleTypes.SMALL_FLAME : ParticleTypes.SOUL_FIRE_FLAME);
+                    level.playLocalSound(pos, ModSoundEvents.VAULT_DEACTIVATE.get(), SoundSource.BLOCKS, 1.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F, true);
+                }
+                case VAULT_EJECT_ITEM -> TrialSpawner.addEjectItemParticles(level, pos, random);
+                
+                // MACE
                 case MACE_SMASH -> this.spawnSmashAttackParticles(level, pos, data);
+                
+                // SPELEOTHEMS
                 case SOUND_SULFUR_SPIKE_LAND -> level.playLocalSound(pos, ModSoundEvents.SULFUR_SPIKE_LAND.get(), SoundSource.BLOCKS, 2.0F, random.nextFloat() * 0.1F + 0.9F, false);
                 case SOUND_ICICLE_LAND -> level.playLocalSound(pos, ModSoundEvents.ICICLE_LAND.get(), SoundSource.BLOCKS, 2.0F, random.nextFloat() * 0.1F + 0.9F, false);
+                
+                // CONVERSIONS
                 case CONVERT_ZOMBIE_TO_FROSTBITE -> level.playLocalSound(pos, ModSoundEvents.ZOMBIE_CONVERTED_TO_FROSTBITE.get(), SoundSource.HOSTILE, 2.0F, random.nextFloat() * 0.1F + 0.9F, false);
                 case CONVERT_FROSTBITE_TO_ZOMBIE -> level.playLocalSound(pos, ModSoundEvents.FROSTBITE_CONVERTED_TO_ZOMBIE.get(), SoundSource.HOSTILE, 2.0F, random.nextFloat() * 0.1F + 0.9F, false);
                 case CONVERT_DROWNED_TO_ZOMBIE -> level.playLocalSound(pos, SoundEvents.ZOMBIE_CONVERTED_TO_DROWNED, SoundSource.HOSTILE, 2.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F, false);
+                
                 default -> {}
             }
         }

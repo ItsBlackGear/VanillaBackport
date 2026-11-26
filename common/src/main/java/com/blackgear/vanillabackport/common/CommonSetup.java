@@ -19,6 +19,8 @@ import com.blackgear.vanillabackport.common.api.modules.sound_variant.WolfSoundV
 import com.blackgear.vanillabackport.common.integrations.BlockIntegrations;
 import com.blackgear.vanillabackport.common.integrations.MobIntegrations;
 import com.blackgear.vanillabackport.common.integrations.TradeIntegrations;
+import com.blackgear.vanillabackport.common.level.block_entities.trial_spawner.TrialSpawnerConfig;
+import com.blackgear.vanillabackport.common.level.block_entities.trial_spawner.TrialSpawnerConfigs;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.cat.CatDataVariant;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.cat.CatDataVariants;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.chicken.ChickenVariant;
@@ -48,6 +50,7 @@ public class CommonSetup {
     public static void setup() {
         ResourceReloadManager.registerServer(event -> {
             event.register(VanillaBackport.resource("wolf_sound_variant"), WolfSoundVariants.REGISTRIES, WolfSoundVariant.CODEC);
+            event.register(VanillaBackport.resource("trial_spawner"), TrialSpawnerConfigs.REGISTRIES, TrialSpawnerConfig.CODEC);
             event.register(VanillaBackport.resource("cow_variant"), CowVariants.REGISTRIES, CowVariant.CODEC);
             event.register(VanillaBackport.resource("chicken_variant"), ChickenVariants.REGISTRIES, ChickenVariant.CODEC);
             event.register(VanillaBackport.resource("pig_variant"), PigVariants.REGISTRIES, PigVariant.CODEC);

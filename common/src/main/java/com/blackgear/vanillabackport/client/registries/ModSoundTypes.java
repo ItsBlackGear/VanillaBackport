@@ -36,6 +36,20 @@ public class ModSoundTypes {
         ModSoundEvents.TUFF_BRICKS_HIT,
         ModSoundEvents.TUFF_BRICKS_FALL
     );
+    public static final SoundType TRIAL_SPAWNER = REGISTRIES.soundType(
+        ModSoundEvents.TRIAL_SPAWNER_BREAK,
+        ModSoundEvents.TRIAL_SPAWNER_STEP,
+        ModSoundEvents.TRIAL_SPAWNER_PLACE,
+        ModSoundEvents.TRIAL_SPAWNER_HIT,
+        ModSoundEvents.TRIAL_SPAWNER_FALL
+    );
+    public static final SoundType VAULT = REGISTRIES.soundType(
+        ModSoundEvents.VAULT_BREAK,
+        ModSoundEvents.VAULT_STEP,
+        ModSoundEvents.VAULT_PLACE,
+        ModSoundEvents.VAULT_HIT,
+        ModSoundEvents.VAULT_FALL
+    );
     public static final SoundType CREAKING_HEART = REGISTRIES.soundType(
         ModSoundEvents.CREAKING_HEART_BREAK,
         ModSoundEvents.CREAKING_HEART_STEP,

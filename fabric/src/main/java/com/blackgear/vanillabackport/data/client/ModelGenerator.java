@@ -3,6 +3,7 @@ package com.blackgear.vanillabackport.data.client;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.blackgear.vanillabackport.common.registries.items.ModItems;
 import com.blackgear.vanillabackport.core.data.BlockFamilies;
+import com.blackgear.vanillabackport.data.client.model.ModModelTemplates;
 import com.blackgear.vanillabackport.data.client.model.provider.VanillaBlockModels;
 import com.blackgear.vanillabackport.data.client.model.provider.VanillaItemModels;
 import com.blackgear.vanillabackport.data.client.model.provider.VanillaModelGenerator;
@@ -70,6 +71,9 @@ public class ModelGenerator extends VanillaModelGenerator {
         gen.copyTrapdoorModel(ModBlocks.EXPOSED_COPPER_TRAPDOOR.get(), ModBlocks.WAXED_EXPOSED_COPPER_TRAPDOOR.get());
         gen.copyTrapdoorModel(ModBlocks.WEATHERED_COPPER_TRAPDOOR.get(), ModBlocks.WAXED_WEATHERED_COPPER_TRAPDOOR.get());
         gen.copyTrapdoorModel(ModBlocks.OXIDIZED_COPPER_TRAPDOOR.get(), ModBlocks.WAXED_OXIDIZED_COPPER_TRAPDOOR.get());
+        
+        gen.createTrialSpawner();
+        gen.createVault();
         
         // The Garden Awakens
         gen.createHangingSign(ModBlocks.STRIPPED_PALE_OAK_LOG.get(), ModBlocks.PALE_OAK_HANGING_SIGN.getFirst().get(), ModBlocks.PALE_OAK_HANGING_SIGN.getSecond().get());
@@ -199,8 +203,10 @@ public class ModelGenerator extends VanillaModelGenerator {
         gen.generateItemWithOverlay(ModItems.WOLF_ARMOR.get());
         
         // Tricky Trials
+        gen.createFlatItem(ModItems.TRIAL_KEY.get());
+        gen.createFlatItem(ModItems.OMINOUS_TRIAL_KEY.get());
         gen.createFlatItem(ModItems.WIND_CHARGE.get());
-        gen.createHandheldItem(ModItems.MACE.get());
+        gen.generateFlatItem(ModItems.MACE.get(), ModModelTemplates.FLAT_HANDHELD_MACE_ITEM);
 
         // The Garden Awakens
         gen.createFlatItem(ModItems.RESIN_BRICK.get());
