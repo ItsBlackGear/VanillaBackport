@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -33,7 +34,7 @@ public abstract class ServerLevelMixin extends Level {
     private void findLightningRods(BlockPos center, CallbackInfoReturnable<Optional<BlockPos>> cir) {
         Optional<BlockPos> nearbyLightningRod = this.getPoiManager()
             .findClosest(
-                p -> p.is(ModPoiTypes.LIGHTNING_RODS),
+                p -> p.is(ModPoiTypes.LIGHTNING_RODS) || p.is(PoiTypes.LIGHTNING_ROD),
                 pos -> pos.getY() == this.getHeight(Heightmap.Types.WORLD_SURFACE, pos.getX(), pos.getZ()) - 1,
                 center,
                 128,
