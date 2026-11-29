@@ -9,6 +9,10 @@ import net.minecraft.resources.ResourceLocation;
 public class ModRenderTypes {
     protected static final RenderStateShard.ShaderStateShard RENDERTYPE_BREEZE_WIND_SHADER = new RenderStateShard.ShaderStateShard(ModShaders::getRendertypeBreezeWindShader);
     
+    public static RenderType breezeEyes(ResourceLocation location) {
+        return RenderType.entityTranslucentEmissive(location, false);
+    }
+    
     public static RenderType breezeWind(ResourceLocation location, float xOffset, float yOffset) {
         return RenderType.create(
             "breeze_wind",

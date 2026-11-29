@@ -244,7 +244,7 @@ public class VaultBlockEntity extends BlockEntity {
 				} else if (serverData.hasRewardedPlayer(player)) {
 					playInsertFailSound(level, serverData, pos, ModSoundEvents.VAULT_REJECT_REWARDED_PLAYER.get());
 				} else {
-					List<ItemStack> itemsToEject = resolveItemsToEject(level, config, pos, player);
+					List<ItemStack> itemsToEject = resolveItemsToEject(level, config, pos, player, stack);
 					if (!itemsToEject.isEmpty()) {
 						player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
 						if (!player.isCreative()) stack.shrink(config.keyItem().getCount());
@@ -286,12 +286,13 @@ public class VaultBlockEntity extends BlockEntity {
 			setVaultState(level, pos, state, state.setValue(VaultBlock.STATE, VaultState.UNLOCKING), config, sharedData);
 		}
 
-		private static List<ItemStack> resolveItemsToEject(ServerLevel serverLevel, VaultConfig config, BlockPos pos, Player player) {
+		private static List<ItemStack> resolveItemsToEject(ServerLevel serverLevel, VaultConfig config, BlockPos pos, Player player, ItemStack stack) {
 			LootTable lootTable = serverLevel.getServer().getLootData().getLootTable(config.lootTable());
 			LootParams params = new Builder(serverLevel)
 				.withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
 				.withLuck(player.getLuck())
 				.withParameter(LootContextParams.THIS_ENTITY, player)
+				.withParameter(LootContextParams.TOOL, stack)
 				.create(ModLootContextParamSets.VAULT);
 			return lootTable.getRandomItems(params);
 		}

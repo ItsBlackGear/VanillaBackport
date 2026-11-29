@@ -137,6 +137,13 @@ public class Utilities {
             return new Vec2(source.x * cosine - source.y * sine, source.y * cosine + source.x * sine);
         }
         
+        public static boolean closerThan(Vec3 source, Vec3 target, double horizontalDistance, double verticalDistance) {
+            double x = target.x() - source.x();
+            double y = target.y() - source.y();
+            double z = target.z() - source.z();
+            return Mth.lengthSquared(x, z) < Mth.square(horizontalDistance) && Math.abs(y) < verticalDistance;
+        }
+        
         public static Vec3 applyLocalCoordinatesToRotation(Vec2 rotation, Vec3 direction) {
             float yCos = Mth.cos((rotation.y + 90.0F) * Mth.DEG_TO_RAD);
             float ySin = Mth.sin((rotation.y + 90.0F) * Mth.DEG_TO_RAD);

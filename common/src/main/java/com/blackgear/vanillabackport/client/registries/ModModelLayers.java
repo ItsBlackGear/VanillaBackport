@@ -14,7 +14,15 @@ public class ModModelLayers {
     
     // TRICKY TRIALS
     public static final ModelLayerLocation WIND_CHARGE = registerBuiltIn("wind_charge");
-
+    
+    public static final ModelLayerLocation BOGGED = register("bogged");
+    public static final ModelLayerLocation BOGGED_OUTER_LAYER = register("bogged", "outer");
+    public static final ModelLayerLocation BOGGED_INNER_ARMOR = register("bogged", "inner_armor");
+    public static final ModelLayerLocation BOGGED_OUTER_ARMOR = register("bogged", "outer_armor");
+    
+    public static final ModelLayerLocation BREEZE = register("breeze");
+    public static final ModelLayerLocation BREEZE_WIND = register("breeze_wind");
+    
     // THE GARDEN AWAKENS
     public static final ModelLayerLocation CREAKING = register("creaking");
     public static final ModelLayerLocation CUSTOM_BOAT = register("custom_boat");

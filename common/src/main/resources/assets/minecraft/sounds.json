@@ -1,4 +1,127 @@
 {
+  "block.heavy_core.break": {
+    "sounds": [
+      "block/heavy_core/break1",
+      "block/heavy_core/break2",
+      "block/heavy_core/break3",
+      "block/heavy_core/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.heavy_core.fall": {
+    "sounds": [
+      "block/heavy_core/step1",
+      "block/heavy_core/step2",
+      "block/heavy_core/step3",
+      "block/heavy_core/step4"
+    ]
+  },
+  "block.heavy_core.hit": {
+    "sounds": [
+      "block/heavy_core/step1",
+      "block/heavy_core/step2",
+      "block/heavy_core/step3",
+      "block/heavy_core/step4"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.heavy_core.place": {
+    "sounds": [
+      "block/heavy_core/break1",
+      "block/heavy_core/break2",
+      "block/heavy_core/break3",
+      "block/heavy_core/break4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.heavy_core.step": {
+    "sounds": [
+      "block/heavy_core/step1",
+      "block/heavy_core/step2",
+      "block/heavy_core/step3",
+      "block/heavy_core/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.parrot.imitate.bogged": {
+    "sounds": [
+      {
+        "name": "entity.bogged.ambient",
+        "pitch": 1.7,
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.parrot.imitate.bogged"
+  },
+  "entity.bogged.ambient": {
+    "sounds": [
+      "mob/bogged/ambient1",
+      "mob/bogged/ambient2",
+      "mob/bogged/ambient3",
+      "mob/bogged/ambient4"
+    ],
+    "subtitle": "subtitles.entity.bogged.ambient"
+  },
+  "entity.bogged.death": {
+    "sounds": [
+      "mob/bogged/death"
+    ],
+    "subtitle": "subtitles.entity.bogged.death"
+  },
+  "entity.bogged.hurt": {
+    "sounds": [
+      "mob/bogged/hurt1",
+      "mob/bogged/hurt2",
+      "mob/bogged/hurt3",
+      "mob/bogged/hurt4"
+    ],
+    "subtitle": "subtitles.entity.bogged.hurt"
+  },
+  "entity.bogged.shear": {
+    "sounds": [
+      "mob/sheep/shear"
+    ],
+    "subtitle": "subtitles.item.shears.shear"
+  },
+  "entity.bogged.step": {
+    "sounds": [
+      "mob/bogged/step1",
+      "mob/bogged/step2",
+      "mob/bogged/step3",
+      "mob/bogged/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "music_disc.precipice": {
+    "sounds": [
+      {
+        "name": "records/precipice",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.creator": {
+    "sounds": [
+      {
+        "name": "records/creator",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.creator_music_box": {
+    "sounds": [
+      {
+        "name": "records/creator_music_box",
+        "stream": true
+      }
+    ]
+  },
+  "item.ominous_bottle.dispose": {
+    "sounds": [
+      "item/ominous_bottle/dispose"
+    ],
+    "subtitle": "subtitles.item.ominous_bottle.dispose"
+  },
   "block.trial_spawner.about_to_spawn_item": {
     "sounds": [
       "block/trial_spawner/about_to_spawn_item"

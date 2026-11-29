@@ -5,7 +5,6 @@ import com.blackgear.vanillabackport.common.registries.loot.ModLootContextParamS
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
@@ -51,10 +50,9 @@ public interface EquipmentUser {
             List<ItemStack> possibleEquipment = table.getRandomItems(lootParams, optionalLootTableSeed);
             List<EquipmentSlot> insertedIntoSlots = new ArrayList<>();
             
-            for (ItemStack toEquip : possibleEquipment) {
-                EquipmentSlot slot = this.resolveSlot(toEquip, insertedIntoSlots);
+            for (ItemStack equipped : possibleEquipment) {
+                EquipmentSlot slot = this.resolveSlot(equipped, insertedIntoSlots);
                 if (slot != null) {
-                    ItemStack equipped = toEquip;
                     this.mob().setItemSlot(slot, equipped);
                     Float dropChance = dropChances.get(slot);
                     if (dropChance != null) {

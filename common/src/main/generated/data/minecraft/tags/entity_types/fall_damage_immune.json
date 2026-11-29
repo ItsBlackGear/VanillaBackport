@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "minecraft:breeze",
     "minecraft:happy_ghast"
   ]
 }

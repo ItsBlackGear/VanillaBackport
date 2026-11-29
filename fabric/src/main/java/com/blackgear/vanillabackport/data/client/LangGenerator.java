@@ -123,15 +123,20 @@ public class LangGenerator extends FabricLanguageProvider {
         
         builder.add(ModBlocks.TRIAL_SPAWNER.get(), "Trial Spawner");
         builder.add(ModBlocks.VAULT.get(), "Vault");
-        builder.add(ModItems.OMINOUS_TRIAL_KEY.get(), "Ominous Trial Key");
-        builder.add(ModItems.TRIAL_KEY.get(), "Trial Key");
+        builder.add(ModBlocks.HEAVY_CORE.get(), "Heavy Core");
         
+        builder.add(ModItems.TRIAL_KEY.get(), "Trial Key");
+        builder.add(ModItems.OMINOUS_TRIAL_KEY.get(), "Ominous Trial Key");
         builder.add(ModItems.WIND_CHARGE.get(), "Wind Charge");
         builder.add(ModItems.MACE.get(), "Mace");
         builder.add(ModItems.BREEZE_ROD.get(), "Breeze Rod");
         builder.add(ModItems.OMINOUS_BOTTLE.get(), "Ominous Bottle");
+        builder.add(ModItems.BOGGED_SPAWN_EGG.get(), "Bogged Spawn Egg");
+        builder.add(ModItems.BREEZE_SPAWN_EGG.get(), "Breeze Spawn Egg");
         
         builder.add(ModEntityTypes.WIND_CHARGE.get(), "Wind Charge");
+        builder.add(ModEntityTypes.OMINOUS_ITEM_SPAWNER.get(), "Ominous Item Spawner");
+        builder.add(ModEntityTypes.BOGGED.get(), "Bogged");
         
         builder.add(ModMobEffects.TRIAL_OMEN, "Trial Omen");
         builder.add(ModMobEffects.RAID_OMEN, "Raid Omen");
@@ -181,26 +186,44 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add("subtitles.entity.breeze.whirl", "Breeze whirls");
         builder.add("subtitles.entity.breeze.wind_burst", "Wind Charge bursts");
         builder.add("subtitles.entity.generic.wind_burst", "Wind Charge bursts");
+        builder.add("subtitles.entity.wind_charge.throw", "Wind Charge flies");
         builder.add("subtitles.entity.wind_charge.wind_burst", "Wind Charge bursts");
+        
+        builder.add("subtitles.entity.bogged.ambient", "Bogged rattles");
+        builder.add("subtitles.entity.bogged.death", "Bogged dies");
+        builder.add("subtitles.entity.bogged.hurt", "Bogged hurts");
+        
+        builder.add("subtitles.entity.parrot.imitate.bogged", "Parrot rattles");
+        
+        builder.add("subtitles.entity.parrot.imitate.breeze", "Parrot whirs");
         
         builder.add("enchantment.minecraft.density", "Density");
         builder.add("enchantment.minecraft.breach", "Breach");
         builder.add("enchantment.minecraft.wind_burst", "Wind Burst");
         
-        builder.add("advancements.adventure.crafters_crafting_crafters.title", "Crafters Crafting Crafters");
-        builder.add("advancements.adventure.crafters_crafting_crafters.description", "Be near a Crafter when it crafts a Crafter");
-        
         builder.add("advancements.adventure.minecraft_trials_edition.title", "Minecraft: Trial(s) Edition");
         builder.add("advancements.adventure.minecraft_trials_edition.description", "Step foot in a Trial Chamber");
         
-        builder.add("advancements.adventure.revaulting.title", "Revaulting");
-        builder.add("advancements.adventure.revaulting.description", "Unlock an Ominous Vault with an Ominous Trial Key");
+        builder.add("advancements.adventure.lighten_up.title", "Lighten Up");
+        builder.add("advancements.adventure.lighten_up.description", "Scrape a Copper Bulb with an Axe to make it brighter");
         
         builder.add("advancements.adventure.under_lock_and_key.title", "Under Lock and Key");
         builder.add("advancements.adventure.under_lock_and_key.description", "Unlock a Vault with a Trial Key");
         
+        builder.add("advancements.adventure.revaulting.title", "Revaulting");
+        builder.add("advancements.adventure.revaulting.description", "Unlock an Ominous Vault with an Ominous Trial Key");
+        
+        builder.add("advancements.adventure.blowback.title", "Blowback");
+        builder.add("advancements.adventure.blowback.description", "Kill a Breeze with a deflected Breeze-shot Wind Charge");
+        
+        builder.add("advancements.adventure.crafters_crafting_crafters.title", "Crafters Crafting Crafters");
+        builder.add("advancements.adventure.crafters_crafting_crafters.description", "Be near a Crafter when it crafts a Crafter");
+        
         builder.add("advancements.adventure.who_needs_rockets.title", "Who Needs Rockets?");
         builder.add("advancements.adventure.who_needs_rockets.description", "Use a Wind Charge to launch yourself upward 8 blocks");
+        
+        builder.add("advancements.adventure.overoverkill.title", "Over-Overkill");
+        builder.add("advancements.adventure.overoverkill.description", "Deal 50 hearts of damage in a single hit using the Mace");
         
         builder.add("subtitles.block.vault.activate", "Vault ignites");
         builder.add("subtitles.block.vault.ambient", "Vault crackles");
@@ -212,6 +235,14 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add("subtitles.block.vault.open_shutter", "Vault opens");
         builder.add("subtitles.block.vault.reject_rewarded_player", "Vault rejects player");
         
+        builder.add("item.minecraft.music_disc_creator", "Music Disc");
+        builder.add("item.minecraft.music_disc_creator.desc", "Lena Raine - Creator");
+        
+        builder.add("item.minecraft.music_disc_creator_music_box", "Music Disc");
+        builder.add("item.minecraft.music_disc_creator_music_box.desc", "Lena Raine - Creator (Music Box)");
+        
+        builder.add("item.minecraft.music_disc_precipice", "Music Disc");
+        builder.add("item.minecraft.music_disc_precipice.desc", "Aaron Cherof - Precipice");
         
         // THE GARDEN AWAKENS
 

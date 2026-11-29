@@ -21,12 +21,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:music_disc_otherside",
+          "name": "minecraft:music_disc_creator",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_block"
+          "name": "minecraft:heavy_core"
         }
       ],
       "rolls": 1.0

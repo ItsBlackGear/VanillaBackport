@@ -79,7 +79,7 @@ public abstract class ExplosionMixin {
             exploded.setCurrentExplosionImpactPos(player.position());
             exploded.setCurrentExplosionCause(this.source);
             
-            boolean windCharge = this.source != null && this.source.getType() == ModEntityTypes.WIND_CHARGE;
+            boolean windCharge = this.source != null && this.source.getType() == ModEntityTypes.BREEZE_WIND_CHARGE;
             boolean windBurst = this.damageCalculator instanceof SimpleExplosionDamageCalculator;
             if (windCharge || windBurst) {
                 GraceTimeWeaponHolder.of(player).setIgnoreFallDamageFromCurrentImpulse(true, player.position());

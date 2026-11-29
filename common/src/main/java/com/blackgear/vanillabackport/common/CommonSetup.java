@@ -71,6 +71,8 @@ public class CommonSetup {
             BiomePlacement.registerBiomePlacements(BiomeGeneration::bootstrap);
             BlockIntegration.registerIntegrations(BlockIntegrations::bootstrap);
             TradeIntegration.registerVillagerTrades(TradeIntegrations::bootstrap);
+            Parrot.MOB_SOUND_MAP.put(ModEntityTypes.BOGGED.get(), ModSoundEvents.PARROT_IMITATE_BOGGED.get());
+            Parrot.MOB_SOUND_MAP.put(ModEntityTypes.BREEZE.get(), ModSoundEvents.PARROT_IMITATE_BREEZE.get());
             Parrot.MOB_SOUND_MAP.put(ModEntityTypes.CREAKING.get(), ModSoundEvents.PARROT_IMITATE_CREAKING.get());
             Parrot.MOB_SOUND_MAP.put(ModEntityTypes.PARCHED.get(), ModSoundEvents.PARROT_IMITATE_PARCHED.get());
             Parrot.MOB_SOUND_MAP.put(ModEntityTypes.CAMEL_HUSK.get(), ModSoundEvents.PARROT_IMITATE_CAMEL_HUSK.get());

@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:adventure/root",
+  "parent": "minecraft:adventure/minecraft_trials_edition",
   "criteria": {
     "under_lock_and_key": {
       "conditions": {

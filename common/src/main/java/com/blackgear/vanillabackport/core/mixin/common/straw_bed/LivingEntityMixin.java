@@ -71,7 +71,7 @@ public abstract class LivingEntityMixin {
                 });
                 
                 Vec3 lookVector = Vec3.atBottomCenterOf(pos).subtract(standUpPos).normalize();
-                float yaw = (float) Mth.wrapDegrees(Mth.atan2(lookVector.z, lookVector.x) * (180.0 / Math.PI) - 90.0);
+                float yaw = (float) Mth.wrapDegrees(Mth.atan2(lookVector.z, lookVector.x) * Mth.RAD_TO_DEG - 90.0);
                 
                 entity.setPos(standUpPos.x, standUpPos.y, standUpPos.z);
                 entity.setYRot(yaw);

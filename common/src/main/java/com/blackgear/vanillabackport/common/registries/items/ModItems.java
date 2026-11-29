@@ -26,9 +26,10 @@ public class ModItems {
     // Armored Paws
     
     public static final Supplier<Item> ARMADILLO_SCUTE = REGISTRIES.register("armadillo_scute");
-    public static final Supplier<Item> ARMADILLO_SPAWN_EGG = REGISTRIES.register("armadillo_spawn_egg",
-        () -> ItemRegistry.createSpawnEgg(ModEntityTypes.ARMADILLO, 11366765, 8538184, new Properties()));
-    public static final Supplier<Item> WOLF_ARMOR = REGISTRIES.register("wolf_armor", WolfArmorItem::new, new Properties().durability(64));
+    public static final Supplier<Item> ARMADILLO_SPAWN_EGG = REGISTRIES.register("armadillo_spawn_egg", properties ->
+        ItemRegistry.createSpawnEgg(ModEntityTypes.ARMADILLO, 11366765, 8538184, properties));
+    public static final Supplier<Item> WOLF_ARMOR = REGISTRIES.register("wolf_armor", WolfArmorItem::new,
+        new Properties().durability(64));
     
     // Tricky Trials
     
@@ -43,6 +44,28 @@ public class ModItems {
         new Properties()
             .food(ModFoods.OMINOUS_BOTTLE));
     public static final Supplier<Item> BREEZE_ROD = REGISTRIES.register("breeze_rod");
+    
+    public static final Supplier<Item> MUSIC_DISC_PRECIPICE = REGISTRIES.register("music_disc_precipice", properties ->
+        new RecordItem(13, ModSoundEvents.MUSIC_DISC_PRECIPICE.get(), properties, 299),
+        new Properties()
+            .stacksTo(1)
+            .rarity(Rarity.RARE));
+    public static final Supplier<Item> MUSIC_DISC_CREATOR = REGISTRIES.register("music_disc_creator", properties ->
+        new RecordItem(12, ModSoundEvents.MUSIC_DISC_CREATOR.get(), properties, 176),
+        new Properties()
+            .stacksTo(1)
+            .rarity(Rarity.RARE));
+    public static final Supplier<Item> MUSIC_DISC_CREATOR_MUSIC_BOX = REGISTRIES.register("music_disc_creator_music_box",
+        properties -> new RecordItem(11, ModSoundEvents.MUSIC_DISC_CREATOR_MUSIC_BOX.get(), properties, 73),
+        new Properties()
+            .stacksTo(1)
+            .rarity(Rarity.RARE));
+    
+    public static final Supplier<Item> BOGGED_SPAWN_EGG = REGISTRIES.register("bogged_spawn_egg", properties ->
+        ItemRegistry.createSpawnEgg(ModEntityTypes.BOGGED, 9084018, 3231003, properties));
+    
+    public static final Supplier<Item> BREEZE_SPAWN_EGG = REGISTRIES.register("breeze_spawn_egg", properties ->
+        ItemRegistry.createSpawnEgg(ModEntityTypes.BREEZE, 11506911, 9529055, properties));
     
     // Bundles of Bravery
     

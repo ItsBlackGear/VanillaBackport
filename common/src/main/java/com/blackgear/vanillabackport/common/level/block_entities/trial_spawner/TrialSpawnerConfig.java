@@ -25,7 +25,7 @@ public record TrialSpawnerConfig(
 ) {
     public static final TrialSpawnerConfig DEFAULT = TrialSpawnerConfig.builder().build();
     
-    public static final Codec<TrialSpawnerConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group( // TODO: hacer que TrialSpawnerConfig lea entradas de TrialSpawnerConfigs
+    public static final Codec<TrialSpawnerConfig> DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
         Codec.intRange(1, 128).optionalFieldOf("spawn_range", DEFAULT.spawnRange).forGetter(TrialSpawnerConfig::spawnRange),
         Codec.floatRange(0.0F, Float.MAX_VALUE).optionalFieldOf("total_mobs", DEFAULT.totalMobs).forGetter(TrialSpawnerConfig::totalMobs),
         Codec.floatRange(0.0F, Float.MAX_VALUE).optionalFieldOf("simultaneous_mobs", DEFAULT.simultaneousMobs).forGetter(TrialSpawnerConfig::simultaneousMobs),
@@ -36,6 +36,8 @@ public record TrialSpawnerConfig(
         SimpleWeightedRandomList.wrappedCodecAllowingEmpty(ResourceLocation.CODEC).optionalFieldOf("loot_tables_to_eject", DEFAULT.lootTablesToEject).forGetter(TrialSpawnerConfig::lootTablesToEject),
         ResourceLocation.CODEC.optionalFieldOf("items_to_drop_when_ominous", DEFAULT.itemsToDropWhenOminous).forGetter(TrialSpawnerConfig::itemsToDropWhenOminous)
     ).apply(instance, TrialSpawnerConfig::new));
+    
+    public static final Codec<TrialSpawnerConfig> CODEC = TrialSpawnerConfigs.REGISTRIES.reference(DIRECT_CODEC);
     
     public int calculateTargetTotalMobs(int players) {
         return (int) Math.floor(this.totalMobs + this.totalMobsAddedPerPlayer * players);

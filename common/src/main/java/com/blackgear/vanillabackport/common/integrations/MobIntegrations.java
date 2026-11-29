@@ -12,7 +12,9 @@ import com.blackgear.vanillabackport.common.level.entities.mob.animal.golem.copp
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.happy_ghast.HappyGhast;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.nautilus.AbstractNautilus;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.nautilus.ZombieNautilus;
+import com.blackgear.vanillabackport.common.level.entities.mob.monster.breeze.Breeze;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.creaking.Creaking;
+import com.blackgear.vanillabackport.common.level.entities.mob.monster.skeleton.Bogged;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.skeleton.Parched;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.sulfur_cube.SulfurCube;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.zombie.Frostbite;
@@ -47,6 +49,8 @@ public class MobIntegrations {
     
     private static void registerPlacements(Event event) {
         event.registerPlacement(ModEntityTypes.ARMADILLO, Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Armadillo::checkArmadilloSpawnRules);
+        event.registerPlacement(ModEntityTypes.BOGGED, Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
+        event.registerPlacement(ModEntityTypes.BREEZE, Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkAnyLightMonsterSpawnRules);
         event.registerPlacement(ModEntityTypes.CREAKING, Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, MobSpawns::checkMonsterSpawnRules);
         event.registerPlacement(() -> EntityType.CAMEL, Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, MobSpawns::checkCamelSpawnRules, SpawnPlacementStrategy.OR);
         event.registerPlacement(ModEntityTypes.SULFUR_CUBE, Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, SulfurCube::checkSulfurCubeSpawnRules);
@@ -59,6 +63,8 @@ public class MobIntegrations {
     
     private static void registerAttributes(Event event) {
         event.registerAttributes(ModEntityTypes.ARMADILLO, Armadillo::createAttributes);
+        event.registerAttributes(ModEntityTypes.BOGGED, Bogged::createAttributes);
+        event.registerAttributes(ModEntityTypes.BREEZE, Breeze::createAttributes);
         event.registerAttributes(ModEntityTypes.CREAKING, Creaking::createAttributes);
         event.registerAttributes(ModEntityTypes.HAPPY_GHAST, HappyGhast::createAttributes);
         event.registerAttributes(ModEntityTypes.SULFUR_CUBE, SulfurCube::createSulfurCubeAttributes);

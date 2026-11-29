@@ -16,6 +16,7 @@ import com.blackgear.vanillabackport.common.CommonSetup;
 import com.blackgear.vanillabackport.common.api.modules.mob_variant.spawn.SpawnConditions;
 import com.blackgear.vanillabackport.common.api.modules.waypoints.ServerWaypointManager;
 import com.blackgear.vanillabackport.common.integrations.compat.everycompat.EveryCompatHandler;
+import com.blackgear.vanillabackport.common.level.worldgen.structure.jigsaw.alias.PoolAliasBindings;
 import com.blackgear.vanillabackport.common.registries.*;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlockEntities;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
@@ -29,6 +30,13 @@ import com.blackgear.vanillabackport.common.registries.items.ModPotions;
 import com.blackgear.vanillabackport.common.registries.loot.ModLootItemFunctions;
 import com.blackgear.vanillabackport.common.registries.loot.ModLootPoolEntries;
 import com.blackgear.vanillabackport.common.registries.worldgen.*;
+import com.blackgear.vanillabackport.common.registries.worldgen.structure.ModStructureTypes;
+import com.blackgear.vanillabackport.common.registries.worldgen.surface.ModMaterialConditions;
+import com.blackgear.vanillabackport.common.registries.worldgen.surface.ModMaterialRules;
+import com.blackgear.vanillabackport.common.registries.worldgen.ModRuleTestTypes;
+import com.blackgear.vanillabackport.common.registries.worldgen.tree.ModFoliagePlacers;
+import com.blackgear.vanillabackport.common.registries.worldgen.tree.ModTreeDecorators;
+import com.blackgear.vanillabackport.common.registries.worldgen.tree.ModTrunkPlacers;
 import com.blackgear.vanillabackport.core.data.tags.*;
 import com.blackgear.vanillabackport.core.network.NetworkHandler;
 import com.mojang.logging.LogUtils;
@@ -112,6 +120,9 @@ public final class VanillaBackport {
         
         ModEntityDataSerializers.SERIALIZERS.register();
         ModSyncedEntityData.init();
+        
+        ModStructureTypes.REGISTRIES.register();
+        PoolAliasBindings.REGISTRIES.register();
         
         ModGameRules.bootstrap();
         NetworkHandler.bootstrap();

@@ -50,6 +50,13 @@ public class ModSoundTypes {
         ModSoundEvents.VAULT_HIT,
         ModSoundEvents.VAULT_FALL
     );
+    public static final SoundType HEAVY_CORE = REGISTRIES.soundType(
+        ModSoundEvents.HEAVY_CORE_BREAK,
+        ModSoundEvents.HEAVY_CORE_STEP,
+        ModSoundEvents.HEAVY_CORE_PLACE,
+        ModSoundEvents.HEAVY_CORE_HIT,
+        ModSoundEvents.HEAVY_CORE_FALL
+    );
     public static final SoundType CREAKING_HEART = REGISTRIES.soundType(
         ModSoundEvents.CREAKING_HEART_BREAK,
         ModSoundEvents.CREAKING_HEART_STEP,

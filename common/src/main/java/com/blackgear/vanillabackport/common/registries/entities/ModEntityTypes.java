@@ -10,12 +10,15 @@ import com.blackgear.vanillabackport.common.level.entities.mob.animal.camel.Came
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.golem.copper_golem.CopperGolem;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.nautilus.Nautilus;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.nautilus.ZombieNautilus;
+import com.blackgear.vanillabackport.common.level.entities.mob.monster.breeze.Breeze;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.creaking.Creaking;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.happy_ghast.HappyGhast;
+import com.blackgear.vanillabackport.common.level.entities.mob.monster.skeleton.Bogged;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.skeleton.Parched;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.sulfur_cube.SulfurCube;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.zombie.Frostbite;
 import com.blackgear.vanillabackport.common.level.entities.projectile.IceBall;
+import com.blackgear.vanillabackport.common.level.entities.projectile.wind_charge.BreezeWindCharge;
 import com.blackgear.vanillabackport.common.level.entities.projectile.wind_charge.WindCharge;
 import com.blackgear.vanillabackport.core.VanillaBackport;
 import net.minecraft.world.entity.EntityType;
@@ -45,6 +48,22 @@ public class ModEntityTypes {
         EntityType.Builder.of(OminousItemSpawner::new, MobCategory.MISC)
             .sized(0.25F, 0.25f)
             .clientTrackingRange(8));
+    
+    public static final Supplier<EntityType<Bogged>> BOGGED = REGISTRIES.entity("bogged",
+        EntityType.Builder.of(Bogged::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.99F)
+            .clientTrackingRange(8));
+    
+    public static final Supplier<EntityType<Breeze>> BREEZE = REGISTRIES.entity("breeze",
+        EntityType.Builder.of(Breeze::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.77F)
+            .clientTrackingRange(10));
+    
+    public static final Supplier<EntityType<BreezeWindCharge>> BREEZE_WIND_CHARGE = REGISTRIES.entity("breeze_wind_charge",
+        EntityType.Builder.<BreezeWindCharge>of(BreezeWindCharge::new, MobCategory.MISC)
+            .sized(0.3125F, 0.3125F)
+            .clientTrackingRange(4)
+            .updateInterval(10));
     
     // The Garden Awakens
     

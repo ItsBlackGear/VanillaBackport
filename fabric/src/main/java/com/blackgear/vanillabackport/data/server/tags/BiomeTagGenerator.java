@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -274,6 +275,17 @@ public class BiomeTagGenerator extends FabricTagProvider<Biome> {
         this.getOrCreateTagBuilder(BiomeTags.HAS_RUINED_PORTAL_STANDARD)
             .add(ModBiomes.SULFUR_CAVES)
             .add(ModBiomes.ICE_CAVES);
+        
+        MultiNoiseBiomeSourceParameterList.Preset.OVERWORLD.usedBiomes()
+            .filter(key -> key != Biomes.DEEP_DARK)
+            .forEach(key -> this.getOrCreateTagBuilder(ModBiomeTags.HAS_TRIAL_CHAMBERS).add(key));
+        
+        this.getOrCreateTagBuilder(ModBiomeTags.HAS_TRIAL_CHAMBERS).add(
+            ModBiomes.PALE_GARDEN,
+            ModBiomes.SULFUR_CAVES,
+            ModBiomes.DAPPLED_FOREST,
+            ModBiomes.ICE_CAVES
+        );
         
         this.getOrCreateTagBuilder(ModBiomeTags.HAS_ABANDONED_CAMP_BAMBOO_JUNGLE).add(Biomes.BAMBOO_JUNGLE);
         this.getOrCreateTagBuilder(ModBiomeTags.HAS_ABANDONED_CAMP_BIRCH_FOREST).add(Biomes.BIRCH_FOREST);

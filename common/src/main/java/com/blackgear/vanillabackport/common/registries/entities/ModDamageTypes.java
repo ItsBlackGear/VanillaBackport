@@ -12,4 +12,6 @@ public class ModDamageTypes {
 
     public static final ResourceKey<DamageType> SULFUR_CUBE_HOT = REGISTRIES.register("sulfur_cube_hot",
         context -> new DamageType("sulfurCubeHot", 0.1F, DamageEffects.BURNING));
+    public static final ResourceKey<DamageType> WIND_CHARGE = REGISTRIES.register("wind_charge",
+        context -> new DamageType("mob", 0.1F));
 }

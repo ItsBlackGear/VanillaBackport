@@ -23,4 +23,6 @@ public class ModStructureTags {
     public static final TagKey<Structure> ON_DESERT_PYRAMID_MAPS = TAGS.register("on_desert_pyramid_maps");
     public static final TagKey<Structure> ON_JUNGLE_EXPLORER_MAPS = TAGS.register("on_jungle_explorer_maps");
     public static final TagKey<Structure> ON_OCEAN_RUIN_WARM_MAPS = TAGS.register("on_ocean_ruin_warm_maps");
+    public static final TagKey<Structure> ENCAPSULATED = TAGS.register("encapsulated");
+    public static final TagKey<Structure> IGNORE_LIQUIDS = TAGS.register("ignore_liquids");
 }

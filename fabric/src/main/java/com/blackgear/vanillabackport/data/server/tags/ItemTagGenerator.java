@@ -69,7 +69,10 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 ModItems.MUSIC_DISC_TEARS.get(),
                 ModItems.MUSIC_DISC_LAVA_CHICKEN.get(),
                 ModItems.MUSIC_DISC_BOUNCE.get(),
-                ModItems.MUSIC_DISC_FLURRY.get()
+                ModItems.MUSIC_DISC_FLURRY.get(),
+                ModItems.MUSIC_DISC_PRECIPICE.get(),
+                ModItems.MUSIC_DISC_CREATOR.get(),
+                ModItems.MUSIC_DISC_CREATOR_MUSIC_BOX.get()
             );
 
         this.getOrCreateTagBuilder(ItemTags.TRIM_MATERIALS)
@@ -440,8 +443,14 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
       this.getDualTagBuilder(ForgeItemTags.NUGGETS_COPPER, FabricItemTags.NUGGETS_COPPER)
             .add(ModItems.COPPER_NUGGET.get());
 
-        this.getDualTagBuilder(ForgeItemTags.MUSIC_DISCS, FabricItemTags.MUSIC_DISCS)
-            .add(ModItems.MUSIC_DISC_TEARS.get(), ModItems.MUSIC_DISC_LAVA_CHICKEN.get(), ModItems.MUSIC_DISC_BOUNCE.get(), ModItems.MUSIC_DISC_FLURRY.get());
+        this.getDualTagBuilder(ForgeItemTags.MUSIC_DISCS, FabricItemTags.MUSIC_DISCS).add(
+            ModItems.MUSIC_DISC_TEARS.get(),
+            ModItems.MUSIC_DISC_LAVA_CHICKEN.get(),
+            ModItems.MUSIC_DISC_BOUNCE.get(),
+            ModItems.MUSIC_DISC_FLURRY.get(),
+            ModItems.MUSIC_DISC_PRECIPICE.get(),
+            ModItems.MUSIC_DISC_CREATOR.get(),
+            ModItems.MUSIC_DISC_CREATOR_MUSIC_BOX.get());
 
         this.getDualTagBuilder(ForgeItemTags.GLAZED_TERRACOTTA, FabricItemTags.GLAZED_TERRACOTTA)
             .add(

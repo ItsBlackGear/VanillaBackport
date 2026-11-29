@@ -4,6 +4,7 @@ import com.blackgear.platform.core.BuiltInCoreRegistry;
 import com.blackgear.platform.core.api.RegistryKey;
 import com.blackgear.vanillabackport.common.api.extensions.entity.EquipmentSpawnData;
 import com.blackgear.vanillabackport.common.level.entities.EquipmentTable;
+import com.blackgear.vanillabackport.common.registries.entities.ModEntityTypes;
 import com.blackgear.vanillabackport.core.VanillaBackport;
 import com.blackgear.vanillabackport.core.data.ModBuiltInLootTables;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -29,16 +30,14 @@ public class TrialSpawnerConfigs {
             .ticksBetweenSpawn(20)
             .totalMobs(2.0F)
             .totalMobsAddedPerPlayer(1.0F)
-            .spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnData(EntityType.BLAZE)))
-//            .spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnData(EntityType.BREEZE)))
+            .spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnData(ModEntityTypes.BREEZE.get())))
             .build(),
         TrialSpawnerConfig.builder()
             .simultaneousMobsAddedPerPlayer(0.5F)
             .ticksBetweenSpawn(20)
             .totalMobs(4.0F)
             .totalMobsAddedPerPlayer(1.0F)
-            .spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnData(EntityType.BLAZE)))
-//            .spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnData(EntityType.BREEZE)))
+            .spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnData(ModEntityTypes.BREEZE.get())))
             .lootTablesToEject(
                 SimpleWeightedRandomList.<ResourceLocation>builder()
                     .add(ModBuiltInLootTables.SPAWNER_OMINOUS_TRIAL_CHAMBER_KEY, 3)
@@ -90,8 +89,7 @@ public class TrialSpawnerConfigs {
     );
     
     private static final Keys TRIAL_CHAMBER_RANGED_POISON_SKELETON = register("trial_chamber/ranged/poison_skeleton",
-        trialChamberBase().spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnData(EntityType.SKELETON))).build(),
-//        trialChamberBase().spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnData(EntityType.BOGGED))).build(),
+        trialChamberBase().spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnData(ModEntityTypes.BOGGED.get()))).build(),
         trialChamberBase()
             .lootTablesToEject(
                 SimpleWeightedRandomList.<ResourceLocation>builder()
@@ -99,8 +97,7 @@ public class TrialSpawnerConfigs {
                     .add(ModBuiltInLootTables.SPAWNER_OMINOUS_TRIAL_CHAMBER_CONSUMABLES, 7)
                     .build()
             )
-            .spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnDataWithEquipment(EntityType.SKELETON, ModBuiltInLootTables.EQUIPMENT_TRIAL_CHAMBER_RANGED)))
-//            .spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnDataWithEquipment(EntityType.BOGGED, ModBuiltInLootTables.EQUIPMENT_TRIAL_CHAMBER_RANGED)))
+            .spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnDataWithEquipment(ModEntityTypes.BOGGED.get(), ModBuiltInLootTables.EQUIPMENT_TRIAL_CHAMBER_RANGED)))
             .build()
     );
     
@@ -131,8 +128,7 @@ public class TrialSpawnerConfigs {
     );
     
     private static final Keys TRIAL_CHAMBER_SLOW_RANGED_POISON_SKELETON = register("trial_chamber/slow_ranged/poison_skeleton",
-        trialChamberSlowRanged().spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnData(EntityType.SKELETON))).build(),
-//        trialChamberSlowRanged().spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnData(EntityType.BOGGED))).build(),
+        trialChamberSlowRanged().spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnData(ModEntityTypes.BOGGED.get()))).build(),
         trialChamberSlowRanged()
             .lootTablesToEject(
                 SimpleWeightedRandomList.<ResourceLocation>builder()
@@ -140,8 +136,7 @@ public class TrialSpawnerConfigs {
                     .add(ModBuiltInLootTables.SPAWNER_OMINOUS_TRIAL_CHAMBER_CONSUMABLES, 7)
                     .build()
             )
-            .spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnDataWithEquipment(EntityType.SKELETON, ModBuiltInLootTables.EQUIPMENT_TRIAL_CHAMBER_RANGED)))
-//            .spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnDataWithEquipment(EntityType.BOGGED, ModBuiltInLootTables.EQUIPMENT_TRIAL_CHAMBER_RANGED)))
+            .spawnPotentialsDefinition(SimpleWeightedRandomList.single(spawnDataWithEquipment(ModEntityTypes.BOGGED.get(), ModBuiltInLootTables.EQUIPMENT_TRIAL_CHAMBER_RANGED)))
             .build()
     );
     
@@ -267,8 +262,8 @@ public class TrialSpawnerConfigs {
 
     private static Keys register(String id, TrialSpawnerConfig normalConfig, TrialSpawnerConfig ominousConfig) {
         Keys keys = Keys.of(id);
-        REGISTRIES.registerKey(keys.normal.location().getPath(), normalConfig);
-        REGISTRIES.registerKey(keys.ominous.location().getPath(), ominousConfig);
+        REGISTRIES.register(keys.normal.location(), normalConfig);
+        REGISTRIES.register(keys.ominous.location(), ominousConfig);
         return keys;
     }
     
@@ -296,7 +291,9 @@ public class TrialSpawnerConfigs {
     
     private record Keys(RegistryKey<TrialSpawnerConfig> normal, RegistryKey<TrialSpawnerConfig> ominous) {
         public static Keys of(String id) {
-            return new Keys(RegistryKey.of(new ResourceLocation(id + "/normal")), RegistryKey.of(new ResourceLocation(id + "/ominous")));
+            return new Keys(
+                RegistryKey.of(VanillaBackport.NAMESPACE, id + "/normal"), RegistryKey.of(VanillaBackport.NAMESPACE, id + "/ominous")
+            );
         }
     }
 }

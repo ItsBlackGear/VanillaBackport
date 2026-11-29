@@ -2,7 +2,7 @@ package com.blackgear.vanillabackport.common.level.worldgen.tree.decorators;
 
 import com.blackgear.vanillabackport.common.level.blocks.ShelfMushroomBlock;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
-import com.blackgear.vanillabackport.common.registries.worldgen.ModTreeDecorators;
+import com.blackgear.vanillabackport.common.registries.worldgen.tree.ModTreeDecorators;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

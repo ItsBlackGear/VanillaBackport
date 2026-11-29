@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
+import java.util.function.ToIntFunction;
+
 public class SharedBlockProperties {
     
     // Miscellaneous
@@ -136,6 +138,16 @@ public class SharedBlockProperties {
             .strength(2.0F)
             .sound(sound)
             .ignitedByLava();
+    }
+    
+    public static Properties copperBulb(MapColor topColor, ToIntFunction<BlockState> lightEmission) {
+        return Properties.of()
+            .mapColor(topColor)
+            .strength(3.0F, 6.0F)
+            .sound(ModSoundTypes.COPPER_BULB)
+            .requiresCorrectToolForDrops()
+            .isRedstoneConductor(SharedBlockProperties::never)
+            .lightLevel(lightEmission);
     }
     
     public static Properties buttonProperties() {

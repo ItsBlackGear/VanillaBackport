@@ -8,8 +8,10 @@ import java.util.function.Consumer;
 
 public class ModLootContextParamSets {
     public static final LootContextParamSet VAULT = register("vault",
-        builder -> builder.required(LootContextParams.ORIGIN).optional(LootContextParams.THIS_ENTITY));
+        builder -> builder.required(LootContextParams.ORIGIN).optional(LootContextParams.THIS_ENTITY).optional(LootContextParams.TOOL));
     public static final LootContextParamSet EQUIPMENT = register("equipment",
+        builder -> builder.required(LootContextParams.ORIGIN).optional(LootContextParams.THIS_ENTITY));
+    public static final LootContextParamSet SHEARING = register("shearing",
         builder -> builder.required(LootContextParams.ORIGIN).optional(LootContextParams.THIS_ENTITY));
 
     public static LootContextParamSet register(String name, Consumer<LootContextParamSet.Builder> builder) {

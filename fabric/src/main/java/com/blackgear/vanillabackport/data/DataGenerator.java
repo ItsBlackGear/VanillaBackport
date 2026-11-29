@@ -3,12 +3,11 @@ package com.blackgear.vanillabackport.data;
 import com.blackgear.vanillabackport.common.level.worldgen.structure.AbandonedCampStructurePools;
 import com.blackgear.vanillabackport.common.registries.worldgen.ModBiomes;
 import com.blackgear.vanillabackport.common.registries.entities.ModDamageTypes;
-import com.blackgear.vanillabackport.common.registries.worldgen.ModNoises;
+import com.blackgear.vanillabackport.common.registries.worldgen.surface.ModNoises;
 import com.blackgear.vanillabackport.common.registries.items.ModTrimMaterials;
 import com.blackgear.vanillabackport.common.worldgen.features.*;
 import com.blackgear.vanillabackport.common.worldgen.placements.*;
-import com.blackgear.vanillabackport.common.worldgen.structures.WildernessBoundStructureSets;
-import com.blackgear.vanillabackport.common.worldgen.structures.WildernessBoundStructures;
+import com.blackgear.vanillabackport.common.worldgen.structures.*;
 import com.blackgear.vanillabackport.data.client.LangGenerator;
 import com.blackgear.vanillabackport.data.client.ModelGenerator;
 import com.blackgear.vanillabackport.data.client.WaypointStyleProvider;
@@ -40,6 +39,7 @@ public class DataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(EntityLootGenerator::new);
         pack.addProvider(ChestLootGenerator::new);
         pack.addProvider(EquipmentLootGenerator::new);
+        pack.addProvider(ShearingLootGenerator::new);
 
         pack.addProvider(RecipeGenerator::new);
 
@@ -76,8 +76,12 @@ public class DataGenerator implements DataGeneratorEntrypoint {
         builder.add(Registries.PLACED_FEATURE, ChaosCubedPlacements.REGISTRIES::bootstrap);
         builder.add(Registries.PLACED_FEATURE, WildernessBoundPlacements.REGISTRIES::bootstrap);
         builder.add(Registries.PLACED_FEATURE, DeepFreezePlacements.REGISTRIES::bootstrap);
+        builder.add(Registries.STRUCTURE, TrickyTrialsStructures.REGISTRIES::bootstrap);
         builder.add(Registries.STRUCTURE, WildernessBoundStructures.REGISTRIES::bootstrap);
+//        builder.add(Registries.STRUCTURE_SET, TrickyTrialsStructureSets.REGISTRIES::bootstrap);
         builder.add(Registries.STRUCTURE_SET, WildernessBoundStructureSets.REGISTRIES::bootstrap);
+//        builder.add(Registries.PROCESSOR_LIST, TrickyTrialsProcessorLists.REGISTRIES::bootstrap);
+//        builder.add(Registries.TEMPLATE_POOL, TrialChambersStructurePools::bootstrap);
         builder.add(Registries.TEMPLATE_POOL, AbandonedCampStructurePools::bootstrap);
     }
 }

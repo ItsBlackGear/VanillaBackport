@@ -103,7 +103,10 @@ public class ModBundledTabs {
                 output.accept(ModItems.TRIAL_KEY.get());
                 output.accept(ModItems.OMINOUS_TRIAL_KEY.get());
                 output.accept(ModItems.WIND_CHARGE.get());
+                output.accept(ModItems.BOGGED_SPAWN_EGG.get());
+                output.accept(ModItems.BREEZE_SPAWN_EGG.get());
                 output.accept(ModItems.BREEZE_ROD.get());
+                output.accept(ModBlocks.HEAVY_CORE.get());
                 output.accept(ModItems.MACE.get());
                 
                 for (int amplifier = 0; amplifier <= 4; amplifier++) {
@@ -112,6 +115,10 @@ public class ModBundledTabs {
                     tag.putInt("ominous_bottle_amplifier", amplifier);
                     output.accept(stack);
                 }
+                
+                output.accept(ModItems.MUSIC_DISC_PRECIPICE.get());
+                output.accept(ModItems.MUSIC_DISC_CREATOR.get());
+                output.accept(ModItems.MUSIC_DISC_CREATOR_MUSIC_BOX.get());
             })
             .build()
     );

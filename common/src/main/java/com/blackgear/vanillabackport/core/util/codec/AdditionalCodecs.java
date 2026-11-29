@@ -5,8 +5,10 @@ import com.blackgear.vanillabackport.core.util.Utilities.*;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.mojang.datafixers.util.Either;
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.Util;
 import net.minecraft.advancements.critereon.MinMaxBounds;
@@ -17,15 +19,18 @@ import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.valueproviders.FloatProvider;
 import org.joml.Vector4f;
 
 import java.util.*;
 import java.util.function.Function;
+import java.util.function.Supplier;
+import java.util.function.ToIntFunction;
+import java.util.stream.Collectors;
 
 public class AdditionalCodecs {
     public static final Codec<MinMaxBounds.Doubles> DOUBLES = AdditionalCodecs.<Double, MinMaxBounds.Doubles>createCodec(Codec.DOUBLE, (min, max) -> new MinMaxBounds.Doubles(min.orElse(null), max.orElse(null)));
-
     public static final Codec<Vector4f> VECTOR4F = Codec.FLOAT
         .listOf()
         .comapFlatMap(
@@ -97,5 +102,60 @@ public class AdditionalCodecs {
 
     public static <E> Codec<HolderSet<E>> homogeneousList(ResourceKey<? extends Registry<E>> registryKey, boolean disallowInline) {
         return HolderSetCodec.create(registryKey, RegistryFixedCodec.create(registryKey), disallowInline);
+    }
+    
+    static <E> Codec<E> stringResolver(Function<E, String> toString, Function<String, E> fromString) {
+        return Codec.STRING.flatXmap(
+            name -> Optional.ofNullable(fromString.apply(name)).map(DataResult::success).orElseGet(() -> DataResult.error(() -> "Unknown element name: " + name)),
+            e -> Optional.ofNullable(toString.apply(e)).map(DataResult::success).orElseGet(() -> DataResult.error(() -> "Element with unknown name: " + e))
+        );
+    }
+    
+    public static <T extends StringRepresentable> Codec<T> fromValues(Supplier<T[]> values) {
+        T[] valueArray = values.get();
+        Function<String, T> lookupFunction = createNameLookup(valueArray);
+        ToIntFunction<T> indexLookup = Util.createIndexLookup(Arrays.asList(valueArray));
+        return new StringRepresentableCodec<>(valueArray, lookupFunction, indexLookup);
+    }
+    
+    static <T extends StringRepresentable> Function<String, T> createNameLookup(T[] valueArray) {
+        return createNameLookup(valueArray, StringRepresentable::getSerializedName);
+    }
+    
+    static <T> Function<String, T> createNameLookup(T[] valueArray, Function<T, String> converter) {
+        if (valueArray.length > 16) {
+            Map<String, T> byName = Arrays.stream(valueArray).collect(Collectors.toMap(converter, d -> d));
+            return byName::get;
+        } else {
+            return id -> {
+                for (T value : valueArray) {
+                    if (converter.apply(value).equals(id)) {
+                        return value;
+                    }
+                }
+                
+                return null;
+            };
+        }
+    }
+    
+    public static class StringRepresentableCodec<S extends StringRepresentable> implements Codec<S> {
+        private final Codec<S> codec;
+        
+        public StringRepresentableCodec(S[] valueArray, Function<String, S> nameResolver, ToIntFunction<S> idResolver) {
+            this.codec = ExtraCodecs.orCompressed(
+                stringResolver(StringRepresentable::getSerializedName, nameResolver),
+                ExtraCodecs.idResolverCodec(idResolver, i -> i >= 0 && i < valueArray.length ? valueArray[i] : null, -1)
+            );
+        }
+        
+        @Override
+        public <T> DataResult<Pair<S, T>> decode(DynamicOps<T> ops, T input) {
+            return this.codec.decode(ops, input);
+        }
+        
+        public <T> DataResult<T> encode(S input, DynamicOps<T> ops, T prefix) {
+            return this.codec.encode(input, ops, prefix);
+        }
     }
 }

@@ -191,7 +191,8 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.POLISHED_CALCITE_BRICK_STAIRS.get(),
                 ModBlocks.POLISHED_CALCITE_BRICK_WALL.get(),
                 ModBlocks.CHISELED_SOULSHALE.get(),
-                ModBlocks.CRAFTER.get()
+                ModBlocks.CRAFTER.get(),
+                ModBlocks.HEAVY_CORE.get()
             )
             .addTag(ModBlockTags.SPELEOTHEMS)
             .addTag(ModBlockTags.COPPER_CHESTS)

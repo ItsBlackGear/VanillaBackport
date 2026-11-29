@@ -306,7 +306,7 @@ public class ChestLootGenerator extends SimpleFabricLootTableProvider {
                 .add(LootItem.lootTableItem(Items.ARROW).apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 8))).setWeight(100))
                 .add(LootItem.lootTableItem(Items.IRON_INGOT).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2))).setWeight(100))
                 .add(LootItem.lootTableItem(ModItems.TRIAL_KEY.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))).setWeight(10))
-//                .add(LootItem.lootTableItem(Items.MUSIC_DISC_CREATOR_MUSIC_BOX).setWeight(5)) // TODO
+                .add(LootItem.lootTableItem(ModItems.MUSIC_DISC_CREATOR_MUSIC_BOX.get()).setWeight(5))
                 .add(LootItem.lootTableItem(Items.DIAMOND).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2))).setWeight(5))
                 .add(LootItem.lootTableItem(Items.EMERALD_BLOCK).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))).setWeight(5))
                 .add(LootItem.lootTableItem(Items.DIAMOND_BLOCK).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))).setWeight(1))
@@ -588,7 +588,7 @@ public class ChestLootGenerator extends SimpleFabricLootTableProvider {
                 .add(LootItem.lootTableItem(Items.GOLDEN_APPLE).setWeight(4))
                 .add(LootItem.lootTableItem(Items.COAST_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(3)) //TODO
                 .add(LootItem.lootTableItem(Items.CREEPER_BANNER_PATTERN).setWeight(2)) //TODO
-                .add(LootItem.lootTableItem(Items.MUSIC_DISC_OTHERSIDE).setWeight(2)) //TODO
+                .add(LootItem.lootTableItem(ModItems.MUSIC_DISC_PRECIPICE.get()).setWeight(2))
                 .add(LootItem.lootTableItem(Items.TRIDENT).setWeight(1))
             )
         );
@@ -665,8 +665,8 @@ public class ChestLootGenerator extends SimpleFabricLootTableProvider {
                 .add(LootItem.lootTableItem(Items.ENCHANTED_GOLDEN_APPLE).setWeight(3))
                 .add(LootItem.lootTableItem(Items.COAST_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(3)) //TODO
                 .add(LootItem.lootTableItem(Items.CREEPER_BANNER_PATTERN).setWeight(2)) //TODO
-                .add(LootItem.lootTableItem(Items.MUSIC_DISC_OTHERSIDE).setWeight(2)) //TODO
-                .add(LootItem.lootTableItem(Items.NETHERITE_BLOCK).setWeight(1)) //TODO
+                .add(LootItem.lootTableItem(ModItems.MUSIC_DISC_CREATOR.get()).setWeight(2))
+                .add(LootItem.lootTableItem(ModBlocks.HEAVY_CORE.get()).setWeight(1))
             )
         );
         output.accept(ModBuiltInLootTables.TRIAL_CHAMBERS_REWARD_OMINOUS, LootTable.lootTable()

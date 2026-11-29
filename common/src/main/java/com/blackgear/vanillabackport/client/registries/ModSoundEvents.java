@@ -72,6 +72,12 @@ public class ModSoundEvents {
     public static final Supplier<SoundEvent> VAULT_PLACE = REGISTRIES.register("block.vault.place");
     public static final Supplier<SoundEvent> VAULT_STEP = REGISTRIES.register("block.vault.step");
     
+    public static final Supplier<SoundEvent> HEAVY_CORE_BREAK = REGISTRIES.register("block.heavy_core.break");
+    public static final Supplier<SoundEvent> HEAVY_CORE_FALL = REGISTRIES.register("block.heavy_core.fall");
+    public static final Supplier<SoundEvent> HEAVY_CORE_HIT = REGISTRIES.register("block.heavy_core.hit");
+    public static final Supplier<SoundEvent> HEAVY_CORE_PLACE = REGISTRIES.register("block.heavy_core.place");
+    public static final Supplier<SoundEvent> HEAVY_CORE_STEP = REGISTRIES.register("block.heavy_core.step");
+    
     public static final Supplier<SoundEvent> BREEZE_CHARGE = REGISTRIES.register("entity.breeze.charge");
     public static final Supplier<SoundEvent> BREEZE_DEFLECT = REGISTRIES.register("entity.breeze.deflect");
     public static final Supplier<SoundEvent> BREEZE_INHALE = REGISTRIES.register("entity.breeze.inhale");
@@ -86,7 +92,14 @@ public class ModSoundEvents {
     public static final Supplier<SoundEvent> BREEZE_WHIRL = REGISTRIES.register("entity.breeze.whirl");
     public static final Holder<SoundEvent> BREEZE_WIND_CHARGE_BURST = REGISTRIES.holder("entity.breeze.wind_burst");
     
+    public static final Supplier<SoundEvent> BOGGED_AMBIENT = REGISTRIES.register("entity.bogged.ambient");
+    public static final Supplier<SoundEvent> BOGGED_DEATH = REGISTRIES.register("entity.bogged.death");
+    public static final Supplier<SoundEvent> BOGGED_HURT = REGISTRIES.register("entity.bogged.hurt");
+    public static final Supplier<SoundEvent> BOGGED_SHEAR = REGISTRIES.register("entity.bogged.shear");
+    public static final Supplier<SoundEvent> BOGGED_STEP = REGISTRIES.register("entity.bogged.step");
+    
     public static final Supplier<SoundEvent> PARROT_IMITATE_BREEZE = REGISTRIES.register("entity.parrot.imitate.breeze");
+    public static final Supplier<SoundEvent> PARROT_IMITATE_BOGGED = REGISTRIES.register("entity.parrot.imitate.bogged");
     
     public static final Holder<SoundEvent> WIND_CHARGE_BURST = REGISTRIES.holder("entity.wind_charge.wind_burst");
     public static final Supplier<SoundEvent> WIND_CHARGE_THROW = REGISTRIES.register("entity.wind_charge.throw");
@@ -466,6 +479,9 @@ public class ModSoundEvents {
     public static final Supplier<SoundEvent> MUSIC_DISC_LAVA_CHICKEN = REGISTRIES.soundEvent("music_disc.lava_chicken");
     public static final Supplier<SoundEvent> MUSIC_DISC_BOUNCE = REGISTRIES.soundEvent("music_disc.bounce");
     public static final Supplier<SoundEvent> MUSIC_DISC_FLURRY = REGISTRIES.soundEvent("music_disc.flurry");
+    public static final Supplier<SoundEvent> MUSIC_DISC_CREATOR = REGISTRIES.register("music_disc.creator");
+    public static final Supplier<SoundEvent> MUSIC_DISC_CREATOR_MUSIC_BOX = REGISTRIES.register("music_disc.creator_music_box");
+    public static final Supplier<SoundEvent> MUSIC_DISC_PRECIPICE = REGISTRIES.register("music_disc.precipice");
     
     // Wilderness Bound
     

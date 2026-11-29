@@ -61,6 +61,18 @@ public class RecipeGenerator extends VanillaRecipeProvider {
             .pattern("RDR")
             .unlockedBy("has_dropper", has(Items.DROPPER))
             .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.WIND_CHARGE.get(), 4)
+            .requires(ModItems.BREEZE_ROD.get())
+            .unlockedBy("has_breeze_rod", has(ModItems.BREEZE_ROD.get()))
+            .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.MACE.get(), 1)
+            .define('I', ModItems.BREEZE_ROD.get())
+            .define('#', ModBlocks.HEAVY_CORE.get())
+            .pattern(" # ")
+            .pattern(" I ")
+            .unlockedBy("has_breeze_rod", has(ModItems.BREEZE_ROD.get()))
+            .unlockedBy("has_heavy_core", has(ModBlocks.HEAVY_CORE.get()))
+            .save(output);
         
         // The Garden Awakens
         

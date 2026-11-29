@@ -19,10 +19,14 @@ public class DamageTypeTagGenerator extends TagsProvider<DamageType> {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        this.tag(ModDamageTypeTags.IS_PLAYER_ATTACK)
+            .add(DamageTypes.PLAYER_ATTACK);
         this.tag(DamageTypeTags.BYPASSES_SHIELD)
             .add(ModDamageTypes.SULFUR_CUBE_HOT);
         this.tag(DamageTypeTags.IS_FIRE)
             .add(ModDamageTypes.SULFUR_CUBE_HOT);
+        this.tag(DamageTypeTags.IS_PROJECTILE)
+            .add(ModDamageTypes.WIND_CHARGE);
         this.tag(ModDamageTypeTags.SULFUR_CUBE_WITH_BLOCK_IMMUNE_TO)
             .add(
                 DamageTypes.ARROW,

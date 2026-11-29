@@ -74,6 +74,10 @@ public class ModelGenerator extends VanillaModelGenerator {
         
         gen.createTrialSpawner();
         gen.createVault();
+        gen.createNonTemplateModelBlock(ModBlocks.HEAVY_CORE.get());
+        
+        gen.createSpawnEgg(ModItems.BOGGED_SPAWN_EGG.get());
+        gen.createSpawnEgg(ModItems.BREEZE_SPAWN_EGG.get());
         
         // The Garden Awakens
         gen.createHangingSign(ModBlocks.STRIPPED_PALE_OAK_LOG.get(), ModBlocks.PALE_OAK_HANGING_SIGN.getFirst().get(), ModBlocks.PALE_OAK_HANGING_SIGN.getSecond().get());
@@ -209,6 +213,9 @@ public class ModelGenerator extends VanillaModelGenerator {
         gen.generateFlatItem(ModItems.MACE.get(), ModModelTemplates.FLAT_HANDHELD_MACE_ITEM);
         gen.createFlatItem(ModItems.OMINOUS_BOTTLE.get());
         gen.createFlatItem(ModItems.BREEZE_ROD.get());
+        gen.createMusicDisc(ModItems.MUSIC_DISC_PRECIPICE.get());
+        gen.createMusicDisc(ModItems.MUSIC_DISC_CREATOR.get());
+        gen.createMusicDisc(ModItems.MUSIC_DISC_CREATOR_MUSIC_BOX.get());
 
         // The Garden Awakens
         gen.createFlatItem(ModItems.RESIN_BRICK.get());

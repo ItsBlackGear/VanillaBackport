@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft:parched"
+    "minecraft:parched",
+    "minecraft:bogged"
   ]
 }

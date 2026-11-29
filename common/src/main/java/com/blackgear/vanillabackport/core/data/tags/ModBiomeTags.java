@@ -21,6 +21,7 @@ public class ModBiomeTags {
     public static final TagKey<Biome> SPAWNS_ARMADILLOS_FREQUENTLY = TAGS.register("spawns_armadillos_frequently");
     public static final TagKey<Biome> SPAWNS_ARMADILLOS = TAGS.register("spawns_armadillos");
     public static final TagKey<Biome> SPAWNS_ZOMBIE_HORSES = TAGS.register("spawns_zombie_horses");
+    public static final TagKey<Biome> SPAWNS_BOGGED = TAGS.register("spawn_bogged");
     
     public static final TagKey<Biome> SPAWNS_SPOTTED_WOLVES = CONVENTIONAL.register("has_wolf/spotted");
     public static final TagKey<Biome> SPAWNS_SNOWY_WOLVES = CONVENTIONAL.register("has_wolf/snowy");
@@ -57,6 +58,8 @@ public class ModBiomeTags {
     public static final TagKey<Biome> HAS_DARK_LEAF_LITTER = TAGS.register("has_dark_leaf_litter");
     public static final TagKey<Biome> HAS_PALE_LEAF_LITTER = TAGS.register("has_pale_leaf_litter");
     public static final TagKey<Biome> HAS_RED_LEAF_LITTER = TAGS.register("has_red_leaf_litter");
+    
+    public static final TagKey<Biome> HAS_TRIAL_CHAMBERS = TAGS.register("has_structure/trial_chambers");
     
     public static final TagKey<Biome> HAS_ABANDONED_CAMP_BAMBOO_JUNGLE = TAGS.register("has_structure/abandoned_camp_bamboo_jungle");
     public static final TagKey<Biome> HAS_ABANDONED_CAMP_BIRCH_FOREST = TAGS.register("has_structure/abandoned_camp_birch_forest");

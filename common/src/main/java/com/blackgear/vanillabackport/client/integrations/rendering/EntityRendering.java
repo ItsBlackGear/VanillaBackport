@@ -6,10 +6,8 @@ import com.blackgear.vanillabackport.client.api.modules.mob_rendering.SpecialMob
 import com.blackgear.vanillabackport.client.level.layer.SheepWoolUndercoatLayer;
 import com.blackgear.vanillabackport.client.level.layer.UndeadHorseArmorLayer;
 import com.blackgear.vanillabackport.client.level.layer.WolfArmorLayer;
-import com.blackgear.vanillabackport.client.level.model.entity.ArmadilloModel;
+import com.blackgear.vanillabackport.client.level.model.entity.*;
 import com.blackgear.vanillabackport.client.level.model.entity.BatModel;
-import com.blackgear.vanillabackport.client.level.model.entity.CopperGolemModel;
-import com.blackgear.vanillabackport.client.level.model.entity.CreakingModel;
 import com.blackgear.vanillabackport.client.level.model.entity.chicken.ColdChickenModel;
 import com.blackgear.vanillabackport.client.level.model.entity.cow.ColdCowModel;
 import com.blackgear.vanillabackport.client.level.model.entity.cow.WarmCowModel;
@@ -45,8 +43,8 @@ import static com.blackgear.platform.client.GameRendering.*;
 @Environment(EnvType.CLIENT)
 public class EntityRendering {
     public static void modelLayers(ModelLayerEvent event) {
-        LayerDefinition outerArmorDefinition = LayerDefinition.create(HumanoidArmorModel.createBodyLayer(new CubeDeformation(1.0F)), 64, 32);
         LayerDefinition innerArmorDefinition = LayerDefinition.create(HumanoidArmorModel.createBodyLayer(new CubeDeformation(0.5F)), 64, 32);
+        LayerDefinition outerArmorDefinition = LayerDefinition.create(HumanoidArmorModel.createBodyLayer(new CubeDeformation(1.0F)), 64, 32);
         
         event.register(ModModelLayers.BAT, BatModel::createBodyLayer);
         
@@ -54,6 +52,12 @@ public class EntityRendering {
         event.register(ModModelLayers.WOLF_ARMOR, () -> LayerDefinition.create(WolfArmorModel.createMeshDefinition(new CubeDeformation(0.2F)), 64, 32));
         
         event.register(ModModelLayers.WIND_CHARGE, WindChargeModel::createBodyLayer);
+        event.register(ModModelLayers.BOGGED, BoggedModel::createBodyLayer);
+        event.register(ModModelLayers.BOGGED_OUTER_LAYER, () -> LayerDefinition.create(HumanoidModel.createMesh(new CubeDeformation(0.2F), 0.0F), 64, 32));
+        event.register(ModModelLayers.BOGGED_INNER_ARMOR, () -> innerArmorDefinition);
+        event.register(ModModelLayers.BOGGED_OUTER_ARMOR, () -> outerArmorDefinition);
+        event.register(ModModelLayers.BREEZE, () -> BreezeModel.createBodyLayer(32, 32));
+        event.register(ModModelLayers.BREEZE_WIND, () -> BreezeModel.createBodyLayer(128, 128));
         
         event.register(ModModelLayers.CREAKING, CreakingModel::createBodyLayer);
         event.register(ModModelLayers.CUSTOM_BOAT, BoatModel::createBodyModel);
@@ -74,8 +78,8 @@ public class EntityRendering {
         event.register(ModModelLayers.COPPER_GOLEM_STAR, CopperGolemModel::createStarPoseBodyLayer);
         
         event.register(ModModelLayers.PARCHED, ParchedRenderer::createSingleModelDualBodyLayer);
-        event.register(ModModelLayers.PARCHED_OUTER_ARMOR, () -> outerArmorDefinition);
         event.register(ModModelLayers.PARCHED_INNER_ARMOR, () -> innerArmorDefinition);
+        event.register(ModModelLayers.PARCHED_OUTER_ARMOR, () -> outerArmorDefinition);
         event.register(ModModelLayers.CAMEL_HUSK, CamelModel::createBodyLayer);
         event.register(ModModelLayers.UNDEAD_HORSE_ARMOR, () -> LayerDefinition.create(HorseModel.createBodyMesh(new CubeDeformation(0.1F)), 64, 64));
         event.register(ModModelLayers.NAUTILUS, NautilusModel::createBodyLayer);
@@ -103,6 +107,10 @@ public class EntityRendering {
         
         event.register(ModEntityTypes.WIND_CHARGE.get(), WindChargeRenderer::new);
         event.register(ModEntityTypes.OMINOUS_ITEM_SPAWNER.get(), OminousItemSpawnerRenderer::new);
+        event.register(ModEntityTypes.BREEZE_WIND_CHARGE.get(), WindChargeRenderer::new);
+        
+        event.register(ModEntityTypes.BOGGED.get(), BoggedRenderer::new);
+        event.register(ModEntityTypes.BREEZE.get(), BreezeRenderer::new);
         
         event.register(ModEntityTypes.CREAKING.get(), CreakingRenderer::new);
         event.register(ModEntityTypes.CUSTOM_BOAT.get(), context -> new CustomBoatRenderer(context, false));

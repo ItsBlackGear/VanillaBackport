@@ -1,5 +1,6 @@
 package com.blackgear.vanillabackport.data.server.tags;
 
+import com.blackgear.vanillabackport.common.worldgen.structures.TrickyTrialsStructures;
 import com.blackgear.vanillabackport.common.worldgen.structures.WildernessBoundStructures;
 import com.blackgear.vanillabackport.core.data.tags.ModStructureTags;
 import net.minecraft.core.HolderLookup;
@@ -51,5 +52,7 @@ public class StructureTagGenerator extends TagsProvider<Structure> {
         this.tag(ModStructureTags.ON_DESERT_PYRAMID_MAPS).add(BuiltinStructures.DESERT_PYRAMID);
         this.tag(ModStructureTags.ON_JUNGLE_EXPLORER_MAPS).add(BuiltinStructures.JUNGLE_TEMPLE);
         this.tag(ModStructureTags.ON_OCEAN_RUIN_WARM_MAPS).add(BuiltinStructures.OCEAN_RUIN_WARM);
+        this.tag(ModStructureTags.ENCAPSULATED).add(TrickyTrialsStructures.TRIAL_CHAMBERS);
+        this.tag(ModStructureTags.IGNORE_LIQUIDS).add(TrickyTrialsStructures.TRIAL_CHAMBERS);
     }
 }

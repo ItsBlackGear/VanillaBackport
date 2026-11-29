@@ -1,6 +1,6 @@
 package com.blackgear.vanillabackport.common.level.worldgen.tree.foliage;
 
-import com.blackgear.vanillabackport.common.registries.worldgen.ModFoliagePlacers;
+import com.blackgear.vanillabackport.common.registries.worldgen.tree.ModFoliagePlacers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;

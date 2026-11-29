@@ -17,11 +17,13 @@ public class EntityTypeTagGenerator extends FabricTagProvider.EntityTypeTagProvi
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        this.getOrCreateTagBuilder(EntityTypeTags.FALL_DAMAGE_IMMUNE)
-            .add(ModEntityTypes.HAPPY_GHAST.get());
+        this.getOrCreateTagBuilder(EntityTypeTags.FALL_DAMAGE_IMMUNE).add(
+            ModEntityTypes.BREEZE.get(),
+            ModEntityTypes.HAPPY_GHAST.get()
+        );
         
         this.getOrCreateTagBuilder(EntityTypeTags.SKELETONS)
-            .add(ModEntityTypes.PARCHED.get());
+            .add(ModEntityTypes.PARCHED.get(), ModEntityTypes.BOGGED.get());
 
         this.getOrCreateTagBuilder(EntityTypeTags.DISMOUNTS_UNDERWATER)
             .add(ModEntityTypes.HAPPY_GHAST.get());
@@ -53,6 +55,9 @@ public class EntityTypeTagGenerator extends FabricTagProvider.EntityTypeTagProvi
                 EntityType.VILLAGER,
                 EntityType.WOLF
             );
+        
+        this.getOrCreateTagBuilder(EntityTypeTags.IMPACT_PROJECTILES)
+            .add(ModEntityTypes.WIND_CHARGE.get(), ModEntityTypes.BREEZE_WIND_CHARGE.get());
 
         this.getOrCreateTagBuilder(ModEntityTypeTags.MONSTERS_THAT_SPAWN_ON_PEACEFUL)
             .add(

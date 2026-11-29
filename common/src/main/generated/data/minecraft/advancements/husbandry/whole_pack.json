@@ -154,31 +154,31 @@
   },
   "requirements": [
     [
-      "minecraft:woods"
+      "minecraft:ashen"
     ],
     [
-      "minecraft:spotted"
-    ],
-    [
-      "minecraft:pale"
-    ],
-    [
-      "minecraft:striped"
+      "minecraft:black"
     ],
     [
       "minecraft:chestnut"
     ],
     [
-      "minecraft:rusty"
+      "minecraft:pale"
     ],
     [
-      "minecraft:ashen"
+      "minecraft:rusty"
     ],
     [
       "minecraft:snowy"
     ],
     [
-      "minecraft:black"
+      "minecraft:spotted"
+    ],
+    [
+      "minecraft:striped"
+    ],
+    [
+      "minecraft:woods"
     ]
   ],
   "rewards": {

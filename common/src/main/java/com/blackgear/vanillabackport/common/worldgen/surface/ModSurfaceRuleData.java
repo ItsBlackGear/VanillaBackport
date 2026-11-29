@@ -2,7 +2,7 @@ package com.blackgear.vanillabackport.common.worldgen.surface;
 
 import com.blackgear.vanillabackport.common.registries.worldgen.ModBiomes;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
-import com.blackgear.vanillabackport.common.registries.worldgen.ModNoises;
+import com.blackgear.vanillabackport.common.registries.worldgen.surface.ModNoises;
 import com.blackgear.vanillabackport.common.level.worldgen.surface.SpatialNoiseThresholdConditionSource;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.resources.ResourceKey;

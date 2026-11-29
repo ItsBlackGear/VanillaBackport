@@ -1,8 +1,7 @@
 package com.blackgear.vanillabackport.common.level.worldgen.tree.trunk;
 
-import com.blackgear.vanillabackport.common.registries.worldgen.ModTrunkPlacers;
+import com.blackgear.vanillabackport.common.registries.worldgen.tree.ModTrunkPlacers;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

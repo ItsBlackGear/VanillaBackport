@@ -1,7 +1,12 @@
 package com.blackgear.vanillabackport.common.level.entities.projectile.wind_charge;
 
+import com.blackgear.vanillabackport.common.registries.entities.ModDamageTypes;
+import com.blackgear.vanillabackport.core.data.tags.ModBlockTags;
+import com.blackgear.vanillabackport.core.mixin.common.access.DamageSourcesAccessor;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
@@ -10,11 +15,17 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Optional;
+import java.util.function.Function;
+
 public abstract class AbstractWindCharge extends AbstractHurtingProjectile implements ItemSupplier {
+    public static final ExplosionDamageCalculator EXPLOSION_DAMAGE_CALCULATOR = new SimpleExplosionDamageCalculator(true, false, Optional.of(1.22F), BuiltInRegistries.BLOCK.getTag(ModBlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity()));
+    
     public AbstractWindCharge(EntityType<? extends AbstractHurtingProjectile> entityType, Level level) {
         super(entityType, level);
         this.xPower = 0.0;
@@ -70,7 +81,7 @@ public abstract class AbstractWindCharge extends AbstractHurtingProjectile imple
             Entity entity = result.getEntity();
             if (owner != null) owner.setLastHurtMob(entity);
             
-            DamageSource source = this.level().damageSources().explosion(this, owner);
+            DamageSource source = ((DamageSourcesAccessor) this.level().damageSources()).callSource(ModDamageTypes.WIND_CHARGE, this, owner);
             if (entity.hurt(source, 1.0F) && entity instanceof LivingEntity target) {
                 this.doEnchantDamageEffects(owner, target);
             }
@@ -133,9 +144,21 @@ public abstract class AbstractWindCharge extends AbstractHurtingProjectile imple
             super.tick();
         }
     }
-    
     @Override
     public boolean hurt(DamageSource source, float amount) {
+        Entity deflector = source.getDirectEntity();
+        if (deflector != null && !this.level().isClientSide()) {
+            Vec3 look = deflector.getLookAngle().normalize();
+            this.setDeltaMovement(look);
+            this.xPower = 0.0;
+            this.yPower = 0.0;
+            this.zPower = 0.0;
+            this.hasImpulse = true;
+            this.setOwner(deflector);
+            this.playSound(SoundEvents.PLAYER_ATTACK_NODAMAGE, 1.0F, 1.0F);
+            return true;
+        }
+        
         return false;
     }
 }

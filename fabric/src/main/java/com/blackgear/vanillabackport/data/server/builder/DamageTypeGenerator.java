@@ -18,6 +18,7 @@ public class DamageTypeGenerator extends FabricDynamicRegistryProvider {
     @Override
     protected void configure(HolderLookup.Provider provider, Entries entries) {
         this.add(provider, entries, ModDamageTypes.SULFUR_CUBE_HOT);
+        this.add(provider, entries, ModDamageTypes.WIND_CHARGE);
     }
 
     private void add(HolderLookup.Provider provider, Entries entries, ResourceKey<DamageType> key) {

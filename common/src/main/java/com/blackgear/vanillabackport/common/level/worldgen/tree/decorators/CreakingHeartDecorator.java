@@ -3,7 +3,7 @@ package com.blackgear.vanillabackport.common.level.worldgen.tree.decorators;
 import com.blackgear.vanillabackport.common.level.blocks.CreakingHeartBlock;
 import com.blackgear.vanillabackport.common.level.blocks.CreakingHeartState;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
-import com.blackgear.vanillabackport.common.registries.worldgen.ModTreeDecorators;
+import com.blackgear.vanillabackport.common.registries.worldgen.tree.ModTreeDecorators;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;

@@ -7,7 +7,7 @@ import com.blackgear.vanillabackport.client.registries.ModSoundTypes;
 import com.blackgear.vanillabackport.common.level.blocks.*;
 import com.blackgear.vanillabackport.common.level.blocks.properties.SharedBlockProperties;
 import com.blackgear.vanillabackport.common.level.sounds.AmbientLeavesBlockSoundPlayer;
-import com.blackgear.vanillabackport.common.registries.worldgen.ModTreeGrowers;
+import com.blackgear.vanillabackport.common.registries.worldgen.tree.ModTreeGrowers;
 import com.blackgear.vanillabackport.core.VanillaBackport;
 import com.blackgear.vanillabackport.core.data.tags.ModBlockTags;
 import com.mojang.datafixers.util.Pair;
@@ -41,43 +41,28 @@ public class ModBlocks {
     
     public static final Supplier<Block> COPPER_BULB = REGISTRIES.register("copper_bulb",
         properties -> new WeatheringCopperBulbBlock(WeatherState.UNAFFECTED, properties),
-        SharedBlockProperties.COPPER_BULB
-            .lightLevel(litBlockEmission(15)));
+        SharedBlockProperties.copperBulb(Blocks.COPPER_BLOCK.defaultMapColor(), litBlockEmission(15)));
     public static final Supplier<Block> EXPOSED_COPPER_BULB = REGISTRIES.register("exposed_copper_bulb",
         properties -> new WeatheringCopperBulbBlock(WeatherState.EXPOSED, properties),
-        SharedBlockProperties.COPPER_BULB
-            .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
-            .lightLevel(litBlockEmission(12)));
+        SharedBlockProperties.copperBulb(MapColor.TERRACOTTA_LIGHT_GRAY, litBlockEmission(12)));
     public static final Supplier<Block> WEATHERED_COPPER_BULB = REGISTRIES.register("weathered_copper_bulb",
         properties -> new WeatheringCopperBulbBlock(WeatherState.WEATHERED, properties),
-        SharedBlockProperties.COPPER_BULB
-            .mapColor(MapColor.WARPED_STEM)
-            .lightLevel(litBlockEmission(8)));
+        SharedBlockProperties.copperBulb(MapColor.WARPED_STEM, litBlockEmission(8)));
     public static final Supplier<Block> OXIDIZED_COPPER_BULB = REGISTRIES.register("oxidized_copper_bulb",
         properties -> new WeatheringCopperBulbBlock(WeatherState.OXIDIZED, properties),
-        SharedBlockProperties.COPPER_BULB
-            .mapColor(MapColor.WARPED_NYLIUM)
-            .lightLevel(litBlockEmission(4)));
-    
+        SharedBlockProperties.copperBulb(MapColor.WARPED_NYLIUM, litBlockEmission(4)));
     public static final Supplier<Block> WAXED_COPPER_BULB = REGISTRIES.register("waxed_copper_bulb",
         CopperBulbBlock::new,
-        SharedBlockProperties.COPPER_BULB
-            .lightLevel(litBlockEmission(15)));
+        SharedBlockProperties.copperBulb(Blocks.COPPER_BLOCK.defaultMapColor(), litBlockEmission(15)));
     public static final Supplier<Block> WAXED_EXPOSED_COPPER_BULB = REGISTRIES.register("waxed_exposed_copper_bulb",
         CopperBulbBlock::new,
-        SharedBlockProperties.COPPER_BULB
-            .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
-            .lightLevel(litBlockEmission(12)));
+        SharedBlockProperties.copperBulb(MapColor.TERRACOTTA_LIGHT_GRAY, litBlockEmission(12)));
     public static final Supplier<Block> WAXED_WEATHERED_COPPER_BULB = REGISTRIES.register("waxed_weathered_copper_bulb",
         CopperBulbBlock::new,
-        SharedBlockProperties.COPPER_BULB
-            .mapColor(MapColor.WARPED_STEM)
-            .lightLevel(litBlockEmission(8)));
+        SharedBlockProperties.copperBulb(MapColor.WARPED_STEM, litBlockEmission(8)));
     public static final Supplier<Block> WAXED_OXIDIZED_COPPER_BULB = REGISTRIES.register("waxed_oxidized_copper_bulb",
         CopperBulbBlock::new,
-        SharedBlockProperties.COPPER_BULB
-            .mapColor(MapColor.WARPED_NYLIUM)
-            .lightLevel(litBlockEmission(4)));
+        SharedBlockProperties.copperBulb(MapColor.WARPED_NYLIUM, litBlockEmission(4)));
     
     public static final Supplier<Block> CHISELED_COPPER = REGISTRIES.register("chiseled_copper",
         properties -> new WeatheringCopperFullBlock(WeatherState.UNAFFECTED, properties),
@@ -123,13 +108,13 @@ public class ModBlocks {
         SharedBlockProperties.COPPER_GRATE);
     public static final Supplier<Block> WAXED_EXPOSED_COPPER_GRATE = REGISTRIES.register("waxed_exposed_copper_grate",
         WaterloggedTransparentBlock::new,
-        SharedBlockProperties.COPPER_GRATE);
+        SharedBlockProperties.COPPER_GRATE.mapColor(MapColor.TERRACOTTA_LIGHT_GRAY));
     public static final Supplier<Block> WAXED_WEATHERED_COPPER_GRATE = REGISTRIES.register("waxed_weathered_copper_grate",
         WaterloggedTransparentBlock::new,
-        SharedBlockProperties.COPPER_GRATE);
+        SharedBlockProperties.COPPER_GRATE.mapColor(MapColor.WARPED_STEM));
     public static final Supplier<Block> WAXED_OXIDIZED_COPPER_GRATE = REGISTRIES.register("waxed_oxidized_copper_grate",
         WaterloggedTransparentBlock::new,
-        SharedBlockProperties.COPPER_GRATE);
+        SharedBlockProperties.COPPER_GRATE.mapColor(MapColor.WARPED_NYLIUM));
     
     public static final Supplier<Block> COPPER_DOOR = REGISTRIES.register("copper_door",
         properties -> new WeatheringCopperDoorBlock(WeatherState.UNAFFECTED, properties, ModBlockSetTypes.COPPER.get()),
@@ -220,8 +205,16 @@ public class ModBlocks {
             .noOcclusion()
             .sound(ModSoundTypes.VAULT)
             .lightLevel(state -> state.getValue(VaultBlock.STATE).lightLevel())
-            .strength(50.0F)
-    );
+            .strength(50.0F));
+    
+    public static final Supplier<Block> HEAVY_CORE = REGISTRIES.register("heavy_core",
+        HeavyCoreBlock::new,
+        BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL)
+            .instrument(NoteBlockInstrument.SNARE)
+            .sound(ModSoundTypes.HEAVY_CORE)
+            .strength(10.0F)
+            .explosionResistance(1200.0F));
     
     // The Garden Awakens
     

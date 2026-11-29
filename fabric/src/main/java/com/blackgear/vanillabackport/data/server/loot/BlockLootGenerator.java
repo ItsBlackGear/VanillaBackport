@@ -35,7 +35,7 @@ public class BlockLootGenerator extends FabricBlockLootTableProvider {
 
     @Override
     public void generate() {
-        // Miscellaneous
+        // Tricky Trials
         this.dropSelf(ModBlocks.CRAFTER.get());
         this.dropSelf(ModBlocks.COPPER_BULB.get());
         this.dropSelf(ModBlocks.EXPOSED_COPPER_BULB.get());
@@ -98,6 +98,7 @@ public class BlockLootGenerator extends FabricBlockLootTableProvider {
         
         this.add(ModBlocks.TRIAL_SPAWNER.get(), noDrop());
         this.add(ModBlocks.VAULT.get(), noDrop());
+        this.dropSelf(ModBlocks.HEAVY_CORE.get());
         
         // The Garden Awakens
         this.dropSelf(ModBlocks.PALE_OAK_PLANKS.get());

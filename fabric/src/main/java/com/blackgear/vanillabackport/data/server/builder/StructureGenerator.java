@@ -1,8 +1,7 @@
 package com.blackgear.vanillabackport.data.server.builder;
 
 import com.blackgear.vanillabackport.common.level.worldgen.structure.AbandonedCampStructurePools;
-import com.blackgear.vanillabackport.common.worldgen.structures.WildernessBoundStructureSets;
-import com.blackgear.vanillabackport.common.worldgen.structures.WildernessBoundStructures;
+import com.blackgear.vanillabackport.common.worldgen.structures.*;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.HolderLookup;
@@ -11,6 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -21,6 +21,16 @@ public class StructureGenerator extends FabricDynamicRegistryProvider {
 
     @Override
     protected void configure(HolderLookup.Provider provider, Entries entries) {
+        // Tricky Trials
+        this.structure(provider, entries, TrickyTrialsStructures.TRIAL_CHAMBERS);
+        
+//        this.set(provider, entries, TrickyTrialsStructureSets.TRIAL_CHAMBERS);
+        
+//        this.pool(provider, entries, TrialChambersStructurePools.START);
+//        this.pool(provider, entries, TrialChambersStructurePools.HALLWAY_FALLBACK);
+        
+//        this.processors(provider, entries, TrickyTrialsProcessorLists.TRIAL_CHAMBERS_COPPER_BULB_DEGRADATION);
+        
         // Wilderness Bound
         this.structure(provider, entries, WildernessBoundStructures.ABANDONED_CAMP_BAMBOO_JUNGLE);
         this.structure(provider, entries, WildernessBoundStructures.ABANDONED_CAMP_BIRCH_FOREST);
@@ -82,6 +92,11 @@ public class StructureGenerator extends FabricDynamicRegistryProvider {
         this.pool(provider, entries, AbandonedCampStructurePools.PALE_GARDEN.tentStructureDirectory());
     }
 
+    private void processors(HolderLookup.Provider provider, Entries entries, ResourceKey<StructureProcessorList> key) {
+        final HolderLookup.RegistryLookup<StructureProcessorList> registry = provider.lookupOrThrow(Registries.PROCESSOR_LIST);
+        entries.add(key, registry.getOrThrow(key).value());
+    }
+    
     private void structure(HolderLookup.Provider provider, Entries entries, ResourceKey<Structure> key) {
         final HolderLookup.RegistryLookup<Structure> registry = provider.lookupOrThrow(Registries.STRUCTURE);
         entries.add(key, registry.getOrThrow(key).value());

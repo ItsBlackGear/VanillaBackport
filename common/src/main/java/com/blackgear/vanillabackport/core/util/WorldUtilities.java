@@ -57,7 +57,7 @@ import static net.minecraft.world.entity.ai.util.LandRandomPos.movePosUpOutOfSol
 public class WorldUtilities {
     public static class ItemHelper {
         public static void consume(ItemStack stack, int amount, @Nullable LivingEntity entity) {
-            boolean hasInfiniteMaterials = entity instanceof Player player && !player.isCreative();
+            boolean hasInfiniteMaterials = entity instanceof Player player && player.isCreative();
             if (entity == null || !hasInfiniteMaterials) {
                 stack.shrink(amount);
             }
