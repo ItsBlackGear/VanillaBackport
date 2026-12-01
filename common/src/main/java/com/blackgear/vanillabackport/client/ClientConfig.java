@@ -37,7 +37,7 @@ public class ClientConfig {
     public final ConfigBuilder.ConfigValue<Boolean> hasModernMapPlayerMarkerTextures;
     public final ConfigBuilder.ConfigValue<Boolean> hasModernMapTextures;
 
-    // Miscellaneous
+    // Deep Freeze
     public final ConfigBuilder.ConfigValue<Boolean> hasModernJukeboxTexture;
 
     public ClientConfig(ConfigBuilder builder) {
@@ -103,7 +103,7 @@ public class ClientConfig {
                 .define("has_modern_map_textures", true);
         builder.pop();
 
-        builder.push("Miscellaneous");
+        builder.push("Deep Freeze");
             this.hasModernJukeboxTexture = builder.comment("enable modern jukebox texture")
                 .define("has_modern_jukebox_texture", true);
         builder.pop();

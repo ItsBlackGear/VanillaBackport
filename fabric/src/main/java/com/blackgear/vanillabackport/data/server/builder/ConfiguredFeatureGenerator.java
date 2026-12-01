@@ -66,30 +66,30 @@ public class ConfiguredFeatureGenerator extends FabricDynamicRegistryProvider {
         this.add(provider, entries, WildernessBoundFeatures.BROWN_MUSHROOM);
         this.add(provider, entries, WildernessBoundFeatures.TREES_DAPPLED_FOREST);
         
-        // Miscellaneous
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_COAL);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_COAL_BURIED);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_COPPER);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_DIAMOND_SMALL);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_DIAMOND_MEDIUM);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_DIAMOND_LARGE);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_DIAMOND_BURIED);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_IRON);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_IRON_SMALL);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_GOLD_BURIED);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_LAPIS);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_LAPIS_BURIED);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_REDSTONE);
+        // Deep Freeze
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_COAL);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_COAL_BURIED);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_COPPER);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_DIAMOND_SMALL);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_DIAMOND_MEDIUM);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_DIAMOND_LARGE);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_DIAMOND_BURIED);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_IRON);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_IRON_SMALL);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_GOLD_BURIED);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_LAPIS);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_LAPIS_BURIED);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_REDSTONE);
         
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_GRAVEL);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_DIORITE);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CAVE_ORE_ANDESITE);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_GRAVEL);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_DIORITE);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_ANDESITE);
         
-        this.add(provider, entries, MiscellaneousFeatures.LARGE_ICICLE);
-        this.add(provider, entries, MiscellaneousFeatures.SNOW_LAYERS);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CRYSTAL);
-        this.add(provider, entries, MiscellaneousFeatures.ICICLE_CLUSTER);
-        this.add(provider, entries, MiscellaneousFeatures.ICE_CREVASSE);
+        this.add(provider, entries, DeepFreezeFeatures.LARGE_ICICLE);
+        this.add(provider, entries, DeepFreezeFeatures.SNOW_LAYERS);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CRYSTAL);
+        this.add(provider, entries, DeepFreezeFeatures.ICICLE_CLUSTER);
+        this.add(provider, entries, DeepFreezeFeatures.ICE_CREVASSE);
     }
 
     private void add(HolderLookup.Provider provider, Entries entries, ResourceKey<ConfiguredFeature<?, ?>> key) {

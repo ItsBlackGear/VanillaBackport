@@ -293,7 +293,7 @@ public class BlockLootGenerator extends FabricBlockLootTableProvider {
         this.add(ModBlocks.RED_CONCRETE_SLAB.get(), this::createSlabItemTable);
         this.add(ModBlocks.BLACK_CONCRETE_SLAB.get(), this::createSlabItemTable);
         
-        // Miscellaneous
+        // Deep Freeze
         this.dropSelf(ModBlocks.ICICLE.get());
         this.dropSelf(ModBlocks.ICE_CRYSTAL.get());
         this.dropWhenSilkTouch(ModBlocks.BRITTLE_ICE.get());

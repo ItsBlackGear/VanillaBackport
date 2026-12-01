@@ -131,7 +131,7 @@ public class ModelGenerator extends VanillaModelGenerator {
         gen.createShelf(ModBlocks.POPLAR_SHELF.get(), ModBlocks.STRIPPED_PALE_OAK_LOG.get());
         gen.createStrawBed();
         
-        // Miscellaneous
+        // Deep Freeze
         gen.createIcicle();
         gen.createAmethystCluster(ModBlocks.ICE_CRYSTAL.get());
         gen.createBrittleIce();
@@ -229,7 +229,7 @@ public class ModelGenerator extends VanillaModelGenerator {
         gen.createFlatItem(ModItems.RED_CUSHION.get());
         gen.createFlatItem(ModItems.BLACK_CUSHION.get());
         
-        // Miscellaneous
+        // Deep Freeze
         gen.createFlatItem(ModBlocks.ICICLE.get().asItem());
         gen.createFlatItem(ModBlocks.ICE_CRYSTAL.get().asItem());
         gen.createFlatItem(ModItems.ICE_BALL.get());

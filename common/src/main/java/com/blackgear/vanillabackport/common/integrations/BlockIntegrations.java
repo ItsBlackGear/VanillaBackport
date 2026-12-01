@@ -18,7 +18,7 @@ public class BlockIntegrations {
         event.registerFuelItem(ModBlocks.TALL_DRY_GRASS.get(), 100);
         event.registerFuelItem(ModBlocks.LEAF_LITTER.get(), 100);
         
-        // Miscellaneous
+        // Wilderness Bound
         event.registerFuelItem(ModItemTags.WOOL_STAIRS, 100);
         event.registerFuelItem(ModItemTags.WOOL_SLABS, 100);
         event.registerFuelItem(ModItemTags.CUSHIONS, 200);
@@ -213,7 +213,7 @@ public class BlockIntegrations {
         event.registerDispenserBehavior(ModItems.POPLAR_BOAT.get(), new BoatDispenseBehavior(ModBoatTypes.POPLAR));
         event.registerDispenserBehavior(ModItems.POPLAR_CHEST_BOAT.get(), new BoatDispenseBehavior(ModBoatTypes.POPLAR, true));
         
-        // Miscellaneous
+        // Deep Freeze
         event.registerDispenserBehavior(ModItems.ICE_BALL.get(), new ProjectileDispenseBehavior(ModItems.ICE_BALL.get()));
     }
     

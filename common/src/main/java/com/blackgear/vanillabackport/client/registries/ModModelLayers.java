@@ -51,7 +51,7 @@ public class ModModelLayers {
     // WILDERNESS BOUND
     public static final ModelLayerLocation CUSHION = register("cushion");
 
-    // MISCELLANEOUS
+    // DEEP FREEZE
     public static final ModelLayerLocation FROSTBITE = register("frostbite");
     public static final ModelLayerLocation FROSTBITE_OUTER_LAYER = register("frostbite", "outer");
     public static final ModelLayerLocation FROSTBITE_INNER_ARMOR = register("frostbite", "inner_armor");

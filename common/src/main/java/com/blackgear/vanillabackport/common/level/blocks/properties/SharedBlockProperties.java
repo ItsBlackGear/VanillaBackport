@@ -74,7 +74,7 @@ public class SharedBlockProperties {
         .sound(SoundType.WOOD)
         .ignitedByLava();
     
-    // Miscellaneous
+    // Deep Freeze
     
     public static final Properties PACKED_ICE_BRICKS = Properties.of()
         .mapColor(MapColor.ICE)
