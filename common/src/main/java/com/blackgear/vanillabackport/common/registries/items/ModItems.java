@@ -393,7 +393,7 @@ public class ModItems {
     public static final Supplier<Item> BLACK_CUSHION = REGISTRIES.register("black_cushion",
         properties -> new CushionItem(properties.stacksTo(16), DyeColor.BLACK));
     
-    // Miscellaneous
+    // Deep Freeze
     
     public static final Supplier<Item> ICE_BALL = REGISTRIES.register("ice_ball",
         IceBallItem::new,

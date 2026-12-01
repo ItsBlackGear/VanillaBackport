@@ -72,9 +72,9 @@
           "functions": [
             {
               "enchantments": [
-                "minecraft:smite",
                 "minecraft:knockback",
                 "minecraft:multishot",
+                "minecraft:smite",
                 "minecraft:looting",
                 "minecraft:punch"
               ],
@@ -89,8 +89,8 @@
           "functions": [
             {
               "enchantments": [
-                "minecraft:density",
-                "minecraft:breach"
+                "minecraft:breach",
+                "minecraft:density"
               ],
               "function": "minecraft:enchant_randomly"
             }

@@ -462,12 +462,6 @@ public class ModSoundEvents {
     public static final Supplier<SoundEvent> ARMOR_EQUIP_NAUTILUS = REGISTRIES.register("item.armor.equip_nautilus");
     public static final Supplier<SoundEvent> ARMOR_UNEQUIP_NAUTILUS = REGISTRIES.register("item.armor.unequip_nautilus");
     
-    // MISCELLANEOUS
-    public static final Supplier<SoundEvent> CUSHION_BREAK = REGISTRIES.register("entity.cushion.break");
-    public static final Supplier<SoundEvent> CUSHION_PLACE = REGISTRIES.register("entity.cushion.place");
-    public static final Supplier<SoundEvent> CUSHION_SIT = REGISTRIES.register("entity.cushion.sit");
-    public static final Supplier<SoundEvent> CUSHION_GET_UP = REGISTRIES.register("entity.cushion.get_up");
-    
     // WEATHER
     public static final Supplier<SoundEvent> WEATHER_END_FLASH = REGISTRIES.register("weather.end_flash");
     
@@ -484,7 +478,11 @@ public class ModSoundEvents {
     public static final Supplier<SoundEvent> MUSIC_DISC_PRECIPICE = REGISTRIES.register("music_disc.precipice");
     
     // Wilderness Bound
-    
+    public static final Supplier<SoundEvent> CUSHION_BREAK = REGISTRIES.register("entity.cushion.break");
+    public static final Supplier<SoundEvent> CUSHION_PLACE = REGISTRIES.register("entity.cushion.place");
+    public static final Supplier<SoundEvent> CUSHION_SIT = REGISTRIES.register("entity.cushion.sit");
+    public static final Supplier<SoundEvent> CUSHION_GET_UP = REGISTRIES.register("entity.cushion.get_up");
+
     public static final Supplier<SoundEvent> SHELF_MUSHROOM_BREAK = REGISTRIES.register("block.shelf_mushroom.break");
     public static final Supplier<SoundEvent> SHELF_MUSHROOM_FALL = REGISTRIES.register("block.shelf_mushroom.fall");
     public static final Supplier<SoundEvent> SHELF_MUSHROOM_PLACE = REGISTRIES.register("block.shelf_mushroom.place");
@@ -508,7 +506,7 @@ public class ModSoundEvents {
     public static final Supplier<SoundEvent> RED_SHRUB_BREAK = REGISTRIES.register("block.red_shrub.break");
     public static final Supplier<SoundEvent> RED_SHRUB_PLACE = REGISTRIES.register("block.red_shrub.place");
     
-    // Miscellaneous
+    // Deep Freeze
     
     public static final Supplier<SoundEvent> ICE_BREAK = REGISTRIES.register("block.ice.break");
     public static final Supplier<SoundEvent> ICE_STEP = REGISTRIES.register("block.ice.step");

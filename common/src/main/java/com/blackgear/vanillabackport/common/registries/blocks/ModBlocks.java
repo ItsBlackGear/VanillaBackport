@@ -1045,7 +1045,7 @@ public class ModBlocks {
     public static final Supplier<Block> WHITE_CONCRETE_SLAB = REGISTRIES.register("white_concrete_slab",
         SlabBlock::new, Properties.copy(Blocks.WHITE_CONCRETE));
     
-    // Miscellaneous
+    // Deep Freeze
     public static final Supplier<Block> BRITTLE_ICE = REGISTRIES.register("brittle_ice",
         BrittleIceBlock::new,
         Properties.of()

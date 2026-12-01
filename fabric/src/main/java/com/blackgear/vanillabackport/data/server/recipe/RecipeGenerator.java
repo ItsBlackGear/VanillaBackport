@@ -291,7 +291,7 @@ public class RecipeGenerator extends VanillaRecipeProvider {
             .unlockedBy("has_straw_bed", has(ModBlocks.STRAW_BED.get()))
             .save(output);
         
-        // Miscellaneous
+        // Deep Freeze
         this.generateStonecutterRecipes(output, BlockFamilies.PACKED_ICE_BRICKS, FeatureFlagSet.of(FeatureFlags.VANILLA));
         bricksBuilder(output, RecipeCategory.BUILDING_BLOCKS, ModBlocks.PACKED_ICE_BRICKS.get(), Blocks.PACKED_ICE);
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, ModBlocks.PACKED_ICE_BRICKS.get(), Blocks.PACKED_ICE, 1);

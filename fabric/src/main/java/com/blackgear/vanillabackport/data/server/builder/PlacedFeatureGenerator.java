@@ -75,7 +75,7 @@ public class PlacedFeatureGenerator extends FabricDynamicRegistryProvider {
         this.add(provider, entries, WildernessBoundPlacements.BAMBOO_IN_STRUCTURE);
         this.add(provider, entries, WildernessBoundPlacements.TREES_DAPPLED_FOREST);
         
-        // Miscellaneous
+        // Deep Freeze
         this.add(provider, entries, DeepFreezePlacements.ICE_CAVE_ORE_COAL_UPPER);
         this.add(provider, entries, DeepFreezePlacements.ICE_CAVE_ORE_COAL_LOWER);
         this.add(provider, entries, DeepFreezePlacements.ICE_CAVE_ORE_COPPER);

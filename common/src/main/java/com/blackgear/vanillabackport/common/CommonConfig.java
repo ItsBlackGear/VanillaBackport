@@ -92,7 +92,7 @@ public class CommonConfig {
     // Wilderness Bound
     public final ConfigBuilder.ConfigValue<Boolean> hasDappledForest;
     
-    // Miscellaneous
+    // Deep Freeze
     public final ConfigBuilder.ConfigValue<Boolean> hasIceCaves;
 
     public CommonConfig(ConfigBuilder builder) {
@@ -261,7 +261,7 @@ public class CommonConfig {
                 .define("has_dappled_forest", true);
         builder.pop();
         
-        builder.push("Wilderness Bound");
+        builder.push("Deep Freeze");
             this.hasIceCaves = builder.comment("allow Ice Cave biomes to generate")
                 .define("has_ice_caves", true);
         builder.pop();
