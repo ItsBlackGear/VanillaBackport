@@ -108,3 +108,5 @@ accessible field net/minecraft/client/renderer/RenderStateShard NO_OVERLAY Lnet/
 
 accessible class net/minecraft/client/gui/MapRenderer$MapInstance
 accessible field net/minecraft/client/gui/MapRenderer MAP_ICONS Lnet/minecraft/client/renderer/RenderType;
+accessible field net/minecraft/world/item/MapItem DEFAULT_MAP_COLOR I
+accessible class net/minecraft/client/gui/screens/debug/GameModeSwitcherScreen$GameModeIcon

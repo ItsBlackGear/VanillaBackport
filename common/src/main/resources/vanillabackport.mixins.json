@@ -33,6 +33,7 @@
     "client.leash_behavior.ClientPacketListenerMixin",
     "client.leash_behavior.EntityRendererMixin",
     "client.leash_behavior.MobRendererMixin",
+    "client.map_rendering.GameModeIconMixin",
     "client.map_rendering.MapItemSavedDataMixin",
     "client.map_rendering.MapInstanceMixin",
     "client.music_fade.MusicManagerMixin",
