@@ -34,7 +34,7 @@ public class HuskMixin extends Zombie implements MobBehaviorAccess {
         Husk husk = (Husk) (Object) this;
         RandomSource random = level.getRandom();
         
-        if (data != null) {
+        if (data instanceof Zombie.ZombieGroupData) {
             data = new CamelHusk.HuskGroupData((Zombie.ZombieGroupData) data);
             ((CamelHusk.HuskGroupData) data).triedToSpawnCamelHusk = (reason != MobSpawnType.NATURAL);
         }
