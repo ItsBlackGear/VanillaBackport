@@ -434,9 +434,9 @@ public class ModBundledTabs {
             .build()
     );
     
-    public static final BundledTabs MISCELLANEOUS = register(
+    public static final BundledTabs DEEP_FREEZE = register(
         BundledTabs.builder()
-            .title(Component.translatable("bundled_tab.miscellaneous.title"))
+            .title(Component.translatable("bundled_tab.deep_freeze.title"))
             .icon(new ItemStack(ModItems.ICE_BALL.get()))
             .displayItems((provider, output) -> {
                 output.accept(ModBlocks.BRITTLE_ICE.get());
@@ -470,6 +470,13 @@ public class ModBundledTabs {
             })
             .build()
     );
+
+  public static final BundledTabs MISCELLANEOUS = register(
+      BundledTabs.builder()
+          .title(Component.translatable("bundled_tab.miscellaneous.title"))
+          .icon(new ItemStack(Items.BARRIER))
+          .build()
+  );
 
     public static BundledTabs register(BundledTabs builder) {
         FILTERS.add(builder);

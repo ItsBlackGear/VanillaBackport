@@ -679,7 +679,7 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add("filled_map.windswept_forest_abandoned_camp", "Windswept Forest Abandoned Camp Map");
         builder.add("filled_map.windswept_forest_camp_map", "Windswept Forest Camp Map");
         
-        // Miscellaneous
+        // Deep Freeze
         builder.add("biome.minecraft.ice_caves", "Ice Caves");
         
         builder.add(ModBlocks.BRITTLE_ICE.get(), "Brittle Ice");
@@ -750,6 +750,7 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add("bundled_tab.mounts_of_mayhem.title", "Mounts of Mayhem");
         builder.add("bundled_tab.chaos_cubed.title", "Chaos Cubed");
         builder.add("bundled_tab.wilderness_bound.title", "Wilderness Bound");
+        builder.add("bundled_tab.deep_freeze.title", "Deep Freeze");
         builder.add("bundled_tab.miscellaneous.title", "Miscellaneous");
         
         // Options

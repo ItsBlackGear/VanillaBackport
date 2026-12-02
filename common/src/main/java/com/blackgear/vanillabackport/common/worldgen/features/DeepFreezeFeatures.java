@@ -30,7 +30,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
 import java.util.List;
 
-public class MiscellaneousFeatures {
+public class DeepFreezeFeatures {
     public static final ConfiguredFeatureRegistrar REGISTRIES = ConfiguredFeatureRegistrar.create(VanillaBackport.NAMESPACE);
     
     private static final AnyOfRuleTest NATURAL_STONE_OR_ICE = AnyOfRuleTest.of(new TagMatchTest(BlockTags.BASE_STONE_OVERWORLD), new TagMatchTest(ModBlockTags.ICE_CAVE_ORE_REPLACEABLES));

@@ -224,7 +224,7 @@ public class LootIntegrations implements LootModifier.LootTableModifier {
             }
         }
         
-        // Miscellaneous
+        // Deep Freeze
         if (key.equals(BuiltInLootTables.IGLOO_CHEST)) {
             context.addPool(
                 LootPool.lootPool()

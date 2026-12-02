@@ -82,12 +82,12 @@ public class DataGenerator implements DataGeneratorEntrypoint {
         builder.add(Registries.CONFIGURED_FEATURE, SpringToLifeFeatures.REGISTRIES::bootstrap);
         builder.add(Registries.CONFIGURED_FEATURE, ChaosCubedFeatures.REGISTRIES::bootstrap);
         builder.add(Registries.CONFIGURED_FEATURE, WildernessBoundFeatures.REGISTRIES::bootstrap);
-        builder.add(Registries.CONFIGURED_FEATURE, MiscellaneousFeatures.REGISTRIES::bootstrap);
+        builder.add(Registries.CONFIGURED_FEATURE, DeepFreezeFeatures.REGISTRIES::bootstrap);
         builder.add(Registries.PLACED_FEATURE, TheGardenAwakensPlacements.REGISTRIES::bootstrap);
         builder.add(Registries.PLACED_FEATURE, SpringToLifePlacements.REGISTRIES::bootstrap);
         builder.add(Registries.PLACED_FEATURE, ChaosCubedPlacements.REGISTRIES::bootstrap);
         builder.add(Registries.PLACED_FEATURE, WildernessBoundPlacements.REGISTRIES::bootstrap);
-        builder.add(Registries.PLACED_FEATURE, MiscellaneousPlacements.REGISTRIES::bootstrap);
+        builder.add(Registries.PLACED_FEATURE, DeepFreezePlacements.REGISTRIES::bootstrap);
         builder.add(Registries.STRUCTURE, WildernessBoundStructures.REGISTRIES::bootstrap);
         builder.add(Registries.STRUCTURE_SET, WildernessBoundStructureSets.REGISTRIES::bootstrap);
         builder.add(Registries.TEMPLATE_POOL, AbandonedCampStructurePools::bootstrap);

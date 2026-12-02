@@ -102,7 +102,7 @@ public class ModEntityTypes {
             .clientTrackingRange(10)
             .updateInterval(Integer.MAX_VALUE));
     
-    // Miscellaneous
+    // Deep Freeze
     
     public static final Supplier<EntityType<IceBall>> ICE_BALL = REGISTRIES.entity("ice_ball",
         EntityType.Builder.<IceBall>of(IceBall::new, MobCategory.MISC)
