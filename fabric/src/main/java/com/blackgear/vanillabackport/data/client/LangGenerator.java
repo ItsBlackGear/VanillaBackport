@@ -888,7 +888,7 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add("filled_map.windswept_forest_abandoned_camp", "Windswept Forest Abandoned Camp Map");
         builder.add("filled_map.windswept_forest_camp_map", "Windswept Forest Camp Map");
         
-        // Miscellaneous
+        // Deep Freeze
         builder.add("biome.minecraft.ice_caves", "Ice Caves");
         
         builder.add(ModBlocks.BRITTLE_ICE.get(), "Brittle Ice");

@@ -66,7 +66,7 @@ public class ConfiguredFeatureGenerator extends FabricDynamicRegistryProvider {
         this.add(provider, entries, WildernessBoundFeatures.BROWN_MUSHROOM);
         this.add(provider, entries, WildernessBoundFeatures.TREES_DAPPLED_FOREST);
         
-        // Miscellaneous
+        // Deep Freeze
         this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_COAL);
         this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_COAL_BURIED);
         this.add(provider, entries, DeepFreezeFeatures.ICE_CAVE_ORE_COPPER);

@@ -18,7 +18,7 @@ import java.util.function.ToIntFunction;
 
 public class SharedBlockProperties {
     
-    // Miscellaneous
+    // Tricky Trials
     
     public static final Properties COPPER_BULB = Properties.of()
         .mapColor(Blocks.COPPER_BLOCK.defaultMapColor())
@@ -111,7 +111,7 @@ public class SharedBlockProperties {
         .sound(SoundType.WOOD)
         .ignitedByLava();
     
-    // Miscellaneous
+    // Deep Freeze
     
     public static final Properties PACKED_ICE_BRICKS = Properties.of()
         .mapColor(MapColor.ICE)
