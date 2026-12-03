@@ -17,6 +17,10 @@
       {
         "data": "minecraft:spruce_checked",
         "weight": 27
+      },
+      {
+        "data": "minecraft:fallen_poplar_tree",
+        "weight": 120
       }
     ]
   }

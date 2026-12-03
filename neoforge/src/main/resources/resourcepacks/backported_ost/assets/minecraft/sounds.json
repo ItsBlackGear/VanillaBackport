@@ -141,28 +141,6 @@
       }
     ]
   },
-  "music.overworld.jungle": {
-    "replace": false,
-    "sounds": [
-      {
-        "name": "music/game/home",
-        "stream": true,
-        "volume": 0.4,
-        "weight": 2
-      }
-    ]
-  },
-  "music.overworld.sparse_jungle": {
-    "replace": false,
-    "sounds": [
-      {
-        "name": "music/game/home",
-        "stream": true,
-        "volume": 0.4,
-        "weight": 2
-      }
-    ]
-  },
   "music.overworld.cherry_grove": {
     "replace": false,
     "sounds": [
@@ -192,11 +170,57 @@
       }
     ]
   },
-  "music.overworld.meadow": {
+  "music.overworld.desert": {
     "replace": false,
     "sounds": [
       {
-        "name": "music/game/home",
+        "name": "music/game/fireflies",
+        "stream": true,
+        "volume": 0.4,
+        "weight": 2
+      },
+      {
+        "name": "music/game/memories",
+        "stream": true,
+        "volume": 0.4,
+        "weight": 2
+      }
+    ]
+  },
+  "music.overworld.dripstone_caves": {
+    "replace": false,
+    "sounds": [
+      {
+        "name": "music/game/shores",
+        "stream": true,
+        "volume": 0.4,
+        "weight": 2
+      },
+      {
+        "name": "music/game/ebb",
+        "stream": true,
+        "volume": 0.4,
+        "weight": 2
+      },
+      {
+        "name": "music/game/nightly",
+        "stream": true,
+        "volume": 0.4,
+        "weight": 2
+      }
+    ]
+  },
+  "music.overworld.flower_forest": {
+    "replace": false,
+    "sounds": [
+      {
+        "name": "music/game/shores",
+        "stream": true,
+        "volume": 0.4,
+        "weight": 2
+      },
+      {
+        "name": "music/game/memories",
         "stream": true,
         "volume": 0.4,
         "weight": 2
@@ -214,23 +238,6 @@
       },
       {
         "name": "music/game/shores",
-        "stream": true,
-        "volume": 0.4,
-        "weight": 2
-      },
-      {
-        "name": "music/game/memories",
-        "stream": true,
-        "volume": 0.4,
-        "weight": 2
-      }
-    ]
-  },
-  "music.overworld.desert": {
-    "replace": false,
-    "sounds": [
-      {
-        "name": "music/game/fireflies",
         "stream": true,
         "volume": 0.4,
         "weight": 2
@@ -271,45 +278,6 @@
       }
     ]
   },
-  "music.overworld.jagged_peaks": {
-    "replace": false,
-    "sounds": [
-      {
-        "name": "music/game/ebb",
-        "stream": true,
-        "volume": 0.4,
-        "weight": 2
-      },
-      {
-        "name": "music/game/nightly",
-        "stream": true,
-        "volume": 0.4,
-        "weight": 2
-      }
-    ]
-  },
-  "music.overworld.stony_peaks": {
-    "replace": false,
-    "sounds": [
-      {
-        "name": "music/game/nightly",
-        "stream": true,
-        "volume": 0.4,
-        "weight": 2
-      }
-    ]
-  },
-  "music.overworld.snowy_slopes": {
-    "replace": false,
-    "sounds": [
-      {
-        "name": "music/game/nightly",
-        "stream": true,
-        "volume": 0.4,
-        "weight": 2
-      }
-    ]
-  },
   "music.overworld.grove": {
     "replace": false,
     "sounds": [
@@ -327,7 +295,7 @@
       }
     ]
   },
-  "music.overworld.swamp": {
+  "music.overworld.jagged_peaks": {
     "replace": false,
     "sounds": [
       {
@@ -335,31 +303,20 @@
         "stream": true,
         "volume": 0.4,
         "weight": 2
-      }
-    ]
-  },
-  "music.overworld.flower_forest": {
-    "replace": false,
-    "sounds": [
-      {
-        "name": "music/game/shores",
-        "stream": true,
-        "volume": 0.4,
-        "weight": 2
       },
       {
-        "name": "music/game/memories",
+        "name": "music/game/nightly",
         "stream": true,
         "volume": 0.4,
         "weight": 2
       }
     ]
   },
-  "music.overworld.old_growth_taiga": {
+  "music.overworld.jungle": {
     "replace": false,
     "sounds": [
       {
-        "name": "music/game/shores",
+        "name": "music/game/home",
         "stream": true,
         "volume": 0.4,
         "weight": 2
@@ -383,7 +340,18 @@
       }
     ]
   },
-  "music.overworld.dripstone_caves": {
+  "music.overworld.meadow": {
+    "replace": false,
+    "sounds": [
+      {
+        "name": "music/game/home",
+        "stream": true,
+        "volume": 0.4,
+        "weight": 2
+      }
+    ]
+  },
+  "music.overworld.old_growth_taiga": {
     "replace": false,
     "sounds": [
       {
@@ -391,15 +359,47 @@
         "stream": true,
         "volume": 0.4,
         "weight": 2
-      },
+      }
+    ]
+  },
+  "music.overworld.snowy_slopes": {
+    "replace": false,
+    "sounds": [
       {
-        "name": "music/game/ebb",
+        "name": "music/game/nightly",
         "stream": true,
         "volume": 0.4,
         "weight": 2
-      },
+      }
+    ]
+  },
+  "music.overworld.sparse_jungle": {
+    "replace": false,
+    "sounds": [
+      {
+        "name": "music/game/home",
+        "stream": true,
+        "volume": 0.4,
+        "weight": 2
+      }
+    ]
+  },
+  "music.overworld.stony_peaks": {
+    "replace": false,
+    "sounds": [
       {
         "name": "music/game/nightly",
+        "stream": true,
+        "volume": 0.4,
+        "weight": 2
+      }
+    ]
+  },
+  "music.overworld.swamp": {
+    "replace": false,
+    "sounds": [
+      {
+        "name": "music/game/ebb",
         "stream": true,
         "volume": 0.4,
         "weight": 2

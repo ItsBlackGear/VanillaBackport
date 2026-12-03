@@ -57,16 +57,7 @@ public class DataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(EnchantmentTagGenerator::new);
         pack.addProvider(StructureTagGenerator::new);
 
-        pack.addProvider(PaintVariantsGenerator::new);
-        pack.addProvider(TrimMaterialGenerator::new);
-        pack.addProvider(BiomeGenerator::new);
-        pack.addProvider(NoiseGenerator::new);
-        pack.addProvider(DamageTypeGenerator::new);
-        pack.addProvider(ConfiguredFeatureGenerator::new);
-        pack.addProvider(PlacedFeatureGenerator::new);
-        pack.addProvider(StructureGenerator::new);
-        pack.addProvider(JukeboxSongGenerator::new);
-        pack.addProvider(EnchantmentGenerator::new);
+        pack.addProvider(DynamicGenerator::new);
     }
 
     @Override
@@ -82,12 +73,12 @@ public class DataGenerator implements DataGeneratorEntrypoint {
         builder.add(Registries.CONFIGURED_FEATURE, SpringToLifeFeatures.REGISTRIES::bootstrap);
         builder.add(Registries.CONFIGURED_FEATURE, ChaosCubedFeatures.REGISTRIES::bootstrap);
         builder.add(Registries.CONFIGURED_FEATURE, WildernessBoundFeatures.REGISTRIES::bootstrap);
-        builder.add(Registries.CONFIGURED_FEATURE, MiscellaneousFeatures.REGISTRIES::bootstrap);
+        builder.add(Registries.CONFIGURED_FEATURE, DeepFreezeFeatures.REGISTRIES::bootstrap);
         builder.add(Registries.PLACED_FEATURE, TheGardenAwakensPlacements.REGISTRIES::bootstrap);
         builder.add(Registries.PLACED_FEATURE, SpringToLifePlacements.REGISTRIES::bootstrap);
         builder.add(Registries.PLACED_FEATURE, ChaosCubedPlacements.REGISTRIES::bootstrap);
         builder.add(Registries.PLACED_FEATURE, WildernessBoundPlacements.REGISTRIES::bootstrap);
-        builder.add(Registries.PLACED_FEATURE, MiscellaneousPlacements.REGISTRIES::bootstrap);
+        builder.add(Registries.PLACED_FEATURE, DeepFreezePlacements.REGISTRIES::bootstrap);
         builder.add(Registries.STRUCTURE, WildernessBoundStructures.REGISTRIES::bootstrap);
         builder.add(Registries.STRUCTURE_SET, WildernessBoundStructureSets.REGISTRIES::bootstrap);
         builder.add(Registries.TEMPLATE_POOL, AbandonedCampStructurePools::bootstrap);

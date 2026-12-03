@@ -140,7 +140,7 @@ public abstract class SpeleothemBlock extends Block implements Fallable, SimpleW
     private DripstoneThickness calculateSpeleothemThickness(LevelReader level, BlockPos pos, Direction tipDirection, boolean merge) {
         Direction direction = tipDirection.getOpposite();
         BlockState inFrontState = level.getBlockState(pos.relative(tipDirection));
-        if (isSpeleothemWithDirection(inFrontState, direction)) {
+        if (isSpeleothemWithDirection(inFrontState, direction) && inFrontState.is(this)) {
             return !merge && inFrontState.getValue(THICKNESS) != DripstoneThickness.TIP_MERGE ? DripstoneThickness.TIP : DripstoneThickness.TIP_MERGE;
         } else if (!isSpeleothemWithDirection(inFrontState, tipDirection)) {
             return DripstoneThickness.TIP;
@@ -162,7 +162,7 @@ public abstract class SpeleothemBlock extends Block implements Fallable, SimpleW
     }
 
     private static boolean isSpeleothemWithDirection(BlockState state, Direction dir) {
-        return state.is(ModBlockTags.SPELEOTHEMS) && state.getValue(TIP_DIRECTION) == dir;
+        return state.is(ModBlockTags.SPELEOTHEMS) && state.getBlock() instanceof SpeleothemBlock && state.getValue(TIP_DIRECTION) == dir;
     }
 
     @Override
@@ -193,11 +193,11 @@ public abstract class SpeleothemBlock extends Block implements Fallable, SimpleW
         BlockState fallState = state;
 
         while (isStalactite(fallState)) {
-            FallingBlockEntity fallingBlockEntity = FallingBlockEntity.fall(level, fallPos, fallState);
+            FallingBlockEntity fallingBlock = FallingBlockEntity.fall(level, fallPos, fallState);
             if (isTip(fallState, true)) {
                 int size = Math.max(1 + pos.getY() - fallPos.getY(), 6);
                 float damagePerFallDistance = (float) size;
-                fallingBlockEntity.setHurtsEntities(damagePerFallDistance, 40);
+                fallingBlock.setHurtsEntities(damagePerFallDistance, 40);
                 break;
             }
 
@@ -215,11 +215,11 @@ public abstract class SpeleothemBlock extends Block implements Fallable, SimpleW
     }
 
     protected static boolean isTip(BlockState state, boolean merge) {
-        if (!state.is(ModBlockTags.SPELEOTHEMS)) {
-            return false;
-        } else {
+        if (state.is(ModBlockTags.SPELEOTHEMS) && state.getBlock() instanceof SpeleothemBlock) {
             DripstoneThickness thickness = state.getValue(THICKNESS);
             return thickness == DripstoneThickness.TIP || merge && thickness == DripstoneThickness.TIP_MERGE;
+        } else {
+            return false;
         }
     }
 

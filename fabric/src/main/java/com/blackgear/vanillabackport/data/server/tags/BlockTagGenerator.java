@@ -2,6 +2,7 @@ package com.blackgear.vanillabackport.data.server.tags;
 
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.blackgear.vanillabackport.core.data.tags.ModBlockTags;
+import com.blackgear.vanillabackport.core.data.tags.create.CreateBlockTags;
 import com.blackgear.vanillabackport.core.data.tags.loader.ConventionalBlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
@@ -313,6 +314,12 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
         this.getOrCreateTagBuilder(ModBlockTags.JUKEBOX_CONTAINERS)
             .forceAddTag(ConventionalBlockTags.CHESTS_WOODEN)
             .forceAddTag(ModBlockTags.COPPER_CHESTS);
+        
+        this.getOrCreateTagBuilder(CreateBlockTags.TREE_ATTACHMENTS)
+            .add(ModBlocks.SHELF_MUSHROOM.get(), ModBlocks.PALE_HANGING_MOSS.get());
+        
+        this.getOrCreateTagBuilder(CreateBlockTags.ROOTS)
+            .add(ModBlocks.CREAKING_HEART.get());
     }
 
     protected DualTagHolder getDualTagBuilder(TagKey<Block> forge, TagKey<Block> fabric) {
