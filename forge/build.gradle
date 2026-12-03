@@ -64,6 +64,8 @@ dependencies {
 
     modCompileOnly "maven.modrinth:terrablender:3.0.1.10-forge"
 
+    modRuntimeOnly("curse.maven:emberbium-1679656:9867303")
+
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
 }

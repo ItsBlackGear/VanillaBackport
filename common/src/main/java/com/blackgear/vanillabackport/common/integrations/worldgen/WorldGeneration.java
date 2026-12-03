@@ -11,7 +11,6 @@ public class WorldGeneration {
         new SpringToLifeFeatureManager(context, writer).bootstrap();
         new MountsOfMayhemFeatureManager(context, writer).bootstrap();
         new ChaosCubedFeatureManager(context, writer).bootstrap();
-        new WildernessBoundFeatureManager(context, writer).bootstrap();
         new DeepFreezeFeatureManager(context, writer).bootstrap();
     }
 }

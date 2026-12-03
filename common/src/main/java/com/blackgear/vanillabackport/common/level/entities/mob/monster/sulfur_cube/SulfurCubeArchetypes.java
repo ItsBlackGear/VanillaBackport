@@ -128,17 +128,18 @@ public class SulfurCubeArchetypes {
     public static final RegistryKey<SulfurCubeArchetype> COLD = register("cold",
         ModItemTags.SULFUR_CUBE_ARCHETYPE_COLD,
         archetype(-0.5F, 0.1F, 0.05F, 0.01F),
-        true,
+        false,
         Optional.empty(),
         Optional.empty(),
         knockbackHitScale(0.6625F, 0.09F),
         soundSettings(ModSoundEvents.SULFUR_CUBE_FAST_SLIDING_HIT, ModSoundEvents.SULFUR_CUBE_FAST_SLIDING_PUSH, 0.05F,1.0F));
-    private static Function<RegistryKey<SulfurCubeArchetype>, AttributeEntry> add(Holder<Attribute> attribute, double amount) {
-        return key -> AttributeEntry.add(attribute, amount, key);
+    
+    private static Function<RegistryKey<SulfurCubeArchetype>, AttributeEntry> add(Attribute attribute, double amount) {
+        return key -> AttributeEntry.add(Holder.direct(attribute), amount, key);
     }
 
-    private static Function<RegistryKey<SulfurCubeArchetype>, AttributeEntry> multiply(Holder<Attribute> attribute, double amount) {
-        return key -> AttributeEntry.multiply(attribute, amount, key);
+    private static Function<RegistryKey<SulfurCubeArchetype>, AttributeEntry> multiply(Attribute attribute, double amount) {
+        return key -> AttributeEntry.multiply(Holder.direct(attribute), amount, key);
     }
 
     private static List<Function<RegistryKey<SulfurCubeArchetype>, AttributeEntry>> archetype(
@@ -148,10 +149,10 @@ public class SulfurCubeArchetypes {
         float drag
     ) {
         return List.of(
-            add(holder(Attributes.KNOCKBACK_RESISTANCE), -speed),
-            add(holder(ModAttributes.BOUNCINESS), bounce),
-            multiply(holder(ModAttributes.FRICTION_MODIFIER), friction),
-            multiply(holder(ModAttributes.AIR_DRAG_MODIFIER), drag)
+            add(Attributes.KNOCKBACK_RESISTANCE, -speed),
+            add(ModAttributes.BOUNCINESS, bounce),
+            multiply(ModAttributes.FRICTION_MODIFIER, friction),
+            multiply(ModAttributes.AIR_DRAG_MODIFIER, drag)
         );
     }
 
@@ -165,10 +166,6 @@ public class SulfurCubeArchetypes {
 
     private static SoundSettings soundSettings(Holder<SoundEvent> hitSound, Holder<SoundEvent> pushSound, float threshold, float cooldown) {
         return new SoundSettings(hitSound, pushSound, threshold, cooldown);
-    }
-
-    private static Holder<Attribute> holder(Attribute attribute) {
-        return Holder.direct(attribute);
     }
 
     private static RegistryKey<SulfurCubeArchetype> register(

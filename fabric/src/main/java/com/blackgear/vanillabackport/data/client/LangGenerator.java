@@ -767,7 +767,7 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add(ModBlocks.POPLAR_TRAPDOOR.get(), "Poplar Trapdoor");
         builder.add(ModBlocks.POPLAR_SHELF.get(), "Poplar Shelf");
         builder.add(ModItems.POPLAR_BOAT.get(), "Poplar Boat");
-        builder.add(ModItems.POPLAR_CHEST_BOAT.get(), "Poplar Chest Boat");
+        builder.add(ModItems.POPLAR_CHEST_BOAT.get(), "Poplar Boat with Chest");
         builder.add(ModBlocks.RED_POPLAR_LEAVES.get(), "Red Poplar Leaves");
         builder.add(ModBlocks.ORANGE_POPLAR_LEAVES.get(), "Orange Poplar Leaves");
         builder.add(ModBlocks.YELLOW_POPLAR_LEAVES.get(), "Yellow Poplar Leaves");

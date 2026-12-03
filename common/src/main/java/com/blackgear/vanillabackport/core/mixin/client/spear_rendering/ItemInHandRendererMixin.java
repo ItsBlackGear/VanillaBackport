@@ -165,7 +165,7 @@ public abstract class ItemInHandRendererMixin {
         )
     )
     private float vb$itemSwapScale(LocalPlayer player, float partialTicks, Operation<Float> original) {
-        if (ModChecker.BETTER_COMBAT) return original.call(player, partialTicks);
+        if (ModChecker.BETTER_COMBAT || ModChecker.COMBATIFY) return original.call(player, partialTicks);
         
         return ((PlayerSpearHandler) player).vb$getItemSwapScale(partialTicks);
     }

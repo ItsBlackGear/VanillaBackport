@@ -41,8 +41,8 @@ public class HuskMixin extends Zombie implements MobBehaviorAccess {
         
         if (!VanillaBackport.COMMON_CONFIG.hasCamelHusks.get()) return data;
         
-        if (data != null) {
-            data = new CamelHusk.HuskGroupData((ZombieGroupData) data);
+        if (data instanceof ZombieGroupData group) {
+            data = new CamelHusk.HuskGroupData(group);
             ((CamelHusk.HuskGroupData) data).triedToSpawnCamelHusk = reason != MobSpawnType.NATURAL;
         }
         

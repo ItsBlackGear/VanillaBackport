@@ -1061,7 +1061,7 @@ public class ModBlocks {
     public static final Supplier<Block> ICICLE = REGISTRIES.register("icicle",
         properties -> new IcicleBlock(Blocks.PACKED_ICE.defaultBlockState(), properties),
         Properties.of()
-            .mapColor(MapColor.COLOR_LIGHT_BLUE)
+            .mapColor(MapColor.ICE)
             .forceSolidOn()
             .instrument(NoteBlockInstrument.CHIME)
             .noOcclusion()
@@ -1113,7 +1113,7 @@ public class ModBlocks {
         Properties.of()
             .mapColor(MapColor.WARPED_STEM)
             .strength(2.0F, 6.0F)
-            .sound(SoundType.POLISHED_DEEPSLATE));
+            .sound(ModSoundTypes.CHISELED_SOULSHALE));
     
     // Helper
     

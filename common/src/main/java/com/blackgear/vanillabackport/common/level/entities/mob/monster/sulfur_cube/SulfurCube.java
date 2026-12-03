@@ -182,10 +182,6 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
         if (!absorbedBlock.isEmpty()) {
             tag.put("absorbed_block", absorbedBlock.save(new CompoundTag()));
         }
-
-        if (this.isPersistenceRequired()) {
-            tag.putBoolean("PersistenceRequired", this.isPersistenceRequired());
-        }
     }
 
     @Override
@@ -218,10 +214,6 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
             if (!absorbedBlock.isEmpty()) {
                 this.equipItem(absorbedBlock);
             }
-        }
-
-        if (tag.contains("PersistenceRequired")) {
-            this.setPersistenceRequired();
         }
     }
 
@@ -526,7 +518,29 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
             }
         } else if (this.isPrimed()) {
             return InteractionResult.PASS;
-        } else if (this.canExplode() && heldItem.is(ItemTags.CREEPER_IGNITERS)) {
+        } else if (!this.canExplode() || !heldItem.is(ItemTags.CREEPER_IGNITERS)) {
+            if (heldItem.is(Items.SHEARS) && this.readyForShearing()) {
+                if (this.level() instanceof ServerLevel) {
+                    ItemStack itemStackToShear = this.getItemBySlot(EquipmentSlot.CHEST);
+                    this.shear(SoundSource.PLAYERS);
+                    this.gameEvent(GameEvent.SHEAR, player);
+                    heldItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+                    ModCriteriaTriggers.PLAYER_SHEARED_EQUIPMENT.trigger((ServerPlayer) player, itemStackToShear, this);
+                }
+
+                return InteractionResult.SUCCESS;
+            } else if (isSwallowableItem(heldItem)) {
+                boolean itWorked = this.equipItem(heldItem);
+                if (itWorked) {
+                    ItemHelper.consume(heldItem, 1, player);
+                    this.gameEvent(GameEvent.ENTITY_INTERACT);
+                }
+
+                return itWorked ? InteractionResult.SUCCESS : InteractionResult.PASS;
+            } else {
+                return bucketMobPickup(player, hand, this).orElse(super.mobInteract(player, hand));
+            }
+        } else {
             if (!VanillaBackport.COMMON_CONFIG.doSulfurCubesExplode.get()) {
                 player.displayClientMessage(Component.translatable("entity.minecraft.sulfur_cube.explosion_disabled"), true);
                 return InteractionResult.PASS;
@@ -541,35 +555,11 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
                 player.awardStat(Stats.ITEM_USED.get(heldItem.getItem()));
                 return InteractionResult.SUCCESS;
             }
-        } else {
-            if (heldItem.is(Items.SHEARS) && this.readyForShearing()) {
-                if (this.level() instanceof ServerLevel) {
-                    ItemStack itemStackToShear = this.getItemBySlot(EquipmentSlot.CHEST);
-                    this.shear(SoundSource.PLAYERS);
-                    this.gameEvent(GameEvent.SHEAR, player);
-                    heldItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
-                    ModCriteriaTriggers.PLAYER_SHEARED_EQUIPMENT.trigger((ServerPlayer) player, itemStackToShear, this);
-                }
-
-                return InteractionResult.SUCCESS;
-            } else if (isSwallowableItem(heldItem)) {
-                boolean itWorked = this.equipItem(heldItem);
-                if (itWorked) {
-                    if (!player.getAbilities().instabuild) heldItem.shrink(1);
-                    this.gameEvent(GameEvent.ENTITY_INTERACT);
-                }
-
-                return itWorked ? InteractionResult.SUCCESS : InteractionResult.PASS;
-            } else {
-                return bucketMobPickup(player, hand, this).orElse(super.mobInteract(player, hand));
-            }
         }
     }
 
     private boolean equipItem(ItemStack heldItem) {
-        if (this.isBaby()) {
-            return false;
-        } else {
+        if (!this.isBaby() && !this.isPrimed()) {
             if (this.hasBodyItem()) {
                 Item swallowedItem = this.getItemBySlot(EquipmentSlot.CHEST).getItem();
                 if (heldItem.is(swallowedItem)) {
@@ -582,6 +572,8 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
             this.setItemSlotAndDropWhenKilled(EquipmentSlot.CHEST, heldItem.copyWithCount(1));
             this.playSound(this.getAbsorbSound());
             return true;
+        } else {
+            return false;
         }
     }
 

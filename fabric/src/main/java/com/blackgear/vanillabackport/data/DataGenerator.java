@@ -1,6 +1,7 @@
 package com.blackgear.vanillabackport.data;
 
 import com.blackgear.vanillabackport.common.level.worldgen.structure.AbandonedCampStructurePools;
+import com.blackgear.vanillabackport.common.level.worldgen.structure.TrialChambersStructurePools;
 import com.blackgear.vanillabackport.common.registries.worldgen.ModBiomes;
 import com.blackgear.vanillabackport.common.registries.entities.ModDamageTypes;
 import com.blackgear.vanillabackport.common.registries.worldgen.surface.ModNoises;
@@ -51,13 +52,7 @@ public class DataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(PaintingVariantTagGenerator::new);
         pack.addProvider(StructureTagGenerator::new);
 
-        pack.addProvider(TrimMaterialGenerator::new);
-        pack.addProvider(BiomeGenerator::new);
-        pack.addProvider(NoiseGenerator::new);
-        pack.addProvider(DamageTypeGenerator::new);
-        pack.addProvider(ConfiguredFeatureGenerator::new);
-        pack.addProvider(PlacedFeatureGenerator::new);
-        pack.addProvider(StructureGenerator::new);
+        pack.addProvider(DynamicGenerator::new);
     }
 
     @Override
@@ -78,10 +73,10 @@ public class DataGenerator implements DataGeneratorEntrypoint {
         builder.add(Registries.PLACED_FEATURE, DeepFreezePlacements.REGISTRIES::bootstrap);
         builder.add(Registries.STRUCTURE, TrickyTrialsStructures.REGISTRIES::bootstrap);
         builder.add(Registries.STRUCTURE, WildernessBoundStructures.REGISTRIES::bootstrap);
-//        builder.add(Registries.STRUCTURE_SET, TrickyTrialsStructureSets.REGISTRIES::bootstrap);
+        builder.add(Registries.STRUCTURE_SET, TrickyTrialsStructureSets.REGISTRIES::bootstrap);
         builder.add(Registries.STRUCTURE_SET, WildernessBoundStructureSets.REGISTRIES::bootstrap);
-//        builder.add(Registries.PROCESSOR_LIST, TrickyTrialsProcessorLists.REGISTRIES::bootstrap);
-//        builder.add(Registries.TEMPLATE_POOL, TrialChambersStructurePools::bootstrap);
+        builder.add(Registries.PROCESSOR_LIST, TrickyTrialsProcessorLists.REGISTRIES::bootstrap);
+        builder.add(Registries.TEMPLATE_POOL, TrialChambersStructurePools::bootstrap);
         builder.add(Registries.TEMPLATE_POOL, AbandonedCampStructurePools::bootstrap);
     }
 }

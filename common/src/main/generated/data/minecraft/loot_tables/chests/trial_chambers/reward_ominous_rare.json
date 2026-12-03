@@ -72,10 +72,10 @@
           "functions": [
             {
               "enchantments": [
-                "minecraft:smite",
-                "minecraft:knockback",
-                "minecraft:multishot",
                 "minecraft:looting",
+                "minecraft:smite",
+                "minecraft:multishot",
+                "minecraft:knockback",
                 "minecraft:punch"
               ],
               "function": "minecraft:enchant_randomly"

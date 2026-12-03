@@ -39,6 +39,9 @@ public abstract class ServerLevelMixin extends Level {
                 128,
                 PoiManager.Occupancy.ANY
             );
-        cir.setReturnValue(nearbyLightningRod.map(pos -> pos.above(1)));
+        
+        if (nearbyLightningRod.isPresent()) {
+            cir.setReturnValue(nearbyLightningRod.map(pos -> pos.above(1)));
+        }
     }
 }

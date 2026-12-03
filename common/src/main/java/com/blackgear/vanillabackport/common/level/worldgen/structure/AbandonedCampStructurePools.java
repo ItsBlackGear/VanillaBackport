@@ -40,7 +40,7 @@ public class AbandonedCampStructurePools {
     public static final AbandonedCampStructure TAIGA = new AbandonedCampStructure(Pools.createKey("abandoned_camp/camp/taiga"), Pools.createKey("abandoned_camp/tent/taiga"), "taiga");
     public static final AbandonedCampStructure WINDSWEPT_FOREST = new AbandonedCampStructure(Pools.createKey("abandoned_camp/camp/windswept_forest"), Pools.createKey("abandoned_camp/tent/windswept_forest"), "windswept_forest");
     public static final AbandonedCampStructure WOODED_BADLANDS = new AbandonedCampStructure(Pools.createKey("abandoned_camp/camp/wooded_badlands"), Pools.createKey("abandoned_camp/tent/wooded_badlands"), "wooded_badlands");
-    private static final List<AbandonedCampStructure> BIOME_VARIANTS = List.of(
+    public static final List<AbandonedCampStructure> BIOME_VARIANTS = List.of(
         SAVANNA,
         FLOWER_FOREST,
         BIRCH_FOREST,

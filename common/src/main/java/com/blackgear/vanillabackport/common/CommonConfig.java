@@ -4,14 +4,15 @@ import com.blackgear.platform.core.util.config.ConfigBuilder;
 import com.blackgear.vanillabackport.common.level.recipes.RecipeStrategy;
 
 public class CommonConfig {
-    // Tricky Trials
-    public final ConfigBuilder.ConfigValue<Boolean> hasTuffBlocks;
-    public final ConfigBuilder.ConfigValue<Boolean> hasCopperBlockSet;
-    
     // Armored Paws
     public final ConfigBuilder.ConfigValue<Boolean> hasArmadillos;
     public final ConfigBuilder.ConfigValue<Boolean> hasWolfVariants;
     public final ConfigBuilder.ConfigValue<Boolean> updatedWolfSpawns;
+    
+    // Tricky Trials
+    public final ConfigBuilder.ConfigValue<Boolean> hasTuffBlocks;
+    public final ConfigBuilder.ConfigValue<Boolean> hasCopperBlockSet;
+    public final ConfigBuilder.ConfigValue<Boolean> boggedSpawnNaturally;
 
     // Bundles of Bravery
     public final ConfigBuilder.ConfigValue<Boolean> hasModernBundles;
@@ -96,20 +97,22 @@ public class CommonConfig {
     public final ConfigBuilder.ConfigValue<Boolean> hasIceCaves;
 
     public CommonConfig(ConfigBuilder builder) {
+        builder.push("Armored Paws");
+        this.hasArmadillos = builder.comment("allow armadillos to generate in the overworld")
+            .define("armadillo", true);
+        this.hasWolfVariants = builder.comment("allow variants for wolves to generate")
+            .define("wolf_variants", true);
+        this.updatedWolfSpawns = builder.comment("adds wolves to more biomes for natural spawning")
+            .define("updated_wolf_spawns", true);
+        builder.pop();
+        
         builder.push("Tricky Trials");
             this.hasTuffBlocks = builder.comment("allow the Tuff block variants to be obtained")
                 .define("tuff_blocks", true);
             this.hasCopperBlockSet = builder.comment("allow the Copper block-set and its variants to be obtained")
                 .define("copper_blockset", true);
-        builder.pop();
-        
-        builder.push("Armored Paws");
-            this.hasArmadillos = builder.comment("allow armadillos to generate in the overworld")
-                .define("armadillo", true);
-            this.hasWolfVariants = builder.comment("allow variants for wolves to generate")
-                .define("wolf_variants", true);
-            this.updatedWolfSpawns = builder.comment("adds wolves to more biomes for natural spawning")
-                .define("updated_wolf_spawns", true);
+            this.boggedSpawnNaturally = builder.comment("allow the Bogged skeletons to spawn naturally")
+                .define("bogged_spawn_naturally", true);
         builder.pop();
 
         builder.push("Bundles of Bravery");
@@ -261,7 +264,7 @@ public class CommonConfig {
                 .define("has_dappled_forest", true);
         builder.pop();
         
-        builder.push("Wilderness Bound");
+        builder.push("Deep Freeze");
             this.hasIceCaves = builder.comment("allow Ice Cave biomes to generate")
                 .define("has_ice_caves", true);
         builder.pop();

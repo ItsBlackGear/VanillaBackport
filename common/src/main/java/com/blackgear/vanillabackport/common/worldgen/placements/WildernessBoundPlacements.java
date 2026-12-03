@@ -7,7 +7,6 @@ import com.blackgear.vanillabackport.common.worldgen.features.WildernessBoundFea
 import com.blackgear.vanillabackport.core.VanillaBackport;
 import net.minecraft.data.worldgen.features.VegetationFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
-import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.placement.*;
@@ -26,7 +25,7 @@ public class WildernessBoundPlacements {
         PlacementUtils.filteredByBlockSurvival(ModBlocks.POPLAR_SAPLING.get()));
     public static final ResourceKey<PlacedFeature> FALLEN_POPLAR_TREE = REGISTRIES.register("fallen_poplar_tree",
         WildernessBoundFeatures.FALLEN_POPLAR_TREE,
-        VegetationPlacements.treePlacement(RarityFilter.onAverageOnceEvery(80), ModBlocks.POPLAR_SAPLING.get()));
+        PlacementUtils.filteredByBlockSurvival(ModBlocks.POPLAR_SAPLING.get()));
     
     public static final ResourceKey<PlacedFeature> PATCH_RED_SHRUB = REGISTRIES.register("patch_red_shrub",
         WildernessBoundFeatures.RED_SHRUB,

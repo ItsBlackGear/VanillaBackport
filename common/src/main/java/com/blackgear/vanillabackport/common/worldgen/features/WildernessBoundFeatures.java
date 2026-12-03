@@ -64,6 +64,7 @@ public class WildernessBoundFeatures {
                 .add(placements.getOrThrow(WildernessBoundPlacements.ORANGE_POPLAR), 240)
                 .add(placements.getOrThrow(WildernessBoundPlacements.YELLOW_POPLAR), 90)
                 .add(placements.getOrThrow(TreePlacements.SPRUCE_CHECKED), 27)
+                .add(placements.getOrThrow(WildernessBoundPlacements.FALLEN_POPLAR_TREE), 120)
                 .build()
         ));
     
