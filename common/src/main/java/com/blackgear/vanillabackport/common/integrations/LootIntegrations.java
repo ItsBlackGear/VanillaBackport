@@ -166,7 +166,6 @@ public class LootIntegrations implements LootModifier.LootTableModifier {
         if (VanillaBackport.COMMON_CONFIG.hasCopperToolSet.get()) {
             if (key.equals(ModBuiltInLootTables.ABANDONED_CAMP_COMMON_CHEST)) {
                 context.addToPool(1,
-                    LootItem.lootTableItem(ModItems.COPPER_SPEAR.get()).setWeight(1).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))),
                     LootItem.lootTableItem(ModItems.COPPER_AXE.get()).setWeight(1).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))),
                     LootItem.lootTableItem(ModItems.COPPER_BOOTS.get()).setWeight(1).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))),
                     LootItem.lootTableItem(ModItems.COPPER_CHESTPLATE.get()).setWeight(1).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))),
