@@ -40,7 +40,7 @@ public class SpearAnimations {
 
         arm.yRot = Mth.DEG_TO_RAD * Mth.clamp(Mth.RAD_TO_DEG * arm.yRot, -60.0F, 60.0F);
         arm.xRot = Mth.DEG_TO_RAD * Mth.clamp(Mth.RAD_TO_DEG * arm.xRot, -120.0F, 30.0F);
-        if (entity.getTicksUsingItem() > 0.0F && (!entity.isUsingItem() || entity.getUsedItemHand() == (holdingArm == HumanoidArm.RIGHT ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND))) {
+        if (entity.getTicksUsingItem() > 0.0F && (!entity.isUsingItem() || entity.getUsedItemHand() == (holdingArm == entity.getMainArm() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND))) {
             KineticWeapon kineticWeapon = KineticWeapon.get(item);
             if (kineticWeapon != null) {
                 UseParams params = UseParams.fromKineticWeapon(kineticWeapon, entity.getTicksUsingItem());
