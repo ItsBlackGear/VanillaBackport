@@ -372,6 +372,9 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
         this.getOrCreateTagBuilder(ConventionalItemTags.EGGS)
             .addTag(ModItemTags.EGGS);
 
+        this.getOrCreateTagBuilder(ConventionalItemTags.CHESTS_ALLOWED_IN_VEHICLES)
+            .add(Items.CHEST);
+
         this.getOrCreateTagBuilder(ConventionalItemTags.DYED_BLACK)
             .add(ModItems.BLACK_BUNDLE.get(), ModItems.BLACK_HARNESS.get(), ModItems.BLACK_CUSHION.get());
 
