@@ -18,12 +18,14 @@ public class SharedBlockProperties {
     
     // Miscellaneous
     
-    public static final Properties COPPER_BULB = Properties.of()
-        .mapColor(Blocks.COPPER_BLOCK.defaultMapColor())
-        .strength(3.0F, 6.0F)
-        .sound(ModSoundTypes.COPPER_BULB)
-        .requiresCorrectToolForDrops()
-        .isRedstoneConductor(SharedBlockProperties::never);
+    public static Properties copperBulbProperties() {
+        return Properties.of()
+            .mapColor(Blocks.COPPER_BLOCK.defaultMapColor())
+            .strength(3.0F, 6.0F)
+            .sound(ModSoundTypes.COPPER_BULB)
+            .requiresCorrectToolForDrops()
+            .isRedstoneConductor(SharedBlockProperties::never);
+    }
     
     public static final Properties COPPER_GRATE = Properties.of()
         .strength(3.0F, 6.0F)

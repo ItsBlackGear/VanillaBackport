@@ -34,41 +34,41 @@ public class ModBlocks {
     // Miscellaneous
     public static final Supplier<Block> COPPER_BULB = REGISTRIES.register("copper_bulb",
         properties -> new WeatheringCopperBulbBlock(WeatherState.UNAFFECTED, properties),
-        SharedBlockProperties.COPPER_BULB
+        SharedBlockProperties.copperBulbProperties()
             .lightLevel(litBlockEmission(15)));
     public static final Supplier<Block> EXPOSED_COPPER_BULB = REGISTRIES.register("exposed_copper_bulb",
         properties -> new WeatheringCopperBulbBlock(WeatherState.EXPOSED, properties),
-        SharedBlockProperties.COPPER_BULB
+        SharedBlockProperties.copperBulbProperties()
             .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
             .lightLevel(litBlockEmission(12)));
     public static final Supplier<Block> WEATHERED_COPPER_BULB = REGISTRIES.register("weathered_copper_bulb",
         properties -> new WeatheringCopperBulbBlock(WeatherState.WEATHERED, properties),
-        SharedBlockProperties.COPPER_BULB
+        SharedBlockProperties.copperBulbProperties()
             .mapColor(MapColor.WARPED_STEM)
             .lightLevel(litBlockEmission(8)));
     public static final Supplier<Block> OXIDIZED_COPPER_BULB = REGISTRIES.register("oxidized_copper_bulb",
         properties -> new WeatheringCopperBulbBlock(WeatherState.OXIDIZED, properties),
-        SharedBlockProperties.COPPER_BULB
+        SharedBlockProperties.copperBulbProperties()
             .mapColor(MapColor.WARPED_NYLIUM)
             .lightLevel(litBlockEmission(4)));
     
     public static final Supplier<Block> WAXED_COPPER_BULB = REGISTRIES.register("waxed_copper_bulb",
         CopperBulbBlock::new,
-        SharedBlockProperties.COPPER_BULB
+        SharedBlockProperties.copperBulbProperties()
             .lightLevel(litBlockEmission(15)));
     public static final Supplier<Block> WAXED_EXPOSED_COPPER_BULB = REGISTRIES.register("waxed_exposed_copper_bulb",
         CopperBulbBlock::new,
-        SharedBlockProperties.COPPER_BULB
+        SharedBlockProperties.copperBulbProperties()
             .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
             .lightLevel(litBlockEmission(12)));
     public static final Supplier<Block> WAXED_WEATHERED_COPPER_BULB = REGISTRIES.register("waxed_weathered_copper_bulb",
         CopperBulbBlock::new,
-        SharedBlockProperties.COPPER_BULB
+        SharedBlockProperties.copperBulbProperties()
             .mapColor(MapColor.WARPED_STEM)
             .lightLevel(litBlockEmission(8)));
     public static final Supplier<Block> WAXED_OXIDIZED_COPPER_BULB = REGISTRIES.register("waxed_oxidized_copper_bulb",
         CopperBulbBlock::new,
-        SharedBlockProperties.COPPER_BULB
+        SharedBlockProperties.copperBulbProperties()
             .mapColor(MapColor.WARPED_NYLIUM)
             .lightLevel(litBlockEmission(4)));
     
