@@ -56,7 +56,7 @@ public class VanillaDynamicRecipes extends DynamicRecipeProvider {
             .pattern("BEB")
             .pattern("CCC")
             .unlockedBy("has_egg", has(ModItemTags.EGGS))
-            .save(output, path.apply("cake"));
+            .save(output, ResourceLocation.withDefaultNamespace("cake"));
         
         configurableRecipe(output, path, "lodestone",
             ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Blocks.LODESTONE)
