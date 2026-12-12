@@ -36,6 +36,7 @@ public class VanillaBackportJeiPlugin implements IModPlugin {
             .anyMatch(r -> r instanceof BundleColoring);
 
         if (!hasBundleColoring) return;
+        if (!VanillaBackport.COMMON_CONFIG.hasDyeableBundleRecipe.get()) return;
 
         Map<DyeColor, List<Item>> dyesByColor = getDyesByColor();
         List<Item> allBundles = getBundles();
