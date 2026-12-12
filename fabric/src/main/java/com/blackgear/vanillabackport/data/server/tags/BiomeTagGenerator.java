@@ -215,7 +215,8 @@ public class BiomeTagGenerator extends FabricTagProvider<Biome> {
     protected void addStructureTags(HolderLookup.Provider provider) {
         this.getOrCreateTagBuilder(BiomeTags.HAS_TRIAL_CHAMBERS)
             .add(ModBiomes.PALE_GARDEN)
-            .add(ModBiomes.SULFUR_CAVES);
+            .add(ModBiomes.SULFUR_CAVES)
+            .add(ModBiomes.DAPPLED_FOREST);
 
         this.getOrCreateTagBuilder(BiomeTags.HAS_MINESHAFT)
             .add(ModBiomes.SULFUR_CAVES);
