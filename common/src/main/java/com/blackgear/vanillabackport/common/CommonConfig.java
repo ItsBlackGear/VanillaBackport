@@ -82,6 +82,7 @@ public class CommonConfig {
     
     // Wilderness Bound
     public final ConfigBuilder.ConfigValue<Boolean> hasDappledForest;
+    public final ConfigBuilder.ConfigValue<Boolean> doMerchantTradeWildernessBoundContents;
 
     public CommonConfig(ConfigBuilder builder) {
         builder.push("Bundles of Bravery");
@@ -231,6 +232,8 @@ public class CommonConfig {
         builder.push("Wilderness Bound");
         this.hasDappledForest = builder.comment("allow Dappled Forest biomes to generate")
             .define("has_dappled_forest", true);
+        this.doMerchantTradeWildernessBoundContents = builder.comment("allow Wandering Traders to offer items from Wilderness Bound")
+            .define("do_merchant_trade_wilderness_bound_contents", true);
         builder.pop();
     }
 }

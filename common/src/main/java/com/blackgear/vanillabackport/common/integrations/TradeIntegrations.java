@@ -36,5 +36,16 @@ public class TradeIntegrations {
                 new VillagerTrades.ItemsForEmeralds(ModBlocks.SULFUR_SPIKE.get(), 1, 2, 5, 1)
             );
         }
+
+        if (VanillaBackport.COMMON_CONFIG.doMerchantTradeWildernessBoundContents.get()) {
+            event.registerWandererTrade(
+                true,
+                new VillagerTrades.ItemsForEmeralds(ModBlocks.POPLAR_LOG.get(), 1, 8, 4, 1)
+            );
+            event.registerWandererTrade(
+                false,
+                new VillagerTrades.ItemsForEmeralds(ModBlocks.POPLAR_SAPLING.get(), 5, 1, 8, 1)
+            );
+        }
     }
 }
