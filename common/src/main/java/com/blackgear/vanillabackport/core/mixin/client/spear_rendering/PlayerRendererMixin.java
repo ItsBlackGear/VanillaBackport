@@ -21,6 +21,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class PlayerRendererMixin {
     @ModifyReturnValue(method = "getArmPose", at = @At("RETURN"))
     private static HumanoidModel.ArmPose vb$getArmPose(HumanoidModel.ArmPose original, AbstractClientPlayer player, InteractionHand hand) {
+        if (hand == null) return original;
         ItemStack heldItem = player.getItemInHand(hand);
         HumanoidArm arm = (hand == InteractionHand.MAIN_HAND)
             ? player.getMainArm()
@@ -37,7 +38,7 @@ public abstract class PlayerRendererMixin {
     private static boolean vb$usesSpearPose(ItemStack item, HumanoidArm arm, LivingEntity entity) {
         if (entity.swinging) {
             if (entity instanceof SpearSwingTracker tracker && !tracker.vb$isAttackSwing()) return false;
-            InteractionHand swingingHand = entity.swingingArm;
+            InteractionHand swingingHand = entity.swingingArm != null ? entity.swingingArm : InteractionHand.MAIN_HAND;
             HumanoidArm swingingArm = (swingingHand == InteractionHand.MAIN_HAND)
                 ? entity.getMainArm()
                 : entity.getMainArm().getOpposite();
@@ -51,6 +52,6 @@ public abstract class PlayerRendererMixin {
             }
         }
         
-        return item.is(ModItemTags.SPEARS);
+        return item != null && item.is(ModItemTags.SPEARS);
     }
 }
