@@ -16,6 +16,7 @@ public class ConventionalItemTags {
     public static final TagKey<Item> BRICKS_RESIN = TAGS.register("bricks/resin");
     public static final TagKey<Item> CHAINS = TAGS.register("chains");
     public static final TagKey<Item> CHESTS = TAGS.register("chests");
+    public static final TagKey<Item> CHESTS_ALLOWED_IN_VEHICLES = TAGS.register("chests/allowed_in_vehicles");
     public static final TagKey<Item> CHESTS_ENDER = TAGS.register("chests/ender");
     public static final TagKey<Item> CHESTS_TRAPPED = TAGS.register("chests/trapped");
     public static final TagKey<Item> CHESTS_WOODEN = TAGS.register("chests/wooden");

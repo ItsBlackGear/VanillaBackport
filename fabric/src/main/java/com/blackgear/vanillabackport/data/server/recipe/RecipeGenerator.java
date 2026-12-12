@@ -51,7 +51,7 @@ public class RecipeGenerator extends VanillaRecipeProvider {
         woodFromLogs(output, ModBlocks.PALE_OAK_WOOD.get(), ModBlocks.PALE_OAK_LOG.get());
         woodFromLogs(output, ModBlocks.STRIPPED_PALE_OAK_WOOD.get(), ModBlocks.STRIPPED_PALE_OAK_LOG.get());
         woodenBoat(output, ModItems.PALE_OAK_BOAT.get(), ModBlocks.PALE_OAK_PLANKS.get());
-        chestBoat(output, ModItems.PALE_OAK_CHEST_BOAT.get(), ModItems.PALE_OAK_BOAT.get());
+        taggedChestBoat(output, ModItems.PALE_OAK_CHEST_BOAT.get(), ModItems.PALE_OAK_BOAT.get());
         hangingSign(output, ModBlocks.PALE_OAK_HANGING_SIGN.getFirst().get(), ModBlocks.STRIPPED_PALE_OAK_LOG.get());
         carpet(output, ModBlocks.PALE_MOSS_CARPET.get(), ModBlocks.PALE_MOSS_BLOCK.get());
 
@@ -218,7 +218,7 @@ public class RecipeGenerator extends VanillaRecipeProvider {
         woodFromLogs(output, ModBlocks.POPLAR_WOOD.get(), ModBlocks.POPLAR_LOG.get());
         woodFromLogs(output, ModBlocks.STRIPPED_POPLAR_WOOD.get(), ModBlocks.STRIPPED_POPLAR_LOG.get());
         woodenBoat(output, ModItems.POPLAR_BOAT.get(), ModBlocks.POPLAR_PLANKS.get());
-        chestBoat(output, ModItems.POPLAR_CHEST_BOAT.get(), ModItems.POPLAR_BOAT.get());
+        taggedChestBoat(output, ModItems.POPLAR_CHEST_BOAT.get(), ModItems.POPLAR_BOAT.get());
         hangingSign(output, ModBlocks.POPLAR_HANGING_SIGN.getFirst().get(), ModBlocks.STRIPPED_POPLAR_LOG.get());
         this.shelf(output, ModBlocks.POPLAR_SHELF.get(), ModBlocks.STRIPPED_POPLAR_LOG.get());
         
@@ -318,6 +318,15 @@ public class RecipeGenerator extends VanillaRecipeProvider {
                 childVariantFamily.getVariants().forEach((childVariant, r) -> this.generateStonecutterRecipe(exporter, childVariantFamily, childVariant, base));
             }
         }
+    }
+    
+    private void taggedChestBoat(RecipeOutput output, ItemLike result, ItemLike boat) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, result)
+            .requires(Ingredient.of(ConventionalItemTags.CHESTS_ALLOWED_IN_VEHICLES))
+            .requires(boat)
+            .group("chest_boat")
+            .unlockedBy("has_boat", has(ItemTags.BOATS))
+            .save(output);
     }
     
     public void shelf(RecipeOutput output, ItemLike result, ItemLike strippedLogs) {
