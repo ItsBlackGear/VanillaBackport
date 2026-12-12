@@ -30,8 +30,8 @@ public class ProjectileUtils {
         Vec3 look = ((MotionAwareEntity) attacker).getHeadLookAngle();
         Vec3 eyePosition = attacker.getEyePosition();
         Vec3 from = eyePosition.add(look.scale(attackRange.effectiveMinRange(attacker)));
-        double movementComponent = attacker.getKnownMovement().dot(look);
-        Vec3 to = eyePosition.add(look.scale(attackRange.effectiveMaxRange(attacker) + Math.max(0.0, movementComponent)));
+        double movementComponent = Mth.clamp(attacker.getKnownMovement().dot(look), 0.0, 8.0);
+        Vec3 to = eyePosition.add(look.scale(attackRange.effectiveMaxRange(attacker) + movementComponent));
         return getHitEntitiesAlong(attacker, eyePosition, from, matching, to, attackRange.hitboxMargin(), blockClipType);
     }
 
