@@ -206,6 +206,10 @@ public class RecipeGenerator extends VanillaRecipeProvider {
         waxRecipes(output, ModBlocks.WEATHERED_LIGHTNING_ROD.get(), ModBlocks.WAXED_WEATHERED_LIGHTNING_ROD.get());
         waxRecipes(output, ModBlocks.OXIDIZED_LIGHTNING_ROD.get(), ModBlocks.WAXED_OXIDIZED_LIGHTNING_ROD.get());
         
+        ModBlocks.COPPER_LANTERN.waxedMapping().forEach((from, to) -> waxRecipes(output, from.get(), to.get()));
+        ModBlocks.COPPER_BARS.waxedMapping().forEach((from, to) -> waxRecipes(output, from.get(), to.get()));
+        ModBlocks.COPPER_CHAIN.waxedMapping().forEach((from, to) -> waxRecipes(output, from.get(), to.get()));
+        
         // Mounts of Mayhem
         
         netheriteSmithing(output, ModItems.DIAMOND_SPEAR.get(), RecipeCategory.COMBAT, ModItems.NETHERITE_SPEAR.get());
