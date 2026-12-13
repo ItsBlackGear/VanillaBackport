@@ -120,6 +120,7 @@ public class LocatorBarRenderer {
     }
     
     private boolean shouldSkipRendering() {
+        if (this.minecraft.options.hideGui) return true;
         if (!VanillaBackport.CLIENT_CONFIG.enableLocatorBar.get()) return true;
         if (!ClientWaypointManager.INSTANCE.hasWaypoints()) return true;
         
