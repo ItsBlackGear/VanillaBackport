@@ -138,16 +138,16 @@ public class ModBlocks {
         SharedBlockProperties.COPPER_DOOR.mapColor(Blocks.WEATHERED_COPPER.defaultMapColor()));
     
     public static final Supplier<Block> WAXED_COPPER_DOOR = REGISTRIES.register("waxed_copper_door",
-        properties -> new DoorBlock(properties, ModBlockSetTypes.COPPER.get()),
+        properties -> new WaxedCopperDoorBlock(properties, ModBlockSetTypes.COPPER.get()),
         SharedBlockProperties.COPPER_DOOR);
     public static final Supplier<Block> WAXED_EXPOSED_COPPER_DOOR = REGISTRIES.register("waxed_exposed_copper_door",
-        properties -> new DoorBlock(properties, ModBlockSetTypes.COPPER.get()),
+        properties -> new WaxedCopperDoorBlock(properties, ModBlockSetTypes.COPPER.get()),
         SharedBlockProperties.COPPER_DOOR.mapColor(Blocks.EXPOSED_COPPER.defaultMapColor()));
     public static final Supplier<Block> WAXED_OXIDIZED_COPPER_DOOR = REGISTRIES.register("waxed_oxidized_copper_door",
-        properties -> new DoorBlock(properties, ModBlockSetTypes.COPPER.get()),
+        properties -> new WaxedCopperDoorBlock(properties, ModBlockSetTypes.COPPER.get()),
         SharedBlockProperties.COPPER_DOOR.mapColor(Blocks.OXIDIZED_COPPER.defaultMapColor()));
     public static final Supplier<Block> WAXED_WEATHERED_COPPER_DOOR = REGISTRIES.register("waxed_weathered_copper_door",
-        properties -> new DoorBlock(properties, ModBlockSetTypes.COPPER.get()),
+        properties -> new WaxedCopperDoorBlock(properties, ModBlockSetTypes.COPPER.get()),
         SharedBlockProperties.COPPER_DOOR.mapColor(Blocks.WEATHERED_COPPER.defaultMapColor()));
     
     public static final Supplier<Block> COPPER_TRAPDOOR = REGISTRIES.register("copper_trapdoor",
@@ -164,16 +164,16 @@ public class ModBlocks {
         SharedBlockProperties.COPPER_TRAPDOOR.mapColor(Blocks.WEATHERED_COPPER.defaultMapColor()));
     
     public static final Supplier<Block> WAXED_COPPER_TRAPDOOR = REGISTRIES.register("waxed_copper_trapdoor",
-        properties -> new TrapDoorBlock(properties, ModBlockSetTypes.COPPER.get()),
+        properties -> new WaxedCopperTrapDoorBlock(properties, ModBlockSetTypes.COPPER.get()),
         SharedBlockProperties.COPPER_TRAPDOOR);
     public static final Supplier<Block> WAXED_EXPOSED_COPPER_TRAPDOOR = REGISTRIES.register("waxed_exposed_copper_trapdoor",
-        properties -> new TrapDoorBlock(properties, ModBlockSetTypes.COPPER.get()),
+        properties -> new WaxedCopperTrapDoorBlock(properties, ModBlockSetTypes.COPPER.get()),
         SharedBlockProperties.COPPER_TRAPDOOR.mapColor(Blocks.EXPOSED_COPPER.defaultMapColor()));
     public static final Supplier<Block> WAXED_OXIDIZED_COPPER_TRAPDOOR = REGISTRIES.register("waxed_oxidized_copper_trapdoor",
-        properties -> new TrapDoorBlock(properties, ModBlockSetTypes.COPPER.get()),
+        properties -> new WaxedCopperTrapDoorBlock(properties, ModBlockSetTypes.COPPER.get()),
         SharedBlockProperties.COPPER_TRAPDOOR.mapColor(Blocks.OXIDIZED_COPPER.defaultMapColor()));
     public static final Supplier<Block> WAXED_WEATHERED_COPPER_TRAPDOOR = REGISTRIES.register("waxed_weathered_copper_trapdoor",
-        properties -> new TrapDoorBlock(properties, ModBlockSetTypes.COPPER.get()),
+        properties -> new WaxedCopperTrapDoorBlock(properties, ModBlockSetTypes.COPPER.get()),
         SharedBlockProperties.COPPER_TRAPDOOR.mapColor(Blocks.WEATHERED_COPPER.defaultMapColor()));
     
     public static final Supplier<Block> TUFF_SLAB = REGISTRIES.register("tuff_slab", SlabBlock::new, Properties.copy(Blocks.TUFF));
