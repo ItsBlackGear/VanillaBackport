@@ -249,7 +249,7 @@ public class VanillaDynamicRecipes extends DynamicRecipeProvider {
                 .pattern(" # ")
                 .pattern("#  ")
                 .unlockedBy("has_diamond", has(Items.DIAMOND))
-                .save(output);
+                .save(output, path.apply("diamond_spear"));
             ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.GOLDEN_SPEAR.get())
                 .define('#', Items.STICK)
                 .define('X', Items.GOLD_INGOT)
@@ -257,7 +257,7 @@ public class VanillaDynamicRecipes extends DynamicRecipeProvider {
                 .pattern(" # ")
                 .pattern("#  ")
                 .unlockedBy("has_gold_ingot", has(Items.GOLD_INGOT))
-                .save(output);
+                .save(output, path.apply("golden_spear"));
             ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.IRON_SPEAR.get())
                 .define('#', Items.STICK)
                 .define('X', Items.IRON_INGOT)
@@ -265,7 +265,7 @@ public class VanillaDynamicRecipes extends DynamicRecipeProvider {
                 .pattern(" # ")
                 .pattern("#  ")
                 .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
-                .save(output);
+                .save(output, path.apply("iron_spear"));
             ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.STONE_SPEAR.get())
                 .define('#', Items.STICK)
                 .define('X', ItemTags.STONE_TOOL_MATERIALS)
@@ -273,7 +273,7 @@ public class VanillaDynamicRecipes extends DynamicRecipeProvider {
                 .pattern(" # ")
                 .pattern("#  ")
                 .unlockedBy("has_cobblestone", has(ItemTags.STONE_TOOL_MATERIALS))
-                .save(output);
+                .save(output, path.apply("stone_spear"));
             ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.WOODEN_SPEAR.get())
                 .define('#', Items.STICK)
                 .define('X', ItemTags.PLANKS)
@@ -281,7 +281,7 @@ public class VanillaDynamicRecipes extends DynamicRecipeProvider {
                 .pattern(" # ")
                 .pattern("#  ")
                 .unlockedBy("has_stick", has(Items.STICK))
-                .save(output);
+                .save(output, path.apply("wooden_spear"));
             
             if (VanillaBackport.COMMON_CONFIG.hasCopperToolSet.get()) {
                 ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.COPPER_SPEAR.get())
@@ -291,7 +291,7 @@ public class VanillaDynamicRecipes extends DynamicRecipeProvider {
                     .pattern(" # ")
                     .pattern("#  ")
                     .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
-                    .save(output);
+                    .save(output, path.apply("copper_spear"));
             }
         }
         
