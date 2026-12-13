@@ -23,15 +23,24 @@ public class OverworldRegion extends Region {
     public void addBiomes(Registry<Biome> registry, Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         VanillaParameterOverlayBuilder builder = new VanillaParameterOverlayBuilder();
 
-        if (VanillaBackport.COMMON_CONFIG.hasPaleGarden.get())
+        boolean hasPaleGarden = VanillaBackport.COMMON_CONFIG.hasPaleGarden.get();
+        boolean hasSulfurCaves = VanillaBackport.COMMON_CONFIG.hasSulfurCaves.get();
+        boolean hasDappledForest = VanillaBackport.COMMON_CONFIG.hasDappledForest.get();
+
+        if (hasPaleGarden)
             BiomeGeneration.PALE_GARDEN.forEach(pair -> builder.add(pair.getFirst(), pair.getSecond()));
-        
-        if (VanillaBackport.COMMON_CONFIG.hasSulfurCaves.get())
+
+        if (hasSulfurCaves)
             builder.add(BiomeGeneration.SULFUR_CAVES.getFirst(), BiomeGeneration.SULFUR_CAVES.getSecond());
-        
-        if (VanillaBackport.COMMON_CONFIG.hasDappledForest.get())
+
+        if (hasDappledForest)
             BiomeGeneration.DAPPLED_FOREST.forEach(pair -> builder.add(pair.getFirst(), pair.getSecond()));
-        
-        builder.build().forEach(mapper);
+
+        // VanillaParameterOverlayBuilder.build() throws "Need at least one entry to permute!"
+        // when no biomes have been added (e.g. pale_garden = false with the other region
+        // biomes also disabled). TerraBlender filters out regions that add no biomes, so
+        // simply don't build when the region would be empty.
+        if (hasPaleGarden || hasSulfurCaves || hasDappledForest)
+            builder.build().forEach(mapper);
     }
 }
