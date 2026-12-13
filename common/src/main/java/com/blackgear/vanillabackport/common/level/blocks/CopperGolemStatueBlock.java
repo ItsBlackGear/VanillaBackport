@@ -91,6 +91,10 @@ public class CopperGolemStatueBlock extends BaseEntityBlock implements SimpleWat
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack heldItem = player.getItemInHand(hand);
+        if (CopperBlockInteraction.shouldPassToItem(state, heldItem)) {
+            return InteractionResult.PASS;
+        }
+
         if (!heldItem.is(ItemTags.AXES)) {
             this.updatePose(level, state, pos, player);
             return InteractionResult.SUCCESS;
