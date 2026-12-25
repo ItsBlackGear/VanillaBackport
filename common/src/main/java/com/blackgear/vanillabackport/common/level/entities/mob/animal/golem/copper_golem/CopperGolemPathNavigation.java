@@ -10,6 +10,8 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.pathfinder.Path;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Set;
+
 public class CopperGolemPathNavigation extends GroundPathNavigation {
     private boolean canPathToTargetsBelowSurface;
 
@@ -27,7 +29,7 @@ public class CopperGolemPathNavigation extends GroundPathNavigation {
                 pos = this.findSurfacePosition(chunk, pos);
             }
 
-            return super.createPath(pos, reachRange);
+            return this.createPath(Set.of(pos), reachRange);
         }
     }
 
@@ -57,7 +59,7 @@ public class CopperGolemPathNavigation extends GroundPathNavigation {
         } else {
             BlockPos.MutableBlockPos columnPos = pos.mutable().move(Direction.UP);
 
-            while (columnPos.getY() >= this.level.getMaxBuildHeight() && chunk.getBlockState(columnPos).isSolid()) {
+            while (columnPos.getY() < this.level.getMaxBuildHeight() && chunk.getBlockState(columnPos).isSolid()) {
                 columnPos.move(Direction.UP);
             }
 
