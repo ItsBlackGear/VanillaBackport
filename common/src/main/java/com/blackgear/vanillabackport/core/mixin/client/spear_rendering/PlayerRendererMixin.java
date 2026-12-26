@@ -35,6 +35,10 @@ public abstract class PlayerRendererMixin {
     
     @Unique
     private static boolean vb$usesSpearPose(ItemStack item, HumanoidArm arm, LivingEntity entity) {
+        if(entity.swingingArm == null){
+            return item.is(ModItemTags.SPEARS);
+        }
+
         if (entity.swinging) {
             if (entity instanceof SpearSwingTracker tracker && !tracker.vb$isAttackSwing()) return false;
             InteractionHand swingingHand = entity.swingingArm;
