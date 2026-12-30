@@ -15,13 +15,19 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import java.util.List;
 
 public class ModSurfaceRuleData {
+    private static volatile SurfaceRules.RuleSource cachedRules;
+
     public static SurfaceRules.RuleSource makeRules() {
+        SurfaceRules.RuleSource cached = cachedRules;
+        if (cached != null) {
+            return cached;
+        }
         SurfaceRules.RuleSource cinnabar = makeStateRule(ModBlocks.CINNABAR.get());
         SurfaceRules.RuleSource sulfur = makeStateRule(ModBlocks.SULFUR.get());
         SurfaceRules.RuleSource stone = makeStateRule(Blocks.STONE);
         SurfaceRules.RuleSource coarse_dirt = makeStateRule(Blocks.COARSE_DIRT);
 
-        return SurfaceRules.sequence(
+        SurfaceRules.RuleSource rules = SurfaceRules.sequence(
             SurfaceRules.ifTrue(
                 SurfaceRules.isBiome(ModBiomes.DAPPLED_FOREST),
                 SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoises.SMALL_PATCH, 1.2F), coarse_dirt)
@@ -37,6 +43,8 @@ public class ModSurfaceRuleData {
                 )
             )
         );
+        cachedRules = rules;
+        return rules;
     }
 
     public static SurfaceRules.ConditionSource noiseCondition3d(ResourceKey<NormalNoise.NoiseParameters> noise, double minRange, double maxRange) {
