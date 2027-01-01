@@ -22,12 +22,14 @@ public abstract class PlayerRendererMixin {
     @ModifyReturnValue(method = "getArmPose", at = @At("RETURN"))
     private static HumanoidModel.ArmPose vb$getArmPose(HumanoidModel.ArmPose original, AbstractClientPlayer player, InteractionHand hand) {
         ItemStack heldItem = player.getItemInHand(hand);
-        HumanoidArm arm = (hand == InteractionHand.MAIN_HAND)
-            ? player.getMainArm()
-            : player.getMainArm().getOpposite();
-        
-        if (vb$usesSpearPose(heldItem, arm, player)) {
-            return ArmPoses.SPEAR.get();
+        if (hand != null) {
+            HumanoidArm arm = (hand == InteractionHand.MAIN_HAND)
+                ? player.getMainArm()
+                : player.getMainArm().getOpposite();
+            
+            if (vb$usesSpearPose(heldItem, arm, player)) {
+                return ArmPoses.SPEAR.get();
+            }
         }
         
         return original;

@@ -1,5 +1,6 @@
 package com.blackgear.vanillabackport.data.client;
 
+import com.blackgear.vanillabackport.client.registries.ModBundledTabs;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.blackgear.vanillabackport.common.registries.entities.ModAttributes;
 import com.blackgear.vanillabackport.common.registries.entities.ModEntityTypes;
@@ -537,6 +538,36 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add("advancements.husbandry.uh_oh.title", "Uh Oh");
         builder.add("advancements.husbandry.uh_oh.description", "Have a Sulfur Cube absorb a TNT block");
 
+        // Tiny Takeover
+        builder.add(ModBlocks.GOLDEN_DANDELION.get(), "Golden Dandelion");
+        builder.add(ModBlocks.POTTED_GOLDEN_DANDELION.get(), "Potted Golden Dandelion");
+        
+        builder.add("subtitles.item.golden_dandelion.unuse", "Golden Dandelion starts aging");
+        builder.add("subtitles.item.golden_dandelion.use", "Golden Dandelion halts aging");
+        
+        builder.add("subtitles.entity.golden_dandelion.use", "Golden Dandelion halts aging");
+        
+        builder.add("subtitles.entity.baby_cat.ambient", "Kitten meows");
+        builder.add("subtitles.entity.baby_cat.beg_for_food", "Kitten begs");
+        builder.add("subtitles.entity.baby_cat.death", "Kitten dies");
+        builder.add("subtitles.entity.baby_cat.eat", "Kitten eats");
+        builder.add("subtitles.entity.baby_cat.hiss", "Kitten hisses");
+        builder.add("subtitles.entity.baby_cat.hurt", "Kitten is hurt");
+        builder.add("subtitles.entity.baby_cat.purr", "Kitten purrs");
+        builder.add("subtitles.entity.baby_chicken.ambient", "Chick peeps");
+        builder.add("subtitles.entity.baby_chicken.death", "Chick dies");
+        builder.add("subtitles.entity.baby_chicken.hurts", "Chick is hurt");
+        builder.add("subtitles.entity.baby_pig.ambient", "Baby Pig oinks");
+        builder.add("subtitles.entity.baby_pig.death", "Baby Pig dies");
+        builder.add("subtitles.entity.baby_pig.eat", "Baby Pig eats");
+        builder.add("subtitles.entity.baby_pig.hurt", "Baby Pig is hurt");
+        builder.add("subtitles.entity.baby_wolf.ambient", "Puppy yips");
+        builder.add("subtitles.entity.baby_wolf.death", "Puppy dies");
+        builder.add("subtitles.entity.baby_wolf.growl", "Puppy growls");
+        builder.add("subtitles.entity.baby_wolf.hurt", "Puppy is hurt");
+        builder.add("subtitles.entity.baby_wolf.pant", "Puppy pants");
+        builder.add("subtitles.entity.baby_wolf.whine", "Puppy whines");
+        
         // Wilderness Bound
         builder.add(ModEntityTypes.CUSHION.get(), "Cushion");
         builder.add("biome.minecraft.dappled_forest", "Dappled Forest");
@@ -661,6 +692,7 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add("subtitles.block.straw_bed.break_leave", "Straw Bed breaks");
         builder.add("subtitles.block.poplar_leaves.ambient", "Leaves rustling");
         builder.add("subtitles.block.shelf_mushroom.bounce", "Something bounces on a Shelf Mushroom");
+        builder.add("subtitles.block.sulfur_spike.land", "Sulfur Spike crashes down");
         
         builder.add("filled_map.bamboo_camp_map", "Bamboo Camp Map");
         builder.add("filled_map.bamboo_jungle_abandoned_camp", "Bamboo Jungle Abandoned Camp Map");
@@ -700,7 +732,7 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add(ModBlocks.CALCITE_WALL.get(), "Calcite Wall");
         builder.add(ModBlocks.POLISHED_CALCITE.get(), "Polished Calcite");
         builder.add(ModBlocks.POLISHED_CALCITE_STAIRS.get(), "Polished Calcite Stairs");
-        builder.add(ModBlocks.POLISHED_CALCITE_SLAB.get(), "Polished Calcite Slabs");
+        builder.add(ModBlocks.POLISHED_CALCITE_SLAB.get(), "Polished Calcite Slab");
         builder.add(ModBlocks.POLISHED_CALCITE_WALL.get(), "Polished Calcite Wall");
         builder.add(ModBlocks.POLISHED_CALCITE_BRICKS.get(), "Polished Calcite Bricks");
         builder.add(ModBlocks.POLISHED_CALCITE_BRICK_STAIRS.get(), "Polished Calcite Brick Stairs");
@@ -737,20 +769,27 @@ public class LangGenerator extends FabricLanguageProvider {
         
         builder.add("subtitles.entity.zombie.converted_to_frostbite", "Zombie converts to Frostbite");
         
+        builder.add("subtitles.entity.ice_ball.break", "Ice Ball hits");
+        builder.add("subtitles.entity.ice_ball.thrown", "Ice Ball is thrown");
+        
+        builder.add("subtitles.event.mob_effect.freezing", "Starting to freeze");
+        
         builder.add("advancements.adventure.what_goes_around_comes_around.title", "What Goes Around Comes Around");
         builder.add("advancements.adventure.what_goes_around_comes_around.description", "Kill a Frostbite using an Ice Ball");
         
         // Bundled Tabs
-        builder.add("bundled_tab.bundles_of_bravery.title", "Bundles of Bravery");
-        builder.add("bundled_tab.the_garden_awakens.title", "The Garden Awakens");
-        builder.add("bundled_tab.spring_to_life.title", "Spring to Life");
-        builder.add("bundled_tab.chase_the_skies.title", "Chase The Skies");
-        builder.add("bundled_tab.hot_as_lava.title", "Hot as Lava");
-        builder.add("bundled_tab.copper_age.title", "Copper Age");
-        builder.add("bundled_tab.mounts_of_mayhem.title", "Mounts of Mayhem");
-        builder.add("bundled_tab.chaos_cubed.title", "Chaos Cubed");
-        builder.add("bundled_tab.wilderness_bound.title", "Wilderness Bound");
-        builder.add("bundled_tab.miscellaneous.title", "Miscellaneous");
+        builder.add(ModBundledTabs.BUNDLES_OF_BRAVERY.title(), "Bundles of Bravery");
+        builder.add(ModBundledTabs.THE_GARDEN_AWAKENS.title(), "The Garden Awakens");
+        builder.add(ModBundledTabs.SPRING_TO_LIFE.title(), "Spring to Life");
+        builder.add(ModBundledTabs.CHASE_THE_SKIES.title(), "Chase The Skies");
+        builder.add(ModBundledTabs.HOT_AS_LAVA.title(), "Hot as Lava");
+        builder.add(ModBundledTabs.COPPER_AGE.title(), "Copper Age");
+        builder.add(ModBundledTabs.MOUNTS_OF_MAYHEM.title(), "Mounts of Mayhem");
+        builder.add(ModBundledTabs.TINY_TAKEOVER.title(), "Tiny Takeover");
+        builder.add(ModBundledTabs.CHAOS_CUBED.title(), "Chaos Cubed");
+        builder.add(ModBundledTabs.WILDERNESS_BOUND.title(), "Wilderness Bound");
+        builder.add(ModBundledTabs.DEEP_FREEZE.title(), "Deep Freeze");
+        builder.add(ModBundledTabs.MISCELLANEOUS.title(), "Miscellaneous");
         
         // Options
         builder.add("options.music_frequency", "Music Frequency");

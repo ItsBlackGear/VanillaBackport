@@ -129,7 +129,7 @@ public abstract class BlockItemTagGenerator {
             .add(ModBlocks.POPLAR_TRAPDOOR.get());
 
         this.tag(BlockTags.SMALL_FLOWERS, ItemTags.SMALL_FLOWERS)
-            .add(ModBlocks.OPEN_EYEBLOSSOM.get(), ModBlocks.CLOSED_EYEBLOSSOM.get());
+            .add(ModBlocks.OPEN_EYEBLOSSOM.get(), ModBlocks.CLOSED_EYEBLOSSOM.get(), ModBlocks.GOLDEN_DANDELION.get());
 
         this.tag(BlockTags.FLOWERS, ItemTags.FLOWERS)
             .add(ModBlocks.WILDFLOWERS.get(), ModBlocks.CACTUS_FLOWER.get());

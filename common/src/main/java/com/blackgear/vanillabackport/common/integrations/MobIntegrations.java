@@ -2,6 +2,8 @@ package com.blackgear.vanillabackport.common.integrations;
 
 import com.blackgear.platform.common.integration.MobIntegration.Event;
 import com.blackgear.platform.common.integration.v2.spawn_placement.SpawnPlacementStrategy;
+import com.blackgear.vanillabackport.client.registries.ModSoundEvents;
+import com.blackgear.vanillabackport.common.api.extensions.entity.age.AgeLockable;
 import com.blackgear.vanillabackport.common.integrations.interactions.GhastHarnessInteraction;
 import com.blackgear.vanillabackport.common.integrations.interactions.LeashInteraction;
 import com.blackgear.vanillabackport.common.level.entities.ai.goal.OfferCopperGolemFlowerGoal;
@@ -14,8 +16,12 @@ import com.blackgear.vanillabackport.common.level.entities.mob.monster.creaking.
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.skeleton.Parched;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.sulfur_cube.SulfurCube;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.zombie.Frostbite;
+import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.blackgear.vanillabackport.common.registries.entities.ModEntityTypes;
+import com.blackgear.vanillabackport.core.data.tags.ModEntityTypeTags;
 import com.blackgear.vanillabackport.core.data.tags.ModItemTags;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -26,6 +32,7 @@ import net.minecraft.world.entity.animal.horse.ZombieHorse;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.monster.ZombifiedPiglin;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -33,6 +40,27 @@ public class MobIntegrations {
     private static void registerInteractions(Event event) {
         event.registerMobInteraction(new GhastHarnessInteraction());
         event.registerMobInteraction(new LeashInteraction());
+        event.registerMobInteraction((player, entity, hand) -> {
+            if (entity instanceof Mob mob && mob instanceof AgeLockable lockable) {
+                ItemStack stack = player.getItemInHand(hand);
+                if (stack.is(ModBlocks.GOLDEN_DANDELION.get().asItem()) && mob.isBaby() && lockable.vb$getAgeLockParticleTimer() == 0 && !mob.getType().is(ModEntityTypeTags.CANNOT_BE_AGE_LOCKED)) {
+                    lockable.vb$setAgeLockedData();
+                    stack.consume(1, player);
+                    boolean isAgeLocked = lockable.vb$isAgeLocked();
+                    if (isAgeLocked) {
+                        mob.setPersistenceRequired();
+                    }
+                    
+                    if (!mob.isSilent()) {
+                        mob.level().playSound(null, mob.blockPosition(), isAgeLocked ? ModSoundEvents.GOLDEN_DANDELION_USE.get() : ModSoundEvents.GOLDEN_DANDELION_UNUSE.get(), SoundSource.PLAYERS);
+                    }
+                    
+                    return InteractionResult.SUCCESS;
+                }
+            }
+            
+            return InteractionResult.PASS;
+        });
     }
     
     private static void registerPlacements(Event event) {

@@ -44,51 +44,53 @@ public class EntityTypeTagGenerator extends FabricTagProvider.EntityTypeTagProvi
         this.getOrCreateTagBuilder(EntityTypeTags.DISMOUNTS_UNDERWATER)
             .add(ModEntityTypes.HAPPY_GHAST.get());
 
-        this.getOrCreateTagBuilder(ModEntityTypeTags.FOLLOWABLE_FRIENDLY_MOBS)
-            .add(
-                EntityType.BEE,
-                EntityType.CAMEL,
-                EntityType.CAT,
-                EntityType.CHICKEN,
-                EntityType.COW,
-                EntityType.DONKEY,
-                EntityType.FOX,
-                EntityType.GOAT,
-                ModEntityTypes.HAPPY_GHAST.get(),
-                EntityType.HORSE,
-                EntityType.SKELETON_HORSE,
-                EntityType.LLAMA,
-                EntityType.MULE,
-                EntityType.OCELOT,
-                EntityType.PANDA,
-                EntityType.PARROT,
-                EntityType.PIG,
-                EntityType.POLAR_BEAR,
-                EntityType.RABBIT,
-                EntityType.SHEEP,
-                EntityType.SNIFFER,
-                EntityType.STRIDER,
-                EntityType.VILLAGER,
-                EntityType.WOLF
-            );
+        this.getOrCreateTagBuilder(ModEntityTypeTags.FOLLOWABLE_FRIENDLY_MOBS).add(
+            EntityType.BEE,
+            EntityType.CAMEL,
+            EntityType.CAT,
+            EntityType.CHICKEN,
+            EntityType.COW,
+            EntityType.DONKEY,
+            EntityType.FOX,
+            EntityType.GOAT,
+            ModEntityTypes.HAPPY_GHAST.get(),
+            EntityType.HORSE,
+            EntityType.SKELETON_HORSE,
+            EntityType.LLAMA,
+            EntityType.MULE,
+            EntityType.OCELOT,
+            EntityType.PANDA,
+            EntityType.PARROT,
+            EntityType.PIG,
+            EntityType.POLAR_BEAR,
+            EntityType.RABBIT,
+            EntityType.SHEEP,
+            EntityType.SNIFFER,
+            EntityType.STRIDER,
+            EntityType.VILLAGER,
+            EntityType.WOLF
+        );
 
-        this.getOrCreateTagBuilder(ModEntityTypeTags.MONSTERS_THAT_SPAWN_ON_PEACEFUL)
-            .add(
-                EntityType.PIGLIN,
-                EntityType.HOGLIN,
-                ModEntityTypes.SULFUR_CUBE.get()
-            );
+        this.getOrCreateTagBuilder(ModEntityTypeTags.MONSTERS_THAT_SPAWN_ON_PEACEFUL).add(
+            EntityType.PIGLIN,
+            EntityType.HOGLIN,
+            ModEntityTypes.SULFUR_CUBE.get()
+        );
 
         this.getOrCreateTagBuilder(ModEntityTypeTags.NOT_AFFECTED_BY_GEYSERS)
-            .add(
-                EntityType.ENDER_DRAGON
-            );
+            .add(EntityType.ENDER_DRAGON);
         
         this.getOrCreateTagBuilder(ModEntityTypeTags.ACCEPTS_IRON_GOLEM_GIFT)
             .add(ModEntityTypes.COPPER_GOLEM.get());
         
-        this.getOrCreateTagBuilder(ModEntityTypeTags.CAN_FLOAT_WHILE_RIDDEN)
-            .add(EntityType.HORSE, EntityType.ZOMBIE_HORSE, EntityType.MULE, EntityType.DONKEY, EntityType.CAMEL, ModEntityTypes.CAMEL_HUSK.get());
+        this.getOrCreateTagBuilder(ModEntityTypeTags.CAN_FLOAT_WHILE_RIDDEN).add(
+            EntityType.HORSE,
+            EntityType.ZOMBIE_HORSE,
+            EntityType.MULE,
+            EntityType.DONKEY,
+            EntityType.CAMEL,
+            ModEntityTypes.CAMEL_HUSK.get()
+        );
         
         this.getOrCreateTagBuilder(SableEntityTags.RETAIN_IN_SUB_LEVEL)
             .add(ModEntityTypes.CUSHION.get());
@@ -102,19 +104,21 @@ public class EntityTypeTagGenerator extends FabricTagProvider.EntityTypeTagProvi
         this.getOrCreateTagBuilder(EntityTypeTags.POWDER_SNOW_WALKABLE_MOBS)
             .add(ModEntityTypes.FROSTBITE.get());
         
-        this.getOrCreateTagBuilder(ModEntityTypeTags.ZOMBIES_THAT_CONVERT_ON_POWDER_SNOW)
-            .add(EntityType.ZOMBIE, EntityType.DROWNED, EntityType.HUSK);
+        this.getOrCreateTagBuilder(ModEntityTypeTags.ZOMBIES_THAT_CONVERT_ON_POWDER_SNOW).add(
+            EntityType.ZOMBIE,
+            EntityType.DROWNED,
+            EntityType.HUSK
+        );
         
-        this.getOrCreateTagBuilder(ModEntityTypeTags.IMMUNE_TO_FREEZING)
-            .add(
-                EntityType.STRAY,
-                EntityType.POLAR_BEAR,
-                EntityType.SNOW_GOLEM,
-                EntityType.WITHER,
-                ModEntityTypes.FROSTBITE.get(),
-                EntityType.ZOMBIE,
-                EntityType.DROWNED,
-                EntityType.HUSK
-            );
+        this.getOrCreateTagBuilder(ModEntityTypeTags.IMMUNE_TO_FREEZING).add(
+            EntityType.POLAR_BEAR,
+            EntityType.SNOW_GOLEM
+        ).addOptionalTag(EntityTypeTags.UNDEAD);
+        
+        this.getOrCreateTagBuilder(ModEntityTypeTags.CANNOT_BE_AGE_LOCKED).add(
+            EntityType.ZOMBIE_HORSE,
+            EntityType.SKELETON_HORSE,
+            EntityType.VILLAGER
+        );
     }
 }

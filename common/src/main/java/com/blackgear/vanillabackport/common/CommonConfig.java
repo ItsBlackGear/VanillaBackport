@@ -70,6 +70,13 @@ public class CommonConfig {
     public final ConfigBuilder.ConfigValue<Boolean> hasSpears;
     public final ConfigBuilder.ConfigValue<Boolean> canMountsFloatWhileRidden;
     
+    // Tiny Takeover
+    public final ConfigBuilder.ConfigValue<Boolean> hasGoldenDandelion;
+    public final ConfigBuilder.ConfigValue<Boolean> hasChickenSoundVariants;
+    public final ConfigBuilder.ConfigValue<Boolean> hasCowSoundVariants;
+    public final ConfigBuilder.ConfigValue<Boolean> hasPigSoundVariants;
+    public final ConfigBuilder.ConfigValue<Boolean> hasCatSoundVariants;
+    
     // Chaos Cubed
     public final ConfigBuilder.ConfigValue<Boolean> hasSulfurCaves;
     public final ConfigBuilder.ConfigValue<Boolean> hasSulfurSprings;
@@ -210,6 +217,19 @@ public class CommonConfig {
                 .define("has_spears", true);
             this.canMountsFloatWhileRidden = builder.comment("allow mounts to float while ridden")
                 .define("can_mounts_float_while_ridden", true);
+        builder.pop();
+        
+        builder.push("Tiny Takeover");
+            this.hasGoldenDandelion = builder.comment("allow golden dandelions to be crafted and used")
+                .define("has_golden_dandelion", true);
+            this.hasChickenSoundVariants = builder.comment("allow chickens to have sound variants")
+                .define("chicken_sound_variants", true);
+            this.hasCowSoundVariants = builder.comment("allow cows to have sound variants")
+                .define("cow_sound_variants", true);
+            this.hasPigSoundVariants = builder.comment("allow pigs to have sound variants")
+                .define("pig_sound_variants", true);
+            this.hasCatSoundVariants = builder.comment("allow cats to have sound variants")
+                .define("cat_sound_variants", true);
         builder.pop();
         
         builder.push("Chaos Cubed");

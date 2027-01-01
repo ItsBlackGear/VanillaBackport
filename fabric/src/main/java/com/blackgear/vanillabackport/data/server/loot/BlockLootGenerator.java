@@ -101,36 +101,6 @@ public class BlockLootGenerator extends FabricBlockLootTableProvider {
         this.dropSelf(ModBlocks.CACTUS_FLOWER.get());
         this.add(ModBlocks.SHORT_DRY_GRASS.get(), this::createShearsOrSilkTouchOnlyDrop);
         this.add(ModBlocks.TALL_DRY_GRASS.get(), this::createShearsOrSilkTouchOnlyDrop);
-
-        // Chaos Cubed
-        this.dropSelf(ModBlocks.SULFUR_SPIKE.get());
-        this.dropSelf(ModBlocks.SULFUR.get());
-        this.dropSelf(ModBlocks.POTENT_SULFUR.get());
-        this.dropSelf(ModBlocks.SULFUR_STAIRS.get());
-        this.add(ModBlocks.SULFUR_SLAB.get(), this::createSlabItemTable);
-        this.dropSelf(ModBlocks.SULFUR_WALL.get());
-        this.dropSelf(ModBlocks.CHISELED_SULFUR.get());
-        this.dropSelf(ModBlocks.POLISHED_SULFUR.get());
-        this.dropSelf(ModBlocks.POLISHED_SULFUR_STAIRS.get());
-        this.add(ModBlocks.POLISHED_SULFUR_SLAB.get(), this::createSlabItemTable);
-        this.dropSelf(ModBlocks.POLISHED_SULFUR_WALL.get());
-        this.dropSelf(ModBlocks.SULFUR_BRICKS.get());
-        this.dropSelf(ModBlocks.SULFUR_BRICK_STAIRS.get());
-        this.add(ModBlocks.SULFUR_BRICK_SLAB.get(), this::createSlabItemTable);
-        this.dropSelf(ModBlocks.SULFUR_BRICK_WALL.get());
-        this.dropSelf(ModBlocks.CINNABAR.get());
-        this.dropSelf(ModBlocks.CINNABAR_STAIRS.get());
-        this.add(ModBlocks.CINNABAR_SLAB.get(), this::createSlabItemTable);
-        this.dropSelf(ModBlocks.CINNABAR_WALL.get());
-        this.dropSelf(ModBlocks.CHISELED_CINNABAR.get());
-        this.dropSelf(ModBlocks.POLISHED_CINNABAR.get());
-        this.dropSelf(ModBlocks.POLISHED_CINNABAR_STAIRS.get());
-        this.add(ModBlocks.POLISHED_CINNABAR_SLAB.get(), this::createSlabItemTable);
-        this.dropSelf(ModBlocks.POLISHED_CINNABAR_WALL.get());
-        this.dropSelf(ModBlocks.CINNABAR_BRICKS.get());
-        this.dropSelf(ModBlocks.CINNABAR_BRICK_STAIRS.get());
-        this.add(ModBlocks.CINNABAR_BRICK_SLAB.get(), this::createSlabItemTable);
-        this.dropSelf(ModBlocks.CINNABAR_BRICK_WALL.get());
         
         // Copper Age
         this.add(ModBlocks.COPPER_CHEST.get(), this::createNameableBlockEntityTable);
@@ -180,6 +150,40 @@ public class BlockLootGenerator extends FabricBlockLootTableProvider {
         ModBlocks.COPPER_BARS.forEach(holder -> this.dropSelf(holder.get()));
         ModBlocks.COPPER_CHAIN.forEach(holder -> this.dropSelf(holder.get()));
         
+        // Tiny Takeover
+        this.dropSelf(ModBlocks.GOLDEN_DANDELION.get());
+        this.dropPottedContents(ModBlocks.POTTED_GOLDEN_DANDELION.get());
+        
+        // Chaos Cubed
+        this.dropSelf(ModBlocks.SULFUR_SPIKE.get());
+        this.dropSelf(ModBlocks.SULFUR.get());
+        this.dropSelf(ModBlocks.POTENT_SULFUR.get());
+        this.dropSelf(ModBlocks.SULFUR_STAIRS.get());
+        this.add(ModBlocks.SULFUR_SLAB.get(), this::createSlabItemTable);
+        this.dropSelf(ModBlocks.SULFUR_WALL.get());
+        this.dropSelf(ModBlocks.CHISELED_SULFUR.get());
+        this.dropSelf(ModBlocks.POLISHED_SULFUR.get());
+        this.dropSelf(ModBlocks.POLISHED_SULFUR_STAIRS.get());
+        this.add(ModBlocks.POLISHED_SULFUR_SLAB.get(), this::createSlabItemTable);
+        this.dropSelf(ModBlocks.POLISHED_SULFUR_WALL.get());
+        this.dropSelf(ModBlocks.SULFUR_BRICKS.get());
+        this.dropSelf(ModBlocks.SULFUR_BRICK_STAIRS.get());
+        this.add(ModBlocks.SULFUR_BRICK_SLAB.get(), this::createSlabItemTable);
+        this.dropSelf(ModBlocks.SULFUR_BRICK_WALL.get());
+        this.dropSelf(ModBlocks.CINNABAR.get());
+        this.dropSelf(ModBlocks.CINNABAR_STAIRS.get());
+        this.add(ModBlocks.CINNABAR_SLAB.get(), this::createSlabItemTable);
+        this.dropSelf(ModBlocks.CINNABAR_WALL.get());
+        this.dropSelf(ModBlocks.CHISELED_CINNABAR.get());
+        this.dropSelf(ModBlocks.POLISHED_CINNABAR.get());
+        this.dropSelf(ModBlocks.POLISHED_CINNABAR_STAIRS.get());
+        this.add(ModBlocks.POLISHED_CINNABAR_SLAB.get(), this::createSlabItemTable);
+        this.dropSelf(ModBlocks.POLISHED_CINNABAR_WALL.get());
+        this.dropSelf(ModBlocks.CINNABAR_BRICKS.get());
+        this.dropSelf(ModBlocks.CINNABAR_BRICK_STAIRS.get());
+        this.add(ModBlocks.CINNABAR_BRICK_SLAB.get(), this::createSlabItemTable);
+        this.dropSelf(ModBlocks.CINNABAR_BRICK_WALL.get());
+        
         // Wilderness bound
         
         this.dropSelf(ModBlocks.POPLAR_PLANKS.get());
@@ -205,22 +209,17 @@ public class BlockLootGenerator extends FabricBlockLootTableProvider {
         
         this.dropPottedContents(ModBlocks.POTTED_POPLAR_SAPLING.get());
         this.dropSelf(ModBlocks.RED_SHRUB.get());
-        this.add(ModBlocks.SHELF_MUSHROOM.get(),
-            block -> LootTable.lootTable()
-                .withPool(
-                    LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1))
-                        .add(
-                            this.applyExplosionDecay(
-                                block,
-                                LootItem.lootTableItem(ModBlocks.SHELF_MUSHROOM.get())
-                                    .apply(
-                                        SetItemCountFunction.setCount(ConstantValue.exactly(2))
-                                            .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(ShelfMushroomBlock.AGE, 1)))
-                                    )
-                            )
+        this.add(ModBlocks.SHELF_MUSHROOM.get(), block -> LootTable.lootTable()
+            .withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1))
+                .add(this.applyExplosionDecay(block, LootItem.lootTableItem(ModBlocks.SHELF_MUSHROOM.get())
+                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2))
+                            .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(ShelfMushroomBlock.AGE, 1)))
                         )
+                    )
                 )
+            )
         );
         
         this.add(ModBlocks.STRAW_BED.get(), block -> this.createSinglePropConditionTable(block, BedBlock.PART, BedPart.HEAD));

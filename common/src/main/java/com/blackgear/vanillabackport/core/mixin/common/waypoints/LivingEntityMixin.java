@@ -14,9 +14,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -30,6 +32,7 @@ import java.util.Optional;
 public abstract class LivingEntityMixin extends Entity implements WaypointTransmitter {
     @Shadow public abstract AttributeMap getAttributes();
     @Shadow public abstract double getAttributeValue(Holder<Attribute> attribute);
+    @Shadow public abstract @Nullable AttributeInstance getAttribute(Holder<Attribute> attribute);
     
     @Unique private Icon locatorBarIcon = new Icon();
     
@@ -39,14 +42,12 @@ public abstract class LivingEntityMixin extends Entity implements WaypointTransm
     
     @ModifyReturnValue(method = "createLivingAttributes", at = @At("RETURN"))
     private static AttributeSupplier.Builder createLivingAttributes(AttributeSupplier.Builder original) {
-        original.add(ModAttributes.WAYPOINT_TRANSMIT_RANGE);
-        
-        return original;
+        return original.add(ModAttributes.WAYPOINT_TRANSMIT_RANGE);
     }
     
     @Override
     public boolean isTransmittingWaypoint() {
-        return this.getAttributeValue(ModAttributes.WAYPOINT_TRANSMIT_RANGE) > 0.0;
+        return this.getAttribute(ModAttributes.WAYPOINT_TRANSMIT_RANGE) != null && this.getAttributeValue(ModAttributes.WAYPOINT_TRANSMIT_RANGE) > 0.0;
     }
     
     @Override

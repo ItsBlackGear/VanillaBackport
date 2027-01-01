@@ -1,5 +1,6 @@
 package com.blackgear.vanillabackport.common.level.entities.mob.animal.chicken;
 
+import com.blackgear.vanillabackport.common.api.modules.mob_variant.ClientAsset;
 import com.blackgear.vanillabackport.common.api.modules.mob_variant.ModelAndTexture;
 import com.blackgear.vanillabackport.common.api.modules.mob_variant.spawn.PriorityProvider;
 import com.blackgear.vanillabackport.common.api.modules.mob_variant.spawn.SpawnCondition;
@@ -10,35 +11,26 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.StringRepresentable;
 
 import java.util.List;
+import java.util.Optional;
 
-public class ChickenVariant implements PriorityProvider<SpawnContext, SpawnCondition> {
+public record ChickenVariant(ModelAndTexture<ModelType> modelAndTexture, Optional<ClientAsset> babyTexture, SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
     public static final Codec<ChickenVariant> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         ModelAndTexture.codec(ModelType.CODEC, ModelType.NORMAL).forGetter(ChickenVariant::modelAndTexture),
+        ClientAsset.CODEC.optionalFieldOf("baby_asset_id").forGetter(ChickenVariant::babyTexture),
         SpawnPrioritySelectors.CODEC.fieldOf("spawn_conditions").forGetter(ChickenVariant::spawnConditions)
     ).apply(instance, ChickenVariant::new));
-    private final ModelAndTexture<ModelType> modelAndTexture;
-    private final SpawnPrioritySelectors spawnConditions;
     
     public ChickenVariant(ModelAndTexture<ModelType> modelAndTexture, SpawnPrioritySelectors spawnConditions) {
-        this.modelAndTexture = modelAndTexture;
-        this.spawnConditions = spawnConditions;
+        this(modelAndTexture, Optional.empty(), spawnConditions);
     }
     
     private ChickenVariant(ModelAndTexture<ModelType> modelAndTexture) {
-        this(modelAndTexture, SpawnPrioritySelectors.EMPTY);
+        this(modelAndTexture, Optional.empty(), SpawnPrioritySelectors.EMPTY);
     }
     
     @Override
     public List<Selector<SpawnContext, SpawnCondition>> selectors() {
         return this.spawnConditions.selectors();
-    }
-    
-    public ModelAndTexture<ModelType> modelAndTexture() {
-        return this.modelAndTexture;
-    }
-    
-    public SpawnPrioritySelectors spawnConditions() {
-        return this.spawnConditions;
     }
     
     public enum ModelType implements StringRepresentable {

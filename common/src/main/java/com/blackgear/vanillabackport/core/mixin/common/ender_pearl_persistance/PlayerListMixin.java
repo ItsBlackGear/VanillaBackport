@@ -2,6 +2,7 @@ package com.blackgear.vanillabackport.core.mixin.common.ender_pearl_persistance;
 
 import com.blackgear.vanillabackport.common.api.modules.ender_pearl_persistance.EnderPearlAccess;
 import com.blackgear.vanillabackport.common.api.modules.ender_pearl_persistance.EnderPearlLoaderModule;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
@@ -31,10 +32,7 @@ import java.util.Optional;
 public abstract class PlayerListMixin {
     @Shadow @Final private static Logger LOGGER;
     @Shadow @Final private MinecraftServer server;
-    
-    @Shadow
-    public abstract Optional<CompoundTag> load(ServerPlayer player);
-    
+
     @Inject(
         method = "placeNewPlayer",
         at = @At(
@@ -42,8 +40,7 @@ public abstract class PlayerListMixin {
             target = "Lnet/minecraft/server/level/ServerPlayer;loadGameTypes(Lnet/minecraft/nbt/CompoundTag;)V"
         )
     )
-    private void vb$loadPlayerEnderPearlsOnLogin(Connection connection, ServerPlayer player, CommonListenerCookie cookie, CallbackInfo ci) {
-        Optional<CompoundTag> playerData = this.load(player);
+    private void vb$loadPlayerEnderPearlsOnLogin(Connection connection, ServerPlayer player, CommonListenerCookie cookie, CallbackInfo ci, @Local Optional<CompoundTag> playerData) {
         playerData.ifPresent(this::vb$loadAndSpawnEnderPearls);
     }
     

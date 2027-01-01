@@ -1,9 +1,15 @@
 package com.blackgear.vanillabackport.client.registries;
 
 import com.blackgear.platform.core.helper.SoundRegistry;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.cat.CatSoundVariant.CatSoundSet;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.chicken.ChickenSoundVariant.ChickenSoundSet;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.cow.CowSoundVariant;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.pig.PigSoundVariant.PigSoundSet;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.wolf.WolfSoundVariant.WolfSoundSet;
 import com.blackgear.vanillabackport.core.VanillaBackport;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 
 import java.util.function.Supplier;
 
@@ -120,6 +126,14 @@ public class ModSoundEvents {
     public static final Supplier<SoundEvent> WOLF_CUTE_HURT = REGISTRIES.register("entity.wolf_cute.hurt");
     public static final Supplier<SoundEvent> WOLF_CUTE_PANT = REGISTRIES.register("entity.wolf_cute.pant");
     public static final Supplier<SoundEvent> WOLF_CUTE_WHINE = REGISTRIES.register("entity.wolf_cute.whine");
+    
+    public static final Supplier<WolfSoundSet> WOLF_CLASSIC_SOUND_SET = () -> new WolfSoundSet(SoundEvents.WOLF_AMBIENT, SoundEvents.WOLF_DEATH, SoundEvents.WOLF_GROWL, SoundEvents.WOLF_HURT, SoundEvents.WOLF_PANT, SoundEvents.WOLF_WHINE, SoundEvents.WOLF_STEP);
+    public static final Supplier<WolfSoundSet> WOLF_PUGLIN_SOUND_SET = () -> new WolfSoundSet(WOLF_PUGLIN_AMBIENT.get(), WOLF_PUGLIN_DEATH.get(), WOLF_PUGLIN_GROWL.get(), WOLF_PUGLIN_HURT.get(), WOLF_PUGLIN_PANT.get(), WOLF_PUGLIN_WHINE.get(), SoundEvents.WOLF_STEP);
+    public static final Supplier<WolfSoundSet> WOLF_SAD_SOUND_SET = () -> new WolfSoundSet(WOLF_SAD_AMBIENT.get(), WOLF_SAD_DEATH.get(), WOLF_SAD_GROWL.get(), WOLF_SAD_HURT.get(), WOLF_SAD_PANT.get(), WOLF_SAD_WHINE.get(), SoundEvents.WOLF_STEP);
+    public static final Supplier<WolfSoundSet> WOLF_ANGRY_SOUND_SET = () -> new WolfSoundSet(WOLF_ANGRY_AMBIENT.get(), WOLF_ANGRY_DEATH.get(), WOLF_ANGRY_GROWL.get(), WOLF_ANGRY_HURT.get(), WOLF_ANGRY_PANT.get(), WOLF_ANGRY_WHINE.get(), SoundEvents.WOLF_STEP);
+    public static final Supplier<WolfSoundSet> WOLF_GRUMPY_SOUND_SET = () -> new WolfSoundSet(WOLF_GRUMPY_AMBIENT.get(), WOLF_GRUMPY_DEATH.get(), WOLF_GRUMPY_GROWL.get(), WOLF_GRUMPY_HURT.get(), WOLF_GRUMPY_PANT.get(), WOLF_GRUMPY_WHINE.get(), SoundEvents.WOLF_STEP);
+    public static final Supplier<WolfSoundSet> WOLF_BIG_SOUND_SET = () -> new WolfSoundSet(WOLF_BIG_AMBIENT.get(), WOLF_BIG_DEATH.get(), WOLF_BIG_GROWL.get(), WOLF_BIG_HURT.get(), WOLF_BIG_PANT.get(), WOLF_BIG_WHINE.get(), SoundEvents.WOLF_STEP);
+    public static final Supplier<WolfSoundSet> WOLF_CUTE_SOUND_SET = () -> new WolfSoundSet(WOLF_CUTE_AMBIENT.get(), WOLF_CUTE_DEATH.get(), WOLF_CUTE_GROWL.get(), WOLF_CUTE_HURT.get(), WOLF_CUTE_PANT.get(), WOLF_CUTE_WHINE.get(), SoundEvents.WOLF_STEP);
     
     
     // Chase the Skies
@@ -293,6 +307,84 @@ public class ModSoundEvents {
     
     public static final Supplier<SoundEvent> ARMOR_EQUIP_NAUTILUS = REGISTRIES.register("item.armor.equip_nautilus");
     public static final Supplier<SoundEvent> ARMOR_UNEQUIP_NAUTILUS = REGISTRIES.register("item.armor.unequip_nautilus");
+    
+    
+    // Tiny Takeover
+    
+    public static final Supplier<SoundEvent> GOLDEN_DANDELION_USE = REGISTRIES.register("item.golden_dandelion.use");
+    public static final Supplier<SoundEvent> GOLDEN_DANDELION_UNUSE = REGISTRIES.register("item.golden_dandelion.unuse");
+    
+    public static final Supplier<SoundEvent> BABY_WOLF_AMBIENT = REGISTRIES.register("entity.baby_wolf.ambient");
+    public static final Supplier<SoundEvent> BABY_WOLF_DEATH = REGISTRIES.register("entity.baby_wolf.death");
+    public static final Supplier<SoundEvent> BABY_WOLF_GROWL = REGISTRIES.register("entity.baby_wolf.growl");
+    public static final Supplier<SoundEvent> BABY_WOLF_HURT = REGISTRIES.register("entity.baby_wolf.hurt");
+    public static final Supplier<SoundEvent> BABY_WOLF_PANT = REGISTRIES.register("entity.baby_wolf.pant");
+    public static final Supplier<SoundEvent> BABY_WOLF_WHINE = REGISTRIES.register("entity.baby_wolf.whine");
+    public static final Supplier<SoundEvent> BABY_WOLF_STEP = REGISTRIES.register("entity.baby_wolf.step");
+    
+    public static final Supplier<WolfSoundSet> BABY_WOLF_SOUND_SET = () -> new WolfSoundSet(BABY_WOLF_AMBIENT.get(), BABY_WOLF_DEATH.get(), BABY_WOLF_GROWL.get(), BABY_WOLF_HURT.get(), BABY_WOLF_PANT.get(), BABY_WOLF_WHINE.get(), BABY_WOLF_STEP.get());
+    
+    public static final Supplier<SoundEvent> CHICKEN_PICKY_AMBIENT = REGISTRIES.register("entity.chicken_picky.ambient");
+    public static final Supplier<SoundEvent> CHICKEN_PICKY_DEATH = REGISTRIES.register("entity.chicken_picky.death");
+    public static final Supplier<SoundEvent> CHICKEN_PICKY_HURT = REGISTRIES.register("entity.chicken_picky.hurt");
+    
+    public static final Supplier<SoundEvent> BABY_CHICKEN_AMBIENT = REGISTRIES.register("entity.baby_chicken.ambient");
+    public static final Supplier<SoundEvent> BABY_CHICKEN_DEATH = REGISTRIES.register("entity.baby_chicken.death");
+    public static final Supplier<SoundEvent> BABY_CHICKEN_HURT = REGISTRIES.register("entity.baby_chicken.hurt");
+    public static final Supplier<SoundEvent> BABY_CHICKEN_STEP = REGISTRIES.register("entity.baby_chicken.step");
+    
+    public static final Supplier<ChickenSoundSet> CHICKEN_CLASSIC_SOUND_SET = () -> new ChickenSoundSet(SoundEvents.CHICKEN_AMBIENT, SoundEvents.CHICKEN_DEATH, SoundEvents.CHICKEN_HURT, SoundEvents.CHICKEN_STEP);
+    public static final Supplier<ChickenSoundSet> CHICKEN_PICKY_SOUND_SET = () -> new ChickenSoundSet(CHICKEN_PICKY_AMBIENT.get(), CHICKEN_PICKY_DEATH.get(), CHICKEN_PICKY_HURT.get(), SoundEvents.CHICKEN_STEP);
+    public static final Supplier<ChickenSoundSet> BABY_CHICKEN_SOUND_SET = () -> new ChickenSoundSet(BABY_CHICKEN_AMBIENT.get(), BABY_CHICKEN_DEATH.get(), BABY_CHICKEN_HURT.get(), BABY_CHICKEN_STEP.get());
+    
+    public static final Supplier<SoundEvent> COW_MOODY_AMBIENT = REGISTRIES.register("entity.cow_moody.ambient");
+    public static final Supplier<SoundEvent> COW_MOODY_DEATH = REGISTRIES.register("entity.cow_moody.death");
+    public static final Supplier<SoundEvent> COW_MOODY_HURT = REGISTRIES.register("entity.cow_moody.hurt");
+
+    public static final Supplier<CowSoundVariant> COW_CLASSIC_SOUND_SET = () -> new CowSoundVariant(SoundEvents.COW_AMBIENT, SoundEvents.COW_DEATH, SoundEvents.COW_HURT, SoundEvents.COW_STEP);
+    public static final Supplier<CowSoundVariant> COW_MOODY_SOUND_SET = () -> new CowSoundVariant(COW_MOODY_AMBIENT.get(), COW_MOODY_DEATH.get(), COW_MOODY_HURT.get(), SoundEvents.COW_STEP);
+    
+    public static final Supplier<SoundEvent> PIG_MINI_AMBIENT = REGISTRIES.register("entity.pig_mini.ambient");
+    public static final Supplier<SoundEvent> PIG_MINI_DEATH = REGISTRIES.register("entity.pig_mini.death");
+    public static final Supplier<SoundEvent> PIG_MINI_HURT = REGISTRIES.register("entity.pig_mini.hurt");
+
+    public static final Supplier<SoundEvent> PIG_BIG_AMBIENT = REGISTRIES.register("entity.pig_big.ambient");
+    public static final Supplier<SoundEvent> PIG_BIG_DEATH = REGISTRIES.register("entity.pig_big.death");
+    public static final Supplier<SoundEvent> PIG_BIG_HURT = REGISTRIES.register("entity.pig_big.hurt");
+
+    public static final Supplier<SoundEvent> BABY_PIG_AMBIENT = REGISTRIES.register("entity.baby_pig.ambient");
+    public static final Supplier<SoundEvent> BABY_PIG_DEATH = REGISTRIES.register("entity.baby_pig.death");
+    public static final Supplier<SoundEvent> BABY_PIG_HURT = REGISTRIES.register("entity.baby_pig.hurt");
+    public static final Supplier<SoundEvent> BABY_PIG_STEP = REGISTRIES.register("entity.baby_pig.step");
+    
+    public static final Supplier<PigSoundSet> PIG_CLASSIC_SOUND_SET = () -> new PigSoundSet(SoundEvents.PIG_AMBIENT, SoundEvents.PIG_DEATH, SoundEvents.PIG_HURT, SoundEvents.PIG_STEP);
+    public static final Supplier<PigSoundSet> PIG_MINI_SOUND_SET = () -> new PigSoundSet(PIG_MINI_AMBIENT.get(), PIG_MINI_DEATH.get(), PIG_MINI_HURT.get(), SoundEvents.PIG_STEP);
+    public static final Supplier<PigSoundSet> PIG_BIG_SOUND_SET = () -> new PigSoundSet(PIG_BIG_AMBIENT.get(), PIG_BIG_DEATH.get(), PIG_BIG_HURT.get(), SoundEvents.PIG_STEP);
+    public static final Supplier<PigSoundSet> BABY_PIG_SOUND_SET = () -> new PigSoundSet(BABY_PIG_AMBIENT.get(), BABY_PIG_DEATH.get(), BABY_PIG_HURT.get(), BABY_PIG_STEP.get());
+    
+    public static final Supplier<SoundEvent> CAT_ROYAL_AMBIENT = REGISTRIES.register("entity.cat_royal.ambient");
+    public static final Supplier<SoundEvent> CAT_ROYAL_STRAY_AMBIENT = REGISTRIES.register("entity.cat_royal.stray_ambient");
+    public static final Supplier<SoundEvent> CAT_ROYAL_HISS = REGISTRIES.register("entity.cat_royal.hiss");
+    public static final Supplier<SoundEvent> CAT_ROYAL_HURT = REGISTRIES.register("entity.cat_royal.hurt");
+    public static final Supplier<SoundEvent> CAT_ROYAL_DEATH = REGISTRIES.register("entity.cat_royal.death");
+    public static final Supplier<SoundEvent> CAT_ROYAL_EAT = REGISTRIES.register("entity.cat_royal.eat");
+    public static final Supplier<SoundEvent> CAT_ROYAL_BEG_FOR_FOOD = REGISTRIES.register("entity.cat_royal.beg_for_food");
+    public static final Supplier<SoundEvent> CAT_ROYAL_PURR = REGISTRIES.register("entity.cat_royal.purr");
+    public static final Supplier<SoundEvent> CAT_ROYAL_PURREOW = REGISTRIES.register("entity.cat_royal.purreow");
+    
+    public static final Supplier<SoundEvent> BABY_CAT_AMBIENT = REGISTRIES.register("entity.baby_cat.ambient");
+    public static final Supplier<SoundEvent> BABY_CAT_STRAY_AMBIENT = REGISTRIES.register("entity.baby_cat.stray_ambient");
+    public static final Supplier<SoundEvent> BABY_CAT_HISS = REGISTRIES.register("entity.baby_cat.hiss");
+    public static final Supplier<SoundEvent> BABY_CAT_HURT = REGISTRIES.register("entity.baby_cat.hurt");
+    public static final Supplier<SoundEvent> BABY_CAT_DEATH = REGISTRIES.register("entity.baby_cat.death");
+    public static final Supplier<SoundEvent> BABY_CAT_EAT = REGISTRIES.register("entity.baby_cat.eat");
+    public static final Supplier<SoundEvent> BABY_CAT_BEG_FOR_FOOD = REGISTRIES.register("entity.baby_cat.beg_for_food");
+    public static final Supplier<SoundEvent> BABY_CAT_PURR = REGISTRIES.register("entity.baby_cat.purr");
+    public static final Supplier<SoundEvent> BABY_CAT_PURREOW = REGISTRIES.register("entity.baby_cat.purreow");
+    
+    public static final Supplier<CatSoundSet> CAT_CLASSIC_SOUND_SET = () -> new CatSoundSet(SoundEvents.CAT_AMBIENT, SoundEvents.CAT_STRAY_AMBIENT, SoundEvents.CAT_HISS, SoundEvents.CAT_HURT, SoundEvents.CAT_DEATH, SoundEvents.CAT_EAT, SoundEvents.CAT_BEG_FOR_FOOD, SoundEvents.CAT_PURR, SoundEvents.CAT_PURREOW);
+    public static final Supplier<CatSoundSet> CAT_ROYAL_SOUND_SET = () -> new CatSoundSet(CAT_ROYAL_AMBIENT.get(), CAT_ROYAL_STRAY_AMBIENT.get(), CAT_ROYAL_HISS.get(), CAT_ROYAL_HURT.get(), CAT_ROYAL_DEATH.get(), CAT_ROYAL_EAT.get(), CAT_ROYAL_BEG_FOR_FOOD.get(), CAT_ROYAL_PURR.get(), CAT_ROYAL_PURREOW.get());
+    public static final Supplier<CatSoundSet> BABY_CAT_SOUND_SET = () -> new CatSoundSet(BABY_CAT_AMBIENT.get(), BABY_CAT_STRAY_AMBIENT.get(), BABY_CAT_HISS.get(), BABY_CAT_HURT.get(), BABY_CAT_DEATH.get(), BABY_CAT_EAT.get(), BABY_CAT_BEG_FOR_FOOD.get(), BABY_CAT_PURR.get(), BABY_CAT_PURREOW.get());
     
     
     // Chaos Cubed

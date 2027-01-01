@@ -41,6 +41,10 @@ public class BundledTabs {
         return this.tooltip;
     }
 
+    public String title() {
+        return this.tooltip.getString();
+    }
+    
     public ItemStack getIcon() {
         return this.icon;
     }

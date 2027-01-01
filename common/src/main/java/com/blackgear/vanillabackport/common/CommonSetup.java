@@ -12,14 +12,23 @@ import com.blackgear.platform.core.ParallelDispatch;
 import com.blackgear.platform.core.events.ResourceReloadManager;
 import com.blackgear.vanillabackport.client.registries.ModSoundEvents;
 import com.blackgear.vanillabackport.common.api.SpawnEquipmentRegistry;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.cat.CatSoundVariant;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.cat.CatSoundVariants;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.chicken.ChickenSoundVariant;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.chicken.ChickenSoundVariants;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.cow.CowSoundVariant;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.cow.CowSoundVariants;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.pig.PigSoundVariant;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.pig.PigSoundVariants;
+import com.blackgear.vanillabackport.common.api.modules.tiny_takeover.DynamicEntityDimensions;
 import com.blackgear.vanillabackport.common.commands.WaypointCommand;
 import com.blackgear.vanillabackport.common.integrations.BlockIntegrations;
 import com.blackgear.vanillabackport.common.integrations.LootIntegrations;
 import com.blackgear.vanillabackport.common.integrations.MobIntegrations;
 import com.blackgear.vanillabackport.common.integrations.TradeIntegrations;
 import com.blackgear.vanillabackport.common.integrations.worldgen.BiomeGeneration;
-import com.blackgear.vanillabackport.common.api.modules.sound_variant.WolfSoundVariant;
-import com.blackgear.vanillabackport.common.api.modules.sound_variant.WolfSoundVariants;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.wolf.WolfSoundVariant;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.wolf.WolfSoundVariants;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.cat.CatDataVariant;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.cat.CatDataVariants;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.chicken.ChickenVariant;
@@ -56,6 +65,10 @@ public class CommonSetup {
             event.register(VanillaBackport.resource("cat_variants"), CatDataVariants.REGISTRIES, CatDataVariant.CODEC);
             event.register(VanillaBackport.resource("zombie_nautilus_variant"), ZombieNautilusVariants.REGISTRIES, ZombieNautilusVariant.CODEC);
             event.register(VanillaBackport.resource("sulfur_cube_archetype"), SulfurCubeArchetypes.REGISTRIES, SulfurCubeArchetype.CODEC);
+            event.register(VanillaBackport.resource("chicken_sound_variant"), ChickenSoundVariants.REGISTRIES, ChickenSoundVariant.CODEC);
+            event.register(VanillaBackport.resource("cow_sound_variant"), CowSoundVariants.REGISTRIES, CowSoundVariant.CODEC);
+            event.register(VanillaBackport.resource("pig_sound_variant"), PigSoundVariants.REGISTRIES, PigSoundVariant.CODEC);
+            event.register(VanillaBackport.resource("cat_sound_variant"), CatSoundVariants.REGISTRIES, CatSoundVariant.CODEC);
         });
         
         MobIntegration.registerIntegrations(MobIntegrations::bootstrap);
@@ -81,6 +94,8 @@ public class CommonSetup {
                 SpawnEquipmentRegistry.register(EquipmentSlot.LEGS, 1, 0.4F, ModItems.COPPER_LEGGINGS);
                 SpawnEquipmentRegistry.register(EquipmentSlot.FEET, 1, 0.4F, ModItems.COPPER_BOOTS);
             }
+            
+            DynamicEntityDimensions.bootstrap();
         });
         
         LootModifier.modify(LootIntegrations.INSTANCE);

@@ -2,6 +2,7 @@ package com.blackgear.vanillabackport.client.level.layer;
 
 import com.blackgear.vanillabackport.client.registries.ModModelLayers;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.zombie.Frostbite;
+import com.blackgear.vanillabackport.core.VanillaBackport;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -23,22 +24,24 @@ public class FrostbiteOuterLayer extends RenderLayer<Frostbite, ZombieModel<Fros
     }
     
     @Override
-    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, Frostbite livingEntity, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-        coloredCutoutModelCopyLayerRender(
-            this.getParentModel(),
-            this.model,
-            FROSTBITE_OUTER_LAYER_LOCATION,
-            poseStack,
-            buffer,
-            packedLight,
-            livingEntity,
-            limbSwing,
-            limbSwingAmount,
-            ageInTicks,
-            netHeadYaw,
-            headPitch,
-            partialTick,
-            -1
-        );
+    public void render(PoseStack pose, MultiBufferSource buffer, int packedLight, Frostbite frostbite, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
+        if (!VanillaBackport.CLIENT_CONFIG.hasUpdatedBabyModels.get() && frostbite.isBaby()) {
+            coloredCutoutModelCopyLayerRender(
+                this.getParentModel(),
+                this.model,
+                FROSTBITE_OUTER_LAYER_LOCATION,
+                pose,
+                buffer,
+                packedLight,
+                frostbite,
+                limbSwing,
+                limbSwingAmount,
+                ageInTicks,
+                netHeadYaw,
+                headPitch,
+                partialTick,
+                -1
+            );
+        }
     }
 }

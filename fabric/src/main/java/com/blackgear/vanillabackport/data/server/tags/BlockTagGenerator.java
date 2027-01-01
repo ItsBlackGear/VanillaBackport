@@ -42,7 +42,8 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.POTTED_OPEN_EYEBLOSSOM.get(),
                 ModBlocks.POTTED_CLOSED_EYEBLOSSOM.get(),
                 ModBlocks.POTTED_PALE_OAK_SAPLING.get(),
-                ModBlocks.POTTED_POPLAR_SAPLING.get()
+                ModBlocks.POTTED_POPLAR_SAPLING.get(),
+                ModBlocks.POTTED_GOLDEN_DANDELION.get()
             );
 
         this.getOrCreateTagBuilder(BlockTags.WALL_SIGNS)

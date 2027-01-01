@@ -13,6 +13,7 @@ import com.blackgear.vanillabackport.client.api.modules.block_rendering.DynamicB
 import com.blackgear.vanillabackport.client.api.modules.bundle_ui.BundleMouseActions;
 import com.blackgear.vanillabackport.client.api.bundled_tabs.BundledTabSelector;
 import com.blackgear.vanillabackport.client.api.modules.leaf_litter.DryLeafColorReloadListener;
+import com.blackgear.vanillabackport.client.api.modules.mob_rendering.DynamicEntityRenderers;
 import com.blackgear.vanillabackport.client.api.modules.waypoints.ClientWaypointManager;
 import com.blackgear.vanillabackport.client.api.modules.waypoints.LocatorBarRenderer;
 import com.blackgear.vanillabackport.client.api.modules.waypoints.WaypointStyleManager;
@@ -32,8 +33,6 @@ import net.minecraft.resources.ResourceLocation;
 public class ClientSetup {
     public static void setup() {
         ResourcePackManager.registerBuiltResourcePack(VanillaBackport.resource("backported_ost"), VanillaBackport.MOD_ID, "Backported Ost");
-//        ResourcePackManager.registerBuiltResourcePack(VanillaBackport.resource("freshly_animated"), VanillaBackport.MOD_ID, "Freshly Animated");
-//        ResourcePackManager.registerBuiltResourcePack(VanillaBackport.resource("freshly_animated_legacy"), VanillaBackport.MOD_ID, "Freshly Animated Legacy");
 
         ResourceReloadManager.registerClient(event -> {
             event.register(ResourceLocation.withDefaultNamespace("dry_foliage"), DryFoliageColorReloadListener.INSTANCE);
@@ -60,6 +59,7 @@ public class ClientSetup {
         dispatch.enqueueWork(() -> {
             BundledTabSelector.bootstrap();
             ItemPropertyIntegrations.bootstrap();
+            DynamicEntityRenderers.bootstrap();
             LocalPlayerEvents.ON_LOGIN.register(player -> ClientWaypointManager.bootstrap());
             LivingEntityRendererCallback.APPEND_LAYERS.register(EntityRendering::renderLayers);
             LocalPlayerEvents.ON_LOGOUT.register(player -> ClientWaypointManager.INSTANCE.clear());

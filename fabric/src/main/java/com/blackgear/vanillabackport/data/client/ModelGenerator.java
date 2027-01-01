@@ -114,6 +114,9 @@ public class ModelGenerator extends VanillaModelGenerator {
         gen.createSpawnEgg(ModItems.NAUTILUS_SPAWN_EGG.get());
         gen.createSpawnEgg(ModItems.ZOMBIE_NAUTILUS_SPAWN_EGG.get());
         
+        // Tiny Takeover
+        gen.createPlant(ModBlocks.GOLDEN_DANDELION.get(), ModBlocks.POTTED_GOLDEN_DANDELION.get(), BlockModelGenerators.TintState.NOT_TINTED);
+        
         // Wilderness Bound
         gen.createHangingSign(ModBlocks.STRIPPED_POPLAR_LOG.get(), ModBlocks.POPLAR_HANGING_SIGN.getFirst().get(), ModBlocks.POPLAR_HANGING_SIGN.getSecond().get());
         gen.createTrivialBlock(ModBlocks.RED_POPLAR_LEAVES.get(), TexturedModel.LEAVES);

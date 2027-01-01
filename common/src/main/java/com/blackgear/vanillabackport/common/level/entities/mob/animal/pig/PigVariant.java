@@ -1,5 +1,6 @@
 package com.blackgear.vanillabackport.common.level.entities.mob.animal.pig;
 
+import com.blackgear.vanillabackport.common.api.modules.mob_variant.ClientAsset;
 import com.blackgear.vanillabackport.common.api.modules.mob_variant.ModelAndTexture;
 import com.blackgear.vanillabackport.common.api.modules.mob_variant.spawn.PriorityProvider;
 import com.blackgear.vanillabackport.common.api.modules.mob_variant.spawn.SpawnCondition;
@@ -10,15 +11,21 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.StringRepresentable;
 
 import java.util.List;
+import java.util.Optional;
 
-public record PigVariant(ModelAndTexture<ModelType> modelAndTexture, SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
+public record PigVariant(ModelAndTexture<ModelType> modelAndTexture, Optional<ClientAsset> babyTexture, SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
     public static final Codec<PigVariant> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         ModelAndTexture.codec(ModelType.CODEC, ModelType.NORMAL).forGetter(PigVariant::modelAndTexture),
+        ClientAsset.CODEC.optionalFieldOf("baby_asset_id").forGetter(PigVariant::babyTexture),
         SpawnPrioritySelectors.CODEC.fieldOf("spawn_conditions").forGetter(PigVariant::spawnConditions)
     ).apply(instance, PigVariant::new));
-
-    private PigVariant(ModelAndTexture<ModelType> modelAndTexture) {
-        this(modelAndTexture, SpawnPrioritySelectors.EMPTY);
+    
+    public PigVariant(ModelAndTexture<PigVariant.ModelType> modelAndTexture, SpawnPrioritySelectors spawnConditions) {
+        this(modelAndTexture, Optional.empty(), spawnConditions);
+    }
+    
+    private PigVariant(ModelAndTexture<PigVariant.ModelType> modelAndTexture) {
+        this(modelAndTexture, Optional.empty(), SpawnPrioritySelectors.EMPTY);
     }
 
     @Override

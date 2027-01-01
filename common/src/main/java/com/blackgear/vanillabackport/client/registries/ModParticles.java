@@ -45,6 +45,9 @@ public class ModParticles {
     
     public static final Supplier<SimpleParticleType> COPPER_FIRE_FLAME = REGISTRIES.register("copper_fire_flame", false);
     
+    public static final Supplier<SimpleParticleType> PAUSE_MOB_GROWTH = REGISTRIES.register("pause_mob_growth", false);
+    public static final Supplier<SimpleParticleType> RESET_MOB_GROWTH = REGISTRIES.register("reset_mob_growth", false);
+    
     public static final Supplier<SimpleParticleType> SULFUR_BUBBLES = REGISTRIES.register("sulfur_bubbles", false);
     public static final Supplier<SimpleParticleType> NOXIOUS_GAS = REGISTRIES.register("noxious_gas", false);
     public static final Supplier<SimpleParticleType> NOXIOUS_GAS_CLOUD = REGISTRIES.register("noxious_gas_cloud", false);

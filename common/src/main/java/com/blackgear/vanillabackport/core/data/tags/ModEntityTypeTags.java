@@ -18,4 +18,5 @@ public class ModEntityTypeTags {
     public static final TagKey<EntityType<?>> DOES_NOT_BREAK_BRITTLE_ICE = TAGS.register("does_not_break_brittle_ice");
     public static final TagKey<EntityType<?>> ZOMBIES_THAT_CONVERT_ON_POWDER_SNOW = TAGS.register("zombies_that_convert_on_powder_snow");
     public static final TagKey<EntityType<?>> IMMUNE_TO_FREEZING = TAGS.register("immune_to_freezing");
+    public static final TagKey<EntityType<?>> CANNOT_BE_AGE_LOCKED = TAGS.register("cannot_be_age_locked");
 }
