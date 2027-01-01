@@ -36,6 +36,9 @@ public class ParticleRendering {
         
         event.register(ModParticles.COPPER_FIRE_FLAME, FlameParticle.Provider::new);
         
+        event.register(ModParticles.PAUSE_MOB_GROWTH, SimpleVerticalParticle.PauseMobGrowthProvider::new);
+        event.register(ModParticles.RESET_MOB_GROWTH, SimpleVerticalParticle.ResetMobGrowthProvider::new);
+        
         event.register(ModParticles.SULFUR_BUBBLES, SulfurBubbleParticle.Provider::new);
         event.register(ModParticles.NOXIOUS_GAS, NoxiousGasParticle.Provider::new);
         event.register(ModParticles.NOXIOUS_GAS_CLOUD, new NoxiousGasCloudParticle.Provider());

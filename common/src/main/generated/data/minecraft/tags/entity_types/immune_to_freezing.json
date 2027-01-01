@@ -1,13 +1,11 @@
 {
   "replace": false,
   "values": [
-    "minecraft:stray",
     "minecraft:polar_bear",
     "minecraft:snow_golem",
-    "minecraft:wither",
-    "minecraft:frostbite",
-    "minecraft:zombie",
-    "minecraft:drowned",
-    "minecraft:husk"
+    {
+      "id": "#minecraft:undead",
+      "required": false
+    }
   ]
 }

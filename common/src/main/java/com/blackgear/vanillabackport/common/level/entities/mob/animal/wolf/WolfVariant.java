@@ -9,17 +9,23 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import java.util.List;
+import java.util.Optional;
 
-public record WolfVariant(AssetInfo assetInfo, SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
+public record WolfVariant(AssetInfo adultAssetInfo, Optional<AssetInfo> babyAssetInfo, SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
     public static final Codec<WolfVariant> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-        AssetInfo.CODEC.fieldOf("assets").forGetter(WolfVariant::assetInfo),
+        AssetInfo.CODEC.fieldOf("assets").forGetter(WolfVariant::adultAssetInfo),
+        AssetInfo.CODEC.optionalFieldOf("baby_assets").forGetter(WolfVariant::babyAssetInfo),
         SpawnPrioritySelectors.CODEC.fieldOf("spawn_conditions").forGetter(WolfVariant::spawnConditions)
     ).apply(instance, WolfVariant::new));
-
-    private WolfVariant(AssetInfo assetInfo) {
-        this(assetInfo, SpawnPrioritySelectors.EMPTY);
+    
+    public WolfVariant(AssetInfo clientAsset, SpawnPrioritySelectors selectors) {
+        this(clientAsset, Optional.empty(), selectors);
     }
-
+    
+    public WolfVariant(AssetInfo clientAsset) {
+        this(clientAsset, SpawnPrioritySelectors.EMPTY);
+    }
+    
     @Override
     public List<Selector<SpawnContext, SpawnCondition>> selectors() {
         return this.spawnConditions.selectors();

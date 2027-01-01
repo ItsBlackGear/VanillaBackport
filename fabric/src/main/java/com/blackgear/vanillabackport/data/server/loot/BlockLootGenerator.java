@@ -166,7 +166,11 @@ public class BlockLootGenerator extends FabricBlockLootTableProvider {
 
         // Bats and Pots
         this.add(Blocks.DECORATED_POT, this::createDecoratedPotTable);
-
+        
+        // Tiny Takeover
+        this.dropSelf(ModBlocks.GOLDEN_DANDELION.get());
+        this.dropPottedContents(ModBlocks.POTTED_GOLDEN_DANDELION.get());
+        
         // Chaos Cubed
         this.dropSelf(ModBlocks.SULFUR_SPIKE.get());
         this.dropSelf(ModBlocks.SULFUR.get());

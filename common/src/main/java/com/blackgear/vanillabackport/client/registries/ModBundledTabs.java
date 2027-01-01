@@ -376,6 +376,15 @@ public class ModBundledTabs {
             .build()
     );
     
+    public static final BundledTabs TINY_TAKEOVER = register(
+        BundledTabs.builder()
+            .title(Component.translatable("bundled_tab.tiny_takeover.title"))
+            .icon(new ItemStack(ModBlocks.GOLDEN_DANDELION.get()))
+            .displayItems((provider, output) -> {
+                output.accept(ModBlocks.GOLDEN_DANDELION.get());
+            })
+            .build()
+    );
     
     public static final BundledTabs CHAOS_CUBED = register(
         BundledTabs.builder()

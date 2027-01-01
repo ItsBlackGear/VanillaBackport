@@ -11,6 +11,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
@@ -68,8 +69,9 @@ public class SulfurCubeInnerLayer extends RenderLayer<SulfurCube, SulfurCubeMode
             if (cube.isBaby()) pose.scale(0.5F, 0.5F, 0.5F);
 
             pose.translate(-0.5F, -0.518F, -0.5F);
-            BlockState state = Block.byItem(containedBlock.getItem()).defaultBlockState(); //TODO: apply matching properties from item
-            renderSingleBlock(state, pose, buffer, packedLight, overlayCoords);
+            BlockState state = Block.byItem(containedBlock.getItem()).defaultBlockState();
+            boolean isEmissive = state.getLightEmission() > 0;
+            renderSingleBlock(state, pose, buffer, isEmissive ? LightTexture.FULL_BRIGHT : packedLight, overlayCoords);
             pose.popPose();
         } else if (!cube.isInvisible()) {
             ResourceLocation texture = cube.isBaby() ? SULFUR_CUBE_INNER_SMALL_LOCATION : SULFUR_CUBE_INNER_LOCATION;

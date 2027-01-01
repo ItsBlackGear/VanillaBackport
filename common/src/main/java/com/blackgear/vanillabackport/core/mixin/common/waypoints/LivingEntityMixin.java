@@ -13,9 +13,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -28,9 +30,8 @@ import java.util.Optional;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends Entity implements WaypointTransmitter {
     @Shadow public abstract AttributeMap getAttributes();
-    
-    @Shadow
-    public abstract double getAttributeValue(Attribute attribute);
+    @Shadow public abstract double getAttributeValue(Attribute attribute);
+    @Shadow @Nullable public abstract AttributeInstance getAttribute(Attribute attribute);
     
     @Unique private Icon locatorBarIcon = new Icon();
     
@@ -47,7 +48,7 @@ public abstract class LivingEntityMixin extends Entity implements WaypointTransm
     
     @Override
     public boolean isTransmittingWaypoint() {
-        return this.getAttributeValue(ModAttributes.WAYPOINT_TRANSMIT_RANGE) > 0.0;
+        return this.getAttribute(ModAttributes.WAYPOINT_TRANSMIT_RANGE) != null && this.getAttributeValue(ModAttributes.WAYPOINT_TRANSMIT_RANGE) > 0.0;
     }
     
     @Override

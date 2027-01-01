@@ -13,7 +13,7 @@ public class ModModelLayers {
     public static final ModelLayerLocation ARMADILLO = register("armadillo");
     
     // TRICKY TRIALS
-    public static final ModelLayerLocation WIND_CHARGE = registerBuiltIn("wind_charge");
+    public static final ModelLayerLocation WIND_CHARGE = register("wind_charge");
     
     public static final ModelLayerLocation BOGGED = register("bogged");
     public static final ModelLayerLocation BOGGED_OUTER_LAYER = register("bogged", "outer");
@@ -60,6 +60,54 @@ public class ModModelLayers {
     public static final ModelLayerLocation NAUTILUS_SADDLE = register("nautilus", "saddle");
     public static final ModelLayerLocation ZOMBIE_NAUTILUS = register("zombie_nautilus");
     public static final ModelLayerLocation ZOMBIE_NAUTILUS_CORAL = register("zombie_nautilus", "coral");
+    
+    // TINY TAKEOVER
+    public static final ModelLayerLocation ARMADILLO_BABY = register("armadillo_baby");
+    public static final ModelLayerLocation AXOLOTL_BABY = register("axolotl_baby");
+    public static final ModelLayerLocation BEE_BABY = register("bee_baby");
+    public static final ModelLayerLocation CAMEL_BABY = register("camel_baby");
+    public static final ModelLayerLocation CAT_BABY = register("cat_baby");
+    public static final ModelLayerLocation CAT_BABY_COLLAR = register("cat_baby", "collar");
+    public static final ModelLayerLocation CHICKEN_BABY = register("chicken_baby");
+    public static final ModelLayerLocation COW_BABY = register("cow_baby");
+    public static final ModelLayerLocation COLD_COW_BABY = register("cold_cow_baby");
+    public static final ModelLayerLocation DOLPHIN_BABY = register("dolphin_baby");
+    public static final ModelLayerLocation DONKEY_BABY = register("donkey_baby");
+    public static final ModelLayerLocation DROWNED_BABY = register("drowned_baby");
+    public static final ModelLayerLocation DROWNED_BABY_OUTER_LAYER = register("drowned_baby", "outer_layer");
+    public static final ModelLayerLocation GOAT_BABY = register("goat_baby");
+    public static final ModelLayerLocation HOGLIN_BABY = register("hoglin_baby");
+    public static final ModelLayerLocation HORSE_BABY = register("horse_baby");
+    public static final ModelLayerLocation HUSK_BABY = register("husk_baby");
+    public static final ModelLayerLocation FOX_BABY = register("fox_baby");
+    public static final ModelLayerLocation FROSTBITE_BABY = register("frostbite_baby");
+    public static final ModelLayerLocation LLAMA_BABY = register("llama_baby");
+    public static final ModelLayerLocation LLAMA_BABY_DECOR = register("llama_baby", "decor");
+    public static final ModelLayerLocation MULE_BABY = register("mule_baby");
+    public static final ModelLayerLocation MUSHROOM_COW_BABY = register("mushroom_cow_baby");
+    public static final ModelLayerLocation OCELOT_BABY = register("ocelot_baby");
+    public static final ModelLayerLocation PANDA_BABY = register("panda_baby");
+    public static final ModelLayerLocation POLAR_BEAR_BABY = register("polar_bear_baby");
+    public static final ModelLayerLocation PIG_BABY = register("pig_baby");
+    public static final ModelLayerLocation PIGLIN_BABY = register("piglin_baby");
+    public static final ModelLayerLocation RABBIT_ADULT = register("rabbit_adult");
+    public static final ModelLayerLocation RABBIT_BABY = register("rabbit_baby");
+    public static final ModelLayerLocation STRIDER_BABY = register("strider_baby");
+    public static final ModelLayerLocation WARM_COW_BABY = register("warm_cow_baby");
+    public static final ModelLayerLocation GLOW_SQUID_BABY = register("glow_squid_baby");
+    public static final ModelLayerLocation SKELETON_HORSE_BABY = register("skeleton_horse_baby");
+    public static final ModelLayerLocation SHEEP_BABY = register("sheep_baby");
+    public static final ModelLayerLocation SHEEP_BABY_WOOL = register("sheep_baby", "wool");
+    public static final ModelLayerLocation SNIFFLET = register("snifflet");
+    public static final ModelLayerLocation SQUID_BABY = register("squid_baby");
+    public static final ModelLayerLocation TURTLE_BABY = register("turtle_baby");
+    public static final ModelLayerLocation VILLAGER_BABY = register("villager_baby");
+    public static final ModelLayerLocation WOLF_BABY = register("wolf_baby");
+    public static final ModelLayerLocation ZOGLIN_BABY = register("zoglin_baby");
+    public static final ModelLayerLocation ZOMBIE_BABY = register("zombie_baby");
+    public static final ModelLayerLocation ZOMBIE_HORSE_BABY = register("zombie_horse_baby");
+    public static final ModelLayerLocation ZOMBIE_VILLAGER_BABY = register("zombie_villager_baby");
+    public static final ModelLayerLocation ZOMBIFIED_PIGLIN_BABY = register("zombified_piglin_baby");
     
     // CHAOS CUBED
     public static final ModelLayerLocation SULFUR_CUBE = register("sulfur_cube");

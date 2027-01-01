@@ -11,6 +11,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 
+import java.util.Optional;
+
 public class WolfVariants {
     public static final BuiltInCoreRegistry<WolfVariant> REGISTRIES = BuiltInCoreRegistry.create(new ResourceLocation("wolf_variants"), VanillaBackport.NAMESPACE);
 
@@ -32,10 +34,15 @@ public class WolfVariants {
         ResourceLocation wild = new ResourceLocation("entity/wolf/" + assetId);
         ResourceLocation tame = new ResourceLocation("entity/wolf/" + assetId + "_tame");
         ResourceLocation angry = new ResourceLocation("entity/wolf/" + assetId + "_angry");
+        ResourceLocation wildBaby = new ResourceLocation("entity/wolf/" + assetId + "_baby");
+        ResourceLocation tameBaby = new ResourceLocation("entity/wolf/" + assetId + "_tame_baby");
+        ResourceLocation angryBaby = new ResourceLocation("entity/wolf/" + assetId + "_angry_baby");
+        
         return REGISTRIES.registerKey(
             key,
             new WolfVariant(
                 new WolfVariant.AssetInfo(new ClientAsset(wild), new ClientAsset(tame), new ClientAsset(angry)),
+                Optional.of(new WolfVariant.AssetInfo(new ClientAsset(wildBaby), new ClientAsset(tameBaby), new ClientAsset(angryBaby))),
                 selectors
             )
         );

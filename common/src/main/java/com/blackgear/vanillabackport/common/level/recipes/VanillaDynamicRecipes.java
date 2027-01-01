@@ -42,6 +42,21 @@ public class VanillaDynamicRecipes extends DynamicRecipeProvider {
         buildCopperAgeRecipes(output);
         buildMountsOfMayhemRecipes(output, path);
         buildWildernessBoundRecipes(output, path);
+        buildTinyTakeoverRecipes(output, path);
+    }
+    
+    private static void buildTinyTakeoverRecipes(Consumer<FinishedRecipe> output, Function<String, ResourceLocation> path) {
+        if (VanillaBackport.COMMON_CONFIG.hasGoldenDandelion.get()) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.GOLDEN_DANDELION.get())
+                .define('I', Items.DANDELION)
+                .define('#', Items.GOLD_NUGGET)
+                .pattern("###")
+                .pattern("#I#")
+                .pattern("###")
+                .unlockedBy("has_gold_nugger", has(Items.GOLD_NUGGET))
+                .unlockedBy("has_dandelion", has(Items.DANDELION))
+                .save(output, path.apply("golden_dandelion"));
+        }
     }
     
     private static void buildTrickyTrialsRecipes(Consumer<FinishedRecipe> output) {

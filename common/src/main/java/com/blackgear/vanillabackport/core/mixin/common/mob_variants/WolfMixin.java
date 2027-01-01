@@ -6,15 +6,19 @@ import com.blackgear.vanillabackport.common.api.modules.mob_variant.VariantSpawn
 import com.blackgear.vanillabackport.common.api.modules.mob_variant.spawn.SpawnContext;
 import com.blackgear.vanillabackport.common.api.modules.mob_variant.VariantDataHolder;
 import com.blackgear.vanillabackport.common.api.modules.mob_variant.VariantUtils;
-import com.blackgear.vanillabackport.common.api.modules.sound_variant.WolfSoundVariant;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.wolf.WolfSoundVariant;
 import com.blackgear.vanillabackport.common.api.modules.sound_variant.SoundVariantHolder;
-import com.blackgear.vanillabackport.common.api.modules.sound_variant.WolfSoundVariants;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.wolf.WolfSoundVariant.WolfSoundSet;
+import com.blackgear.vanillabackport.common.api.modules.sound_variant.wolf.WolfSoundVariants;
 import com.blackgear.vanillabackport.common.integrations.compat.BackportedWolvesConversion;
-import com.blackgear.vanillabackport.common.level.entities.mob.animal.wolf.WolfSoundVariantsModule;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.wolf.WolfVariant;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.wolf.WolfVariants;
 import com.blackgear.vanillabackport.common.registries.entities.ModSyncedEntityData;
+import com.blackgear.vanillabackport.core.VanillaBackport;
 import com.blackgear.vanillabackport.core.util.Utilities.*;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -28,6 +32,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -43,6 +48,31 @@ public abstract class WolfMixin extends TamableAnimal implements SoundVariantHol
     }
     
     @Override
+    public void setVariantData(WolfVariant variant) {
+        VariantUtils.setVariant(this, variant, WolfVariants.REGISTRIES, ModSyncedEntityData.WOLF_VARIANTS);
+    }
+    
+    @Override
+    public Optional<WolfVariant> getVariantData() {
+        return Optional.ofNullable(VariantUtils.getVariant(this, WolfVariants.REGISTRIES, ModSyncedEntityData.WOLF_VARIANTS));
+    }
+    
+    @Override
+    public void vb$setSoundVariant(WolfSoundVariant variant) {
+        VariantUtils.setVariant(this, variant, WolfSoundVariants.REGISTRIES, ModSyncedEntityData.WOLF_SOUND_VARIANTS);
+    }
+    
+    @Override
+    public WolfSoundVariant vb$getSoundVariant() {
+        return VariantUtils.getVariant(this, WolfSoundVariants.REGISTRIES, ModSyncedEntityData.WOLF_SOUND_VARIANTS);
+    }
+    
+    @Unique
+    private WolfSoundSet vb$getSoundSet() {
+        return this.isBaby() ? this.vb$getSoundVariant().babySounds() : this.vb$getSoundVariant().adultSounds();
+    }
+    
+    @Override
     public void vb$addAdditionalSaveData(CompoundTag tag) {
         VariantUtils.addVariantSaveData(this, tag, WolfVariants.REGISTRIES);
         VariantUtils.addSoundVariantSaveData(this, tag, WolfSoundVariants.REGISTRIES);
@@ -53,44 +83,6 @@ public abstract class WolfMixin extends TamableAnimal implements SoundVariantHol
         BackportedWolvesConversion.migrateWolfVariant(this, tag, WolfVariants.REGISTRIES);
         VariantUtils.readVariantSaveData(this, tag, WolfVariants.REGISTRIES);
         VariantUtils.readSoundVariantSaveData(this, tag, WolfSoundVariants.REGISTRIES);
-    }
-
-    @Override
-    public WolfSoundVariant vb$getSoundVariant() {
-        return VariantUtils.getVariant(this, WolfSoundVariants.REGISTRIES, ModSyncedEntityData.WOLF_SOUND_VARIANTS);
-    }
-
-    @Override
-    public void vb$setSoundVariant(WolfSoundVariant variant) {
-        VariantUtils.setVariant(this, variant, WolfSoundVariants.REGISTRIES, ModSyncedEntityData.WOLF_SOUND_VARIANTS);
-    }
-    
-    @Override
-    public Optional<WolfVariant> getVariantData() {
-        return Optional.ofNullable(VariantUtils.getVariant(this, WolfVariants.REGISTRIES, ModSyncedEntityData.WOLF_VARIANTS));
-    }
-    
-    @Override
-    public void setVariantData(WolfVariant variant) {
-        VariantUtils.setVariant(this, variant, WolfVariants.REGISTRIES, ModSyncedEntityData.WOLF_VARIANTS);
-    }
-    
-    @Inject(method = "getAmbientSound", at = @At("HEAD"), cancellable = true)
-    public void vb$getAmbientSound(CallbackInfoReturnable<SoundEvent> cir) {
-        SoundEvent result = WolfSoundVariantsModule.getAmbientSound((Wolf & SoundVariantHolder<WolfSoundVariant>) (Object) this);
-        if (result != null) cir.setReturnValue(result);
-    }
-
-    @Inject(method = "getHurtSound", at = @At("HEAD"), cancellable = true)
-    private void vb$getHurtSound(DamageSource damageSource, CallbackInfoReturnable<SoundEvent> cir) {
-        SoundEvent result = WolfSoundVariantsModule.getHurtSound((Wolf & SoundVariantHolder<WolfSoundVariant>) (Object) this);
-        if (result != null) cir.setReturnValue(result);
-    }
-
-    @Inject(method = "getDeathSound", at = @At("HEAD"), cancellable = true)
-    private void vb$getDeathSound(CallbackInfoReturnable<SoundEvent> cir) {
-        SoundEvent result = WolfSoundVariantsModule.getDeathSound((Wolf & SoundVariantHolder<WolfSoundVariant>) (Object) this);
-        if (result != null) cir.setReturnValue(result);
     }
     
     @Override
@@ -116,5 +108,45 @@ public abstract class WolfMixin extends TamableAnimal implements SoundVariantHol
             SoundVariantHolder.trySetOffspringVariant(child, this, WolfSoundVariants.REGISTRIES);
             VariantDataHolder.trySetOffspringVariant(child, this, mate);
         }
+    }
+    
+    @Inject(method = "getAmbientSound", at = @At("HEAD"), cancellable = true)
+    public void vb$getAmbientSound(CallbackInfoReturnable<SoundEvent> cir) {
+        if (!VanillaBackport.COMMON_CONFIG.hasWolfSoundVariants.get()) return;
+        
+        Wolf wolf = (Wolf)(Object) this;
+        if (wolf.isAngry()) {
+            cir.setReturnValue(this.vb$getSoundSet().growlSound().map(Holder::value).orElse(null));
+        } else if (wolf.getRandom().nextInt(3) == 0) {
+            cir.setReturnValue(
+                wolf.isTame() && wolf.getHealth() < 20.0F
+                    ? this.vb$getSoundSet().whineSound().map(Holder::value).orElse(null)
+                    : this.vb$getSoundSet().pantSound().map(Holder::value).orElse(null)
+            );
+        } else {
+            cir.setReturnValue(this.vb$getSoundSet().ambientSound().map(Holder::value).orElse(null));
+        }
+    }
+    
+    @Inject(method = "getHurtSound", at = @At("HEAD"), cancellable = true)
+    private void vb$getHurtSound(DamageSource source, CallbackInfoReturnable<SoundEvent> cir) {
+        if (!VanillaBackport.COMMON_CONFIG.hasWolfSoundVariants.get()) return;
+        cir.setReturnValue(this.vb$getSoundSet().hurtSound().map(Holder::value).orElse(null));
+    }
+    
+    @Inject(method = "getDeathSound", at = @At("HEAD"), cancellable = true)
+    private void vb$getDeathSound(CallbackInfoReturnable<SoundEvent> cir) {
+        if (!VanillaBackport.COMMON_CONFIG.hasWolfSoundVariants.get()) return;
+        cir.setReturnValue(this.vb$getSoundSet().deathSound().map(Holder::value).orElse(null));
+    }
+    
+    @WrapOperation(method = "playStepSound", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/Wolf;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V"))
+    private void vb$playStepSound(Wolf instance, SoundEvent sound, float volume, float pitch, Operation<Void> original) {
+        if (VanillaBackport.COMMON_CONFIG.hasWolfSoundVariants.get()) {
+            sound = this.vb$getSoundSet().stepSound().map(Holder::value).orElse(null);
+        }
+        
+        if (sound == null) return;
+        original.call(instance, sound, volume, pitch);
     }
 }

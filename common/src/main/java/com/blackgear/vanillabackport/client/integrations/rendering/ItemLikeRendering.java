@@ -99,6 +99,7 @@ public class ItemLikeRendering {
             ModBlocks.YELLOW_POPLAR_LEAVES.get()
         );
         event.register(RenderType.cutout(),
+            // Tricky Trials
             ModBlocks.COPPER_GRATE.get(),
             ModBlocks.EXPOSED_COPPER_GRATE.get(),
             ModBlocks.WEATHERED_COPPER_GRATE.get(),
@@ -125,6 +126,8 @@ public class ItemLikeRendering {
             ModBlocks.WAXED_OXIDIZED_COPPER_TRAPDOOR.get(),
             ModBlocks.TRIAL_SPAWNER.get(),
             ModBlocks.VAULT.get(),
+            
+            // The Garden Awakens
             ModBlocks.PALE_MOSS_CARPET.get(),
             ModBlocks.PALE_HANGING_MOSS.get(),
             ModBlocks.OPEN_EYEBLOSSOM.get(),
@@ -134,6 +137,9 @@ public class ItemLikeRendering {
             ModBlocks.PALE_OAK_SAPLING.get(),
             ModBlocks.POTTED_PALE_OAK_SAPLING.get(),
             ModBlocks.RESIN_CLUMP.get(),
+            ModBlocks.PALE_OAK_DOOR.get(),
+            ModBlocks.PALE_OAK_TRAPDOOR.get(),
+            // Spring to Life
             ModBlocks.BUSH.get(),
             ModBlocks.FIREFLY_BUSH.get(),
             ModBlocks.WILDFLOWERS.get(),
@@ -141,17 +147,22 @@ public class ItemLikeRendering {
             ModBlocks.CACTUS_FLOWER.get(),
             ModBlocks.SHORT_DRY_GRASS.get(),
             ModBlocks.TALL_DRY_GRASS.get(),
-            ModBlocks.PALE_OAK_DOOR.get(),
-            ModBlocks.PALE_OAK_TRAPDOOR.get(),
-            ModBlocks.SULFUR_SPIKE.get(),
+            // Copper Age
             ModBlocks.COPPER_TORCH.getFirst().get(),
             ModBlocks.COPPER_TORCH.getSecond().get(),
+            // Tiny Takeover
+            ModBlocks.GOLDEN_DANDELION.get(),
+            ModBlocks.POTTED_GOLDEN_DANDELION.get(),
+            // Chaos Cubed
+            ModBlocks.SULFUR_SPIKE.get(),
+            // Wilderness Bound
             ModBlocks.POPLAR_DOOR.get(),
             ModBlocks.POPLAR_TRAPDOOR.get(),
             ModBlocks.POPLAR_SAPLING.get(),
             ModBlocks.POTTED_POPLAR_SAPLING.get(),
             ModBlocks.RED_SHRUB.get(),
             ModBlocks.STRAW_BED.get(),
+            // Deep Freeze
             ModBlocks.ICE_CRYSTAL.get(),
             ModBlocks.ICICLE.get()
         );

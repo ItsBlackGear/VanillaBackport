@@ -115,7 +115,10 @@ public class ModelGenerator extends VanillaModelGenerator {
 
         // ARMORED PAWS
         gen.createSpawnEgg(ModItems.ARMADILLO_SPAWN_EGG.get());
-
+        
+        // Tiny Takeover
+        gen.createPlant(ModBlocks.GOLDEN_DANDELION.get(), ModBlocks.POTTED_GOLDEN_DANDELION.get(), BlockModelGenerators.TintState.NOT_TINTED);
+        
         // Chaos Cubed
         gen.createTrivialCube(ModBlocks.POTENT_SULFUR.get());
         gen.createSpeleothem(ModBlocks.SULFUR_SPIKE.get());

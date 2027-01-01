@@ -35,11 +35,13 @@ public interface WaypointTransmitter extends Waypoint {
         if (receiver.isSpectator()) {
             return false;
         } else if (!source.isSpectator() && !source.hasIndirectPassenger(receiver)) {
-            double broadcastRange = Math.min(source.getAttributeValue(ModAttributes.WAYPOINT_TRANSMIT_RANGE), receiver.getAttributeValue(ModAttributes.WAYPOINT_RECEIVE_RANGE));
-            return source.distanceTo(receiver) >= broadcastRange;
-        } else {
-            return true;
+            if (source.getAttribute(ModAttributes.WAYPOINT_TRANSMIT_RANGE) != null && receiver.getAttribute(ModAttributes.WAYPOINT_RECEIVE_RANGE) != null) {
+                double broadcastRange = Math.min(source.getAttributeValue(ModAttributes.WAYPOINT_TRANSMIT_RANGE), receiver.getAttributeValue(ModAttributes.WAYPOINT_RECEIVE_RANGE));
+                return source.distanceTo(receiver) >= broadcastRange;
+            }
         }
+        
+        return true;
     }
     
     static boolean isChunkVisible(ChunkPos pos, ServerPlayer receiver) {

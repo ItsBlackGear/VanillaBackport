@@ -2,22 +2,23 @@ package com.blackgear.vanillabackport.common.integrations;
 
 import com.blackgear.platform.common.integration.BlockIntegration.Event;
 import com.blackgear.platform.common.integration.PotionBrewing;
+import com.blackgear.vanillabackport.common.api.extensions.entity.mounts.ModBoatTypes;
 import com.blackgear.vanillabackport.common.integrations.dispenser.ArmadilloBrushDispenseBehavior;
-import com.blackgear.vanillabackport.common.integrations.dispenser.BoatDispenseBehavior;
 import com.blackgear.vanillabackport.common.integrations.dispenser.EggVariantProjectileDispenseBehavior;
 import com.blackgear.vanillabackport.common.integrations.dispenser.SulfurCubeBucketDispenseBehavior;
 import com.blackgear.vanillabackport.common.level.block_entities.TrialSpawnerBlockEntity;
 import com.blackgear.vanillabackport.common.level.entities.mob.animal.chicken.ChickenVariants;
 import com.blackgear.vanillabackport.common.level.entities.projectile.IceBall;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
-import com.blackgear.vanillabackport.common.registries.entities.ModBoatTypes;
 import com.blackgear.vanillabackport.common.registries.items.ModItems;
 import com.blackgear.vanillabackport.common.registries.items.ModPotions;
+import com.blackgear.vanillabackport.core.ModChecker;
 import com.blackgear.vanillabackport.core.VanillaBackport;
 import com.blackgear.vanillabackport.core.data.tags.ModItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
+import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -32,15 +33,52 @@ import net.minecraft.world.level.gameevent.GameEvent;
 
 public class BlockIntegrations {
     private static void registerFuel(Event event) {
+        // The Garden Awakens
+        event.registerFuelItem(ModBlocks.PALE_OAK_SAPLING.get(), 100);
+        
         // Spring to Life
         event.registerFuelItem(ModBlocks.SHORT_DRY_GRASS.get(), 100);
         event.registerFuelItem(ModBlocks.TALL_DRY_GRASS.get(), 100);
         event.registerFuelItem(ModBlocks.LEAF_LITTER.get(), 100);
         
-        // Miscellaneous
+        // Copper Age
+        event.registerFuelItem(ModBlocks.OAK_SHELF.get(), 300);
+        event.registerFuelItem(ModBlocks.BIRCH_SHELF.get(), 300);
+        event.registerFuelItem(ModBlocks.SPRUCE_SHELF.get(), 300);
+        event.registerFuelItem(ModBlocks.JUNGLE_SHELF.get(), 300);
+        event.registerFuelItem(ModBlocks.ACACIA_SHELF.get(), 300);
+        event.registerFuelItem(ModBlocks.DARK_OAK_SHELF.get(), 300);
+        event.registerFuelItem(ModBlocks.MANGROVE_SHELF.get(), 300);
+        event.registerFuelItem(ModBlocks.BAMBOO_SHELF.get(), 300);
+        event.registerFuelItem(ModBlocks.CHERRY_SHELF.get(), 300);
+        event.registerFuelItem(ModBlocks.PALE_OAK_SHELF.get(), 300);
+        
+        // Wilderness Bound
+        event.registerFuelItem(ModBlocks.POPLAR_SAPLING.get(), 100);
+        event.registerFuelItem(ModBlocks.POPLAR_SHELF.get(), 300);
         event.registerFuelItem(ModItemTags.WOOL_STAIRS, 100);
         event.registerFuelItem(ModItemTags.WOOL_SLABS, 100);
         event.registerFuelItem(ModItemTags.CUSHIONS, 200);
+    }
+    
+    private static void registerCompostables(Event event) {
+        // The Garden Awakens
+        event.registerCompostableItem(ModBlocks.PALE_OAK_LEAVES.get(), 0.3F);
+        event.registerCompostableItem(ModBlocks.PALE_OAK_SAPLING.get(), 0.3F);
+        event.registerCompostableItem(ModBlocks.PALE_MOSS_CARPET.get(), 0.3F);
+        event.registerCompostableItem(ModBlocks.PALE_HANGING_MOSS.get(), 0.3F);
+        event.registerCompostableItem(ModBlocks.PALE_MOSS_BLOCK.get(), 0.65F);
+        event.registerCompostableItem(ModBlocks.OPEN_EYEBLOSSOM.get(), 0.65F);
+        event.registerCompostableItem(ModBlocks.CLOSED_EYEBLOSSOM.get(), 0.65F);
+        
+        // Spring to Life
+        event.registerCompostableItem(ModBlocks.BUSH.get(), 0.3F);
+        event.registerCompostableItem(ModBlocks.LEAF_LITTER.get(), 0.3F);
+        event.registerCompostableItem(ModBlocks.FIREFLY_BUSH.get(), 0.3F);
+        event.registerCompostableItem(ModBlocks.WILDFLOWERS.get(), 0.3F);
+        event.registerCompostableItem(ModBlocks.CACTUS_FLOWER.get(), 0.3F);
+        event.registerCompostableItem(ModBlocks.SHORT_DRY_GRASS.get(), 0.3F);
+        event.registerCompostableItem(ModBlocks.TALL_DRY_GRASS.get(), 0.3F);
     }
     
     private static void registerFlammables(Event event) {
@@ -135,26 +173,6 @@ public class BlockIntegrations {
         event.registerFlammableBlock(ModBlocks.BLACK_WOOL_SLAB.get(), 30, 60);
     }
     
-    private static void registerCompostables(Event event) {
-        // The Garden Awakens
-        event.registerCompostableItem(ModBlocks.PALE_OAK_LEAVES.get(), 0.3F);
-        event.registerCompostableItem(ModBlocks.PALE_OAK_SAPLING.get(), 0.3F);
-        event.registerCompostableItem(ModBlocks.PALE_MOSS_CARPET.get(), 0.3F);
-        event.registerCompostableItem(ModBlocks.PALE_HANGING_MOSS.get(), 0.3F);
-        event.registerCompostableItem(ModBlocks.PALE_MOSS_BLOCK.get(), 0.65F);
-        event.registerCompostableItem(ModBlocks.OPEN_EYEBLOSSOM.get(), 0.65F);
-        event.registerCompostableItem(ModBlocks.CLOSED_EYEBLOSSOM.get(), 0.65F);
-        
-        // Spring to Life
-        event.registerCompostableItem(ModBlocks.BUSH.get(), 0.3F);
-        event.registerCompostableItem(ModBlocks.LEAF_LITTER.get(), 0.3F);
-        event.registerCompostableItem(ModBlocks.FIREFLY_BUSH.get(), 0.3F);
-        event.registerCompostableItem(ModBlocks.WILDFLOWERS.get(), 0.3F);
-        event.registerCompostableItem(ModBlocks.CACTUS_FLOWER.get(), 0.3F);
-        event.registerCompostableItem(ModBlocks.SHORT_DRY_GRASS.get(), 0.3F);
-        event.registerCompostableItem(ModBlocks.TALL_DRY_GRASS.get(), 0.3F);
-    }
-    
     private static void registerStrippables(Event event) {
         // The Garden Awakens
         event.registerStrippableBlock(ModBlocks.PALE_OAK_LOG.get(), ModBlocks.STRIPPED_PALE_OAK_LOG.get());
@@ -201,7 +219,7 @@ public class BlockIntegrations {
         event.registerWaxableBlock(ModBlocks.WEATHERED_COPPER_GOLEM_STATUE.get(), ModBlocks.WAXED_WEATHERED_COPPER_GOLEM_STATUE.get());
         event.registerWaxableBlock(ModBlocks.OXIDIZED_COPPER_GOLEM_STATUE.get(), ModBlocks.WAXED_OXIDIZED_COPPER_GOLEM_STATUE.get());
         
-        if (VanillaBackport.COMMON_CONFIG.hasWeatheringLightningRods.get()) {
+        if (VanillaBackport.COMMON_CONFIG.hasWeatheringLightningRods.get() && !(ModChecker.CAVERNS_AND_CHASMS || ModChecker.FRIENDS_AND_FOES)) {
             event.registerWaxableBlock(Blocks.LIGHTNING_ROD, ModBlocks.WAXED_LIGHTNING_ROD.get());
             event.registerWaxableBlock(ModBlocks.EXPOSED_LIGHTNING_ROD.get(), ModBlocks.WAXED_EXPOSED_LIGHTNING_ROD.get());
             event.registerWaxableBlock(ModBlocks.WEATHERED_LIGHTNING_ROD.get(), ModBlocks.WAXED_WEATHERED_LIGHTNING_ROD.get());
@@ -242,7 +260,7 @@ public class BlockIntegrations {
         event.registerOxidableBlock(ModBlocks.EXPOSED_COPPER_GOLEM_STATUE.get(), ModBlocks.WEATHERED_COPPER_GOLEM_STATUE.get());
         event.registerOxidableBlock(ModBlocks.WEATHERED_COPPER_GOLEM_STATUE.get(), ModBlocks.OXIDIZED_COPPER_GOLEM_STATUE.get());
         
-        if (VanillaBackport.COMMON_CONFIG.hasWeatheringLightningRods.get()) {
+        if (VanillaBackport.COMMON_CONFIG.hasWeatheringLightningRods.get() && !(ModChecker.CAVERNS_AND_CHASMS || ModChecker.FRIENDS_AND_FOES)) {
             event.registerOxidableBlock(Blocks.LIGHTNING_ROD, ModBlocks.EXPOSED_LIGHTNING_ROD.get());
             event.registerOxidableBlock(ModBlocks.EXPOSED_LIGHTNING_ROD.get(), ModBlocks.WEATHERED_LIGHTNING_ROD.get());
             event.registerOxidableBlock(ModBlocks.WEATHERED_LIGHTNING_ROD.get(), ModBlocks.OXIDIZED_LIGHTNING_ROD.get());
@@ -258,8 +276,8 @@ public class BlockIntegrations {
         event.registerDispenserBehavior(Items.BRUSH, new ArmadilloBrushDispenseBehavior());
         
         // The Garden Awakens
-        event.registerDispenserBehavior(ModItems.PALE_OAK_BOAT.get(), new BoatDispenseBehavior(ModBoatTypes.PALE_OAK));
-        event.registerDispenserBehavior(ModItems.PALE_OAK_CHEST_BOAT.get(), new BoatDispenseBehavior(ModBoatTypes.PALE_OAK, true));
+        event.registerDispenserBehavior(ModItems.PALE_OAK_BOAT.get(), new BoatDispenseItemBehavior(ModBoatTypes.PALE_OAK.get()));
+        event.registerDispenserBehavior(ModItems.PALE_OAK_CHEST_BOAT.get(), new BoatDispenseItemBehavior(ModBoatTypes.PALE_OAK.get(), true));
         
         // Spring to Life
         event.registerDispenserBehavior(ModItems.BLUE_EGG.get(), new EggVariantProjectileDispenseBehavior(ChickenVariants.COLD));
@@ -269,8 +287,8 @@ public class BlockIntegrations {
         event.registerDispenserBehavior(ModItems.SULFUR_CUBE_BUCKET.get(), new SulfurCubeBucketDispenseBehavior());
         
         // Wilderness Bound
-        event.registerDispenserBehavior(ModItems.POPLAR_BOAT.get(), new BoatDispenseBehavior(ModBoatTypes.POPLAR));
-        event.registerDispenserBehavior(ModItems.POPLAR_CHEST_BOAT.get(), new BoatDispenseBehavior(ModBoatTypes.POPLAR, true));
+        event.registerDispenserBehavior(ModItems.POPLAR_BOAT.get(), new BoatDispenseItemBehavior(ModBoatTypes.POPLAR.get()));
+        event.registerDispenserBehavior(ModItems.POPLAR_CHEST_BOAT.get(), new BoatDispenseItemBehavior(ModBoatTypes.POPLAR.get(), true));
         
         // Miscellaneous
         event.registerDispenserBehavior(ModItems.ICE_BALL.get(), new AbstractProjectileDispenseBehavior() {

@@ -1,6 +1,8 @@
 package com.blackgear.vanillabackport.common.integrations;
 
 import com.blackgear.platform.common.integration.v2.spawn_placement.SpawnPlacementStrategy;
+import com.blackgear.vanillabackport.client.registries.ModSoundEvents;
+import com.blackgear.vanillabackport.common.api.extensions.entity.age.AgeLockable;
 import com.blackgear.vanillabackport.common.integrations.interactions.GhastHarnessInteraction;
 import com.blackgear.vanillabackport.common.integrations.interactions.LeashIntegration;
 import com.blackgear.vanillabackport.common.integrations.interactions.ShearEquipmentInteraction;
@@ -18,9 +20,16 @@ import com.blackgear.vanillabackport.common.level.entities.mob.monster.skeleton.
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.skeleton.Parched;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.sulfur_cube.SulfurCube;
 import com.blackgear.vanillabackport.common.level.entities.mob.monster.zombie.Frostbite;
+import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.blackgear.vanillabackport.common.registries.entities.ModEntityTypes;
+import com.blackgear.vanillabackport.core.data.tags.ModEntityTypeTags;
 import com.blackgear.vanillabackport.core.data.tags.ModItemTags;
+import com.blackgear.vanillabackport.core.util.WorldUtilities;
+import com.blackgear.vanillabackport.core.util.WorldUtilities.ItemHelper;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -32,6 +41,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.monster.ZombifiedPiglin;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -45,6 +55,27 @@ public class MobIntegrations {
         event.registerMobInteraction(new ShearEquipmentInteraction());
         event.registerMobInteraction(new WolfArmorInteraction());
         event.registerMobInteraction(new GhastHarnessInteraction());
+        event.registerMobInteraction((player, entity, hand) -> {
+            if (entity instanceof Mob mob && mob instanceof AgeLockable lockable) {
+                ItemStack stack = player.getItemInHand(hand);
+                if (stack.is(ModBlocks.GOLDEN_DANDELION.get().asItem()) && mob.isBaby() && lockable.vb$getAgeLockParticleTimer() == 0 && !mob.getType().is(ModEntityTypeTags.CANNOT_BE_AGE_LOCKED)) {
+                    lockable.vb$setAgeLockedData();
+                    ItemHelper.consume(stack, 1, player);
+                    boolean isAgeLocked = lockable.vb$isAgeLocked();
+                    if (isAgeLocked) {
+                        mob.setPersistenceRequired();
+                    }
+                    
+                    if (!mob.isSilent()) {
+                        mob.level().playSound(null, mob.blockPosition(), isAgeLocked ? ModSoundEvents.GOLDEN_DANDELION_USE.get() : ModSoundEvents.GOLDEN_DANDELION_UNUSE.get(), SoundSource.PLAYERS);
+                    }
+                    
+                    return InteractionResult.SUCCESS;
+                }
+            }
+            
+            return InteractionResult.PASS;
+        });
     }
     
     private static void registerPlacements(Event event) {

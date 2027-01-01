@@ -294,8 +294,6 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add(ModItems.CREAKING_SPAWN_EGG.get(), "Creaking Spawn Egg");
 
         builder.add(ModEntityTypes.CREAKING.get(), "Creaking");
-        builder.add(ModEntityTypes.CUSTOM_BOAT.get(), "Boat");
-        builder.add(ModEntityTypes.CUSTOM_CHEST_BOAT.get(), "Boat with Chest");
 
         builder.add("trim_material.minecraft.resin", "Resin Material");
 
@@ -745,7 +743,37 @@ public class LangGenerator extends FabricLanguageProvider {
 
         builder.add("advancements.husbandry.uh_oh.title", "Uh Oh");
         builder.add("advancements.husbandry.uh_oh.description", "Have a Sulfur Cube absorb a TNT block");
-
+        
+        // Tiny Takeover
+        builder.add(ModBlocks.GOLDEN_DANDELION.get(), "Golden Dandelion");
+        builder.add(ModBlocks.POTTED_GOLDEN_DANDELION.get(), "Potted Golden Dandelion");
+        
+        builder.add("subtitles.item.golden_dandelion.unuse", "Golden Dandelion starts aging");
+        builder.add("subtitles.item.golden_dandelion.use", "Golden Dandelion halts aging");
+        
+        builder.add("subtitles.entity.golden_dandelion.use", "Golden Dandelion halts aging");
+        
+        builder.add("subtitles.entity.baby_cat.ambient", "Kitten meows");
+        builder.add("subtitles.entity.baby_cat.beg_for_food", "Kitten begs");
+        builder.add("subtitles.entity.baby_cat.death", "Kitten dies");
+        builder.add("subtitles.entity.baby_cat.eat", "Kitten eats");
+        builder.add("subtitles.entity.baby_cat.hiss", "Kitten hisses");
+        builder.add("subtitles.entity.baby_cat.hurt", "Kitten is hurt");
+        builder.add("subtitles.entity.baby_cat.purr", "Kitten purrs");
+        builder.add("subtitles.entity.baby_chicken.ambient", "Chick peeps");
+        builder.add("subtitles.entity.baby_chicken.death", "Chick dies");
+        builder.add("subtitles.entity.baby_chicken.hurts", "Chick is hurt");
+        builder.add("subtitles.entity.baby_pig.ambient", "Baby Pig oinks");
+        builder.add("subtitles.entity.baby_pig.death", "Baby Pig dies");
+        builder.add("subtitles.entity.baby_pig.eat", "Baby Pig eats");
+        builder.add("subtitles.entity.baby_pig.hurt", "Baby Pig is hurt");
+        builder.add("subtitles.entity.baby_wolf.ambient", "Puppy yips");
+        builder.add("subtitles.entity.baby_wolf.death", "Puppy dies");
+        builder.add("subtitles.entity.baby_wolf.growl", "Puppy growls");
+        builder.add("subtitles.entity.baby_wolf.hurt", "Puppy is hurt");
+        builder.add("subtitles.entity.baby_wolf.pant", "Puppy pants");
+        builder.add("subtitles.entity.baby_wolf.whine", "Puppy whines");
+        
         // Wilderness Bound
         builder.add(ModEntityTypes.CUSHION.get(), "Cushion");
         builder.add("biome.minecraft.dappled_forest", "Dappled Forest");
@@ -909,7 +937,7 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add(ModBlocks.CALCITE_WALL.get(), "Calcite Wall");
         builder.add(ModBlocks.POLISHED_CALCITE.get(), "Polished Calcite");
         builder.add(ModBlocks.POLISHED_CALCITE_STAIRS.get(), "Polished Calcite Stairs");
-        builder.add(ModBlocks.POLISHED_CALCITE_SLAB.get(), "Polished Calcite Slabs");
+        builder.add(ModBlocks.POLISHED_CALCITE_SLAB.get(), "Polished Calcite Slab");
         builder.add(ModBlocks.POLISHED_CALCITE_WALL.get(), "Polished Calcite Wall");
         builder.add(ModBlocks.POLISHED_CALCITE_BRICKS.get(), "Polished Calcite Bricks");
         builder.add(ModBlocks.POLISHED_CALCITE_BRICK_STAIRS.get(), "Polished Calcite Brick Stairs");
@@ -957,6 +985,7 @@ public class LangGenerator extends FabricLanguageProvider {
         builder.add(ModBundledTabs.HOT_AS_LAVA.title(), "Hot as Lava");
         builder.add(ModBundledTabs.COPPER_AGE.title(), "Copper Age");
         builder.add(ModBundledTabs.MOUNTS_OF_MAYHEM.title(), "Mounts of Mayhem");
+        builder.add(ModBundledTabs.TINY_TAKEOVER.title(), "Tiny Takeover");
         builder.add(ModBundledTabs.CHAOS_CUBED.title(), "Chaos Cubed");
         builder.add(ModBundledTabs.WILDERNESS_BOUND.title(), "Wilderness Bound");
         builder.add(ModBundledTabs.DEEP_FREEZE.title(), "Deep Freeze");

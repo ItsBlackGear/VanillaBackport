@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#minecraft:skeletons",
+      "required": false
+    },
+    {
+      "id": "#minecraft:zombies",
+      "required": false
+    },
+    "minecraft:wither",
+    "minecraft:phantom"
+  ]
+}

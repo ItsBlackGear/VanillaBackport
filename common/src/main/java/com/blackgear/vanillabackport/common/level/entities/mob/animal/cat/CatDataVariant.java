@@ -9,17 +9,23 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import java.util.List;
+import java.util.Optional;
 
-public record CatDataVariant(ClientAsset assetInfo, SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
+public record CatDataVariant(ClientAsset adultAssetInfo, Optional<ClientAsset> babyAssetInfo, SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
     public static final Codec<CatDataVariant> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-        ClientAsset.DEFAULT_FIELD_CODEC.forGetter(CatDataVariant::assetInfo),
+        ClientAsset.DEFAULT_FIELD_CODEC.forGetter(CatDataVariant::adultAssetInfo),
+        ClientAsset.CODEC.optionalFieldOf("baby_asset_id").forGetter(CatDataVariant::babyAssetInfo),
         SpawnPrioritySelectors.CODEC.fieldOf("spawn_conditions").forGetter(CatDataVariant::spawnConditions)
     ).apply(instance, CatDataVariant::new));
-
-    private CatDataVariant(ClientAsset clientAsset) {
+    
+    public CatDataVariant(ClientAsset clientAsset, SpawnPrioritySelectors selectors) {
+        this(clientAsset, Optional.empty(), selectors);
+    }
+    
+    public CatDataVariant(ClientAsset clientAsset) {
         this(clientAsset, SpawnPrioritySelectors.EMPTY);
     }
-
+    
     @Override
     public List<Selector<SpawnContext, SpawnCondition>> selectors() {
         return this.spawnConditions.selectors();

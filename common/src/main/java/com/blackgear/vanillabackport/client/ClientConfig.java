@@ -35,6 +35,40 @@ public class ClientConfig {
     // Mounts of Mayhem
     public final ConfigBuilder.ConfigValue<Boolean> hasZombieHorseRetexture;
     
+    // Tiny Takeover
+    public final ConfigBuilder.ConfigValue<Boolean> babyArmadillos;
+    public final ConfigBuilder.ConfigValue<Boolean> babyAxolotls;
+    public final ConfigBuilder.ConfigValue<Boolean> babyBees;
+    public final ConfigBuilder.ConfigValue<Boolean> babyCamels;
+    public final ConfigBuilder.ConfigValue<Boolean> babyCats;
+    public final ConfigBuilder.ConfigValue<Boolean> babyChickens;
+    public final ConfigBuilder.ConfigValue<Boolean> babyCows;
+    public final ConfigBuilder.ConfigValue<Boolean> babyDonkeys;
+    public final ConfigBuilder.ConfigValue<Boolean> babyDolphins;
+    public final ConfigBuilder.ConfigValue<Boolean> babyFoxes;
+    public final ConfigBuilder.ConfigValue<Boolean> babyGoats;
+    public final ConfigBuilder.ConfigValue<Boolean> babyHoglins;
+    public final ConfigBuilder.ConfigValue<Boolean> babyHorses;
+    public final ConfigBuilder.ConfigValue<Boolean> babyLlamas;
+    public final ConfigBuilder.ConfigValue<Boolean> babyMooshrooms;
+    public final ConfigBuilder.ConfigValue<Boolean> babyOcelots;
+    public final ConfigBuilder.ConfigValue<Boolean> babyPandas;
+    public final ConfigBuilder.ConfigValue<Boolean> babyPigs;
+    public final ConfigBuilder.ConfigValue<Boolean> babyPiglins;
+    public final ConfigBuilder.ConfigValue<Boolean> babyPolarBears;
+    public final ConfigBuilder.ConfigValue<Boolean> babyRabbits;
+    public final ConfigBuilder.ConfigValue<Boolean> babySniffer;
+    public final ConfigBuilder.ConfigValue<Boolean> babyStrider;
+    public final ConfigBuilder.ConfigValue<Boolean> babySheep;
+    public final ConfigBuilder.ConfigValue<Boolean> babySquids;
+    public final ConfigBuilder.ConfigValue<Boolean> babyTurtles;
+    public final ConfigBuilder.ConfigValue<Boolean> babyVillagers;
+    public final ConfigBuilder.ConfigValue<Boolean> babyWolves;
+    public final ConfigBuilder.ConfigValue<Boolean> babyZombies;
+    
+    public final ConfigBuilder.ConfigValue<Boolean> hasUpdatedBabyModels;
+    public final ConfigBuilder.ConfigValue<Boolean> hasUpdatedRabbitRendering;
+    
     // Wilderness Bound
     public final ConfigBuilder.ConfigValue<Boolean> hasModernHayBaleTexture;
     public final ConfigBuilder.ConfigValue<Boolean> hasModernMapPlayerMarkerTextures;
@@ -100,6 +134,72 @@ public class ClientConfig {
         builder.push("Mounts of Mayhem");
             this.hasZombieHorseRetexture = builder.comment("toggles the modern Zombie Horse texture")
                 .define("has_zombie_horse_retexture", true);
+        builder.pop();
+        
+        builder.push("Tiny Takeover");
+        this.babyArmadillos = builder.comment("toggle baby armadillo rendering")
+            .define("baby_armadillos", true);
+        this.babyAxolotls = builder.comment("toggle baby axolotl rendering")
+            .define("baby_axolotls", true);
+        this.babyBees = builder.comment("toggle baby bee rendering")
+            .define("baby_bees", true);
+        this.babyCamels = builder.comment("toggle baby camel rendering")
+            .define("baby_camels", true);
+        this.babyCats = builder.comment("toggle baby cat rendering")
+            .define("baby_cats", true);
+        this.babyChickens = builder.comment("toggle baby chicken rendering")
+            .define("baby_chickens", true);
+        this.babyCows = builder.comment("toggle baby cow rendering")
+            .define("baby_cows", true);
+        this.babyDonkeys = builder.comment("toggle baby donkey rendering")
+            .define("baby_donkeys", true);
+        this.babyDolphins = builder.comment("toggle baby dolphin rendering")
+            .define("baby_dolphins", true);
+        this.babyFoxes = builder.comment("toggle baby fox rendering")
+            .define("baby_foxes", true);
+        this.babyGoats = builder.comment("toggle baby goat rendering")
+            .define("baby_goats", true);
+        this.babyHoglins = builder.comment("toggle baby hoglin rendering")
+            .define("baby_hoglins", true);
+        this.babyHorses = builder.comment("toggle baby horse rendering")
+            .define("baby_horses", true);
+        this.babyLlamas = builder.comment("toggle baby llama rendering")
+            .define("baby_llamas", true);
+        this.babyMooshrooms = builder.comment("toggle baby mooshroom rendering")
+            .define("baby_mooshrooms", true);
+        this.babyOcelots = builder.comment("toggle baby ocelot rendering")
+            .define("baby_ocelots", true);
+        this.babyPandas = builder.comment("toggle baby panda rendering")
+            .define("baby_pandas", true);
+        this.babyPigs = builder.comment("toggle baby pig rendering")
+            .define("baby_pigs", true);
+        this.babyPiglins = builder.comment("toggle baby piglin rendering")
+            .define("baby_piglins", true);
+        this.babyPolarBears = builder.comment("toggle baby polar bear rendering")
+            .define("baby_polar_bears", true);
+        this.babyRabbits = builder.comment("toggle baby rabbit rendering")
+            .define("baby_rabbits", true);
+        this.babySniffer = builder.comment("toggle baby sniffer rendering")
+            .define("baby_sniffers", true);
+        this.babyStrider = builder.comment("toggle baby strider rendering")
+            .define("baby_strider", true);
+        this.babySheep = builder.comment("toggle baby sheep rendering")
+            .define("baby_sheep", true);
+        this.babySquids = builder.comment("toggle baby squid rendering")
+            .define("baby_squids", true);
+        this.babyTurtles = builder.comment("toggle baby turtle rendering")
+            .define("baby_turtles", true);
+        this.babyVillagers = builder.comment("toggle baby villager rendering")
+            .define("baby_villagers", true);
+        this.babyWolves = builder.comment("toggle baby wolf rendering")
+            .define("baby_wolves", true);
+        this.babyZombies = builder.comment("toggle baby zombie rendering")
+            .define("baby_zombies", true);
+        
+        this.hasUpdatedBabyModels = builder.comment("toggle tiny takeover baby models globally")
+            .define("updated_baby_models", true);
+        this.hasUpdatedRabbitRendering = builder.comment("toggles the modern rabbit rendering")
+            .define("updated_rabbit_rendering", true);
         builder.pop();
 
         builder.push("Wilderness Bound");

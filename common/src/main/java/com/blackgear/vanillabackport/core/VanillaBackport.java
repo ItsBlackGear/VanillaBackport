@@ -113,7 +113,6 @@ public final class VanillaBackport {
         ModRuleTestTypes.REGISTRY.register();
         
         ModMenuTypes.REGISTRIES.register();
-        ModBoatTypes.bootstrap();
         
         ModLootPoolEntries.REGISTRIES.register();
         ModLootItemFunctions.REGISTRIES.register();

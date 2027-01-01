@@ -2,6 +2,7 @@ package com.blackgear.vanillabackport.core.mixin.common.ender_pearl_persistance;
 
 import com.blackgear.vanillabackport.common.api.modules.ender_pearl_persistance.EnderPearlAccess;
 import com.blackgear.vanillabackport.common.api.modules.ender_pearl_persistance.EnderPearlLoaderModule;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
@@ -39,10 +40,9 @@ public abstract class PlayerListMixin {
             target = "Lnet/minecraft/server/level/ServerPlayer;loadGameTypes(Lnet/minecraft/nbt/CompoundTag;)V"
         )
     )
-    private void vb$loadPlayerEnderPearlsOnLogin(Connection netManager, ServerPlayer player, CallbackInfo ci) {
-        CompoundTag playerData = this.load(player);
-        if (playerData != null) {
-            this.vb$loadAndSpawnEnderPearls(playerData);
+    private void vb$loadPlayerEnderPearlsOnLogin(Connection netManager, ServerPlayer player, CallbackInfo ci, @Local(ordinal = 0) @Nullable CompoundTag compoundTag) {
+        if (compoundTag != null) {
+            this.vb$loadAndSpawnEnderPearls(compoundTag);
         }
     }
     

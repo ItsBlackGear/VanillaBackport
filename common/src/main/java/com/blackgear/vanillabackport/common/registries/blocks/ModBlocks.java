@@ -13,6 +13,7 @@ import com.blackgear.vanillabackport.core.data.tags.ModBlockTags;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
@@ -691,6 +692,22 @@ public class ModBlocks {
             .strength(5.0F, 6.0F)
             .sound(SoundType.CHAIN)
             .noOcclusion());
+    
+    // Tiny Takeover
+    
+    public static final Supplier<Block> GOLDEN_DANDELION = REGISTRIES.register("golden_dandelion",
+        properties -> new FlowerBlock(MobEffects.SATURATION, 7, properties),
+        Properties.of()
+            .mapColor(MapColor.PLANT)
+            .noCollission()
+            .instabreak()
+            .sound(SoundType.GRASS)
+            .offsetType(BlockBehaviour.OffsetType.XZ)
+            .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Supplier<Block> POTTED_GOLDEN_DANDELION = REGISTRIES.registerNoItem("potted_golden_dandelion",
+        properties -> new FlowerPotBlock(GOLDEN_DANDELION.get(), properties),
+        SharedBlockProperties.flowerPotProperties());
     
     // Chaos Cubed
     
